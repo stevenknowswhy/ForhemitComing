@@ -28,8 +28,10 @@ const sitemapSections: SitemapSection[] = [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Pricing One-Pager", href: "/pricing/one-pager" },
       { label: "Contact", href: "/contact" },
       { label: "How It Works", href: "/four-month-path" },
+      { label: "How We Do It Differently", href: "/how-we-do-it-differently" },
       { label: "FAQ", href: "/faq" },
     ],
   },
@@ -37,6 +39,7 @@ const sitemapSections: SitemapSection[] = [
     title: "For Owners",
     links: [
       { label: "For Owners", href: "/business-owners" },
+      { label: "Benefits for Employees", href: "/benefits" },
     ],
   },
   {
