@@ -57,6 +57,13 @@ const nextConfig = {
       // Free-tools sequence Step 2 (2026-11-28): the resources hub lives at
       // /free-tools; /resources is its permanent alias.
       { source: '/resources', destination: '/free-tools', permanent: true },
+      // Blog essay aliases (ruled 2026-11-28): the three essays are
+      // standalone top-level routes, not Convex posts, so their /blog/*
+      // URLs redirect permanently to the canonical essay routes instead
+      // of hitting the Convex-backed /blog/[slug] route (which 500'd).
+      { source: '/blog/the-exit-crisis', destination: '/the-exit-crisis', permanent: true },
+      { source: '/blog/beyond-the-balance-sheet', destination: '/beyond-the-balance-sheet', permanent: true },
+      { source: '/blog/how-employees-pay-for-the-company', destination: '/how-employees-pay-for-the-company', permanent: true },
     ];
   },
   async headers() {

@@ -27,7 +27,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const doc = await fetchPostBySlug(slug);
+  // Defensive: any failure in the data layer means "no such article"
+  // for metadata purposes — never a 500.
+  const doc = await fetchPostBySlug(slug).catch(() => null);
 
   if (!doc) return { title: "Article Not Found" };
 
@@ -47,13 +49,18 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const doc = await fetchPostBySlug(slug);
+  // Defensive: the fetch helpers already convert Convex failures to
+  // null/[], but any unexpected throw here must still land on the
+  // custom 404 below, not a 500.
+  const doc = await fetchPostBySlug(slug).catch(() => null);
 
   if (!doc) {
     notFound();
   }
 
-  const allPublished = await fetchPublishedPosts(24);
+  const allPublished = await fetchPublishedPosts(24).catch(
+    () => [] as Awaited<ReturnType<typeof fetchPublishedPosts>>
+  );
   const related = allPublished
     .filter((p) => p.slug !== doc.slug)
     .slice(0, 2)
