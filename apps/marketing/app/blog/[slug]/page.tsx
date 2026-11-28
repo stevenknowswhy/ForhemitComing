@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import {
   fetchPostBySlug,
@@ -6,19 +5,7 @@ import {
   fetchPublishedPostSlugs,
 } from "@/lib/blog-convex-server";
 import { postDocToListItem } from "@/lib/blog-map";
-
-/**
- * The article view (and its article-only component graph) is loaded
- * lazily so the not-found path below never depends on it: until a real
- * Convex post exists for a slug, this route's only job is to answer
- * 404, and it must do so even if the article graph fails to load.
- * (Fix ruled 2026-11-28: every /blog/<slug> returned a plain 500,
- * including unknown slugs, because the request died before the
- * notFound() below could be reached.)
- */
-const BlogArticleView = dynamic(() =>
-  import("@/components/blog/BlogArticleView").then((m) => m.BlogArticleView)
-);
+import { BlogArticleView } from "@/components/blog/BlogArticleView";
 
 export const dynamicParams = true;
 
