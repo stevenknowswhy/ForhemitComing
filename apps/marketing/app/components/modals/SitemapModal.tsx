@@ -52,6 +52,10 @@ const sitemapSections: SitemapSection[] = [
     ],
   },
   {
+    title: "Free Tools",
+    links: [{ label: "Free Tools", href: "/free-tools" }],
+  },
+  {
     title: "Insights",
     links: [
       { label: "The Exit Crisis", href: "/the-exit-crisis" },
