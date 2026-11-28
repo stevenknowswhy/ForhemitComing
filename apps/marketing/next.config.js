@@ -54,6 +54,9 @@ const nextConfig = {
       { source: '/financial-accounting', destination: '/accounting-firms', permanent: true },
       { source: '/introduction', destination: '/', permanent: true },
       { source: '/for-partners', destination: '/legal-practices', permanent: true },
+      // Free-tools sequence Step 2 (2026-11-28): the resources hub lives at
+      // /free-tools; /resources is its permanent alias.
+      { source: '/resources', destination: '/free-tools', permanent: true },
     ];
   },
   async headers() {
