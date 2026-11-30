@@ -2,11 +2,10 @@
 
 import { useFaqToggle } from "@forhemit/shared/hooks/useFaqToggle";
 
-import { lazy, Suspense, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ClientOnly } from "@/components/ClientOnly";
+import { AssessmentCta } from "../home/components/AssessmentCta";
 import {
   BusinessOwnersClosingSections,
   SavingsStrip,
@@ -15,14 +14,8 @@ import {
 } from "./components";
 import "./business-owners.css";
 
-const TwoMinuteCheckModal = lazy(() =>
-  import("@/app/home/intake").then((mod) => ({ default: mod.TwoMinuteCheckModal }))
-);
-
 export function BusinessOwnersPageClient() {
-  const router = useRouter();
   const [openFaq, toggleFaq] = useFaqToggle<string>(null);
-  const [showTwoMinuteCheck, setShowTwoMinuteCheck] = useState(false);
   const [showIntake, setShowIntake] = useState(false);
   const [intakePath, setIntakePath] = useState<"nda" | "light" | null>(null);
 
@@ -81,13 +74,9 @@ export function BusinessOwnersPageClient() {
                 what your life looks like after close.
               </p>
               <div className="hch-hero-ctas" role="group" aria-label="Primary actions">
-                <button
-                  type="button"
-                  className="hch-hero-cta hch-hero-cta-primary"
-                  onClick={() => setShowTwoMinuteCheck(true)}
-                >
+                <AssessmentCta className="site-gold bo-check-btn">
                   Start your free assessment
-                </button>
+                </AssessmentCta>
                 <Link
                   href="/four-month-path"
                   className="hch-hero-cta hch-hero-cta-secondary"
@@ -560,21 +549,6 @@ export function BusinessOwnersPageClient() {
       </main>
 
     </div>
-
-    <ClientOnly fallback={null}>
-      {showTwoMinuteCheck && (
-        <Suspense fallback={null}>
-          <TwoMinuteCheckModal
-            isOpen={showTwoMinuteCheck}
-            onClose={() => setShowTwoMinuteCheck(false)}
-            onPassProceed={() => {
-              setShowTwoMinuteCheck(false);
-              router.push("/four-month-path");
-            }}
-          />
-        </Suspense>
-      )}
-    </ClientOnly>
 
     {showIntake && (
       <ConfidentialIntakeModal
