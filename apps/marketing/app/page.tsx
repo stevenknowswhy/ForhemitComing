@@ -28,6 +28,21 @@ const jsonLd = {
     "Forhemit helps founder-led businesses pursue 100% employee-ownership succession with ESOP structuring and post-close support.",
   "@id": "https://www.forhemit.com/#organization",
   sameAs: [],
+  logo: "https://www.forhemit.com/logo.png",
+  founder: { "@id": "https://www.forhemit.com/about#stefano-stokes" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+1-510-405-4330",
+    email: "Stefano.stokes@forhemit.com",
+    contactType: "sales",
+    areaServed: "US",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "San Francisco",
+    addressRegion: "CA",
+    addressCountry: "US",
+  },
   areaServed: "US",
   knowsAbout: [
     "ESOP structuring",
