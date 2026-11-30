@@ -1,0 +1,208 @@
+/* Cost calculator styles — adapted from the reviewed calculator build
+   (CALCULATOR-2026-11-25.html), scoped under .cost-calc. The build's
+   undefined helper vars are defined here: --brass-d, --serif, --sans, --muted. */
+.cost-calc {
+  --ink: #10151f; --paper: #f7f3ec; --brass: #a8853f; --brass-d: #7c5f24;
+  --brass-soft: #b7ab90; --line: #d8d0bf; --mut: #5c6470; --muted: #5c6470;
+  --card: #fff; --serif: Georgia, 'Times New Roman', serif; --sans: inherit;
+  max-width: 760px; margin: 0 auto; padding: 12px 0 36px; color: var(--ink);
+}
+.cost-calc {--ink:#10151f;--paper:#f7f3ec;--brass:#a8853f;--brass-soft:#b7ab90;--line:#d8d0bf;--mut:#5c6470;--card:#fff}
+.cost-calc * {margin:0;padding:0;box-sizing:border-box}
+.cost-calc {font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);padding:26px 14px 60px}
+.cost-calc .wrap {max-width:760px;margin:0 auto}
+.cost-calc .wordmark {font-family:Georgia,serif;font-size:14px;letter-spacing:.34em;font-weight:700;white-space:nowrap}
+.cost-calc .kicker {font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:26px 0 10px}
+.cost-calc h1 {font-family:Georgia,serif;font-size:30px;line-height:1.15;font-weight:600}
+.cost-calc .stand {font-size:15.5px;line-height:1.6;color:#2a2f38;margin-top:12px}
+.cost-calc .card {background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}
+.cost-calc .card h2 {font-family:Georgia,serif;font-size:20px;font-weight:600;margin-bottom:6px}
+.cost-calc .card .sub {font-size:13.5px;color:var(--mut);line-height:1.55;margin-bottom:6px}
+.cost-calc .pstep {font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.cost-calc .pbar {height:6px;background:#e7dfcd;border-radius:3px;overflow:hidden;margin:10px 0 20px}
+.cost-calc .pbar i {display:block;height:100%;background:var(--brass);width:0;transition:width .3s}
+.cost-calc .step {display:none}
+.cost-calc .step.on {display:block}
+.cost-calc .q {font-family:Georgia,serif;font-size:23px;font-weight:600;line-height:1.25;margin-bottom:6px}
+.cost-calc .qh {font-size:14px;color:var(--mut);line-height:1.55;margin-bottom:18px}
+.cost-calc .pills {display:grid;gap:10px}
+@media (min-width:560px){
+.cost-calc .pills.two {grid-template-columns:1fr 1fr}
+}
+.cost-calc .pill {min-height:58px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fbf8f1;font-size:16.5px;font-weight:600;cursor:pointer;color:var(--ink);text-align:left;width:100%;-webkit-tap-highlight-color:transparent}
+.cost-calc .pill small {display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.cost-calc .pill.sel {border-color:var(--brass);background:#f3ead6;box-shadow:0 0 0 1px var(--brass)}
+.cost-calc .bigval {font-family:Georgia,serif;font-size:38px;font-weight:600;margin:6px 0 4px}
+.cost-calc input[type=range] {width:100%;accent-color:var(--brass);height:36px}
+.cost-calc .dd {position:relative}
+.cost-calc .dd-btn {width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:#fbf8f1;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}
+.cost-calc .dd-btn:hover {border-color:var(--brass)}
+.cost-calc .dd-btn:focus-visible {outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(154,118,46,.25)}
+.cost-calc .dd.open .dd-btn {border-color:var(--brass);box-shadow:0 0 0 3px rgba(154,118,46,.18)}
+.cost-calc .dd-chev {flex:none;color:var(--brass);transition:transform .2s}
+.cost-calc .dd.open .dd-chev {transform:rotate(180deg)}
+.cost-calc .dd-pop {position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(20,26,38,.18);padding:6px;max-height:264px;overflow:auto;opacity:0;transform:translateY(-4px) scale(.99);pointer-events:none;transition:opacity .16s ease,transform .16s ease;z-index:40}
+.cost-calc .dd.open .dd-pop {opacity:1;transform:none;pointer-events:auto}
+.cost-calc .dd-opt {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:9px;font-size:15.5px;cursor:pointer;color:var(--ink)}
+.cost-calc .dd-opt.dis {opacity:.38;pointer-events:none}
+.cost-calc .dd-opt:hover,
+.cost-calc .dd-opt.act {background:#f4efe4}
+.cost-calc .dd-opt.sel {color:var(--brass-d);font-weight:600}
+.cost-calc .dd-opt .tick {opacity:0;flex:none;color:var(--brass)}
+.cost-calc .dd-opt.sel .tick {opacity:1}
+.cost-calc .dd-sheet-title {display:none}
+.cost-calc .dd-backdrop {display:none}
+@media(max-width:640px){
+.cost-calc .dd-pop {position:fixed;left:10px;right:10px;bottom:10px;top:auto;max-height:62vh;border-radius:18px;padding:10px;transform:translateY(16px);z-index:60}
+.cost-calc .dd-sheet-title {display:block;font-family:var(--serif);font-size:17px;font-weight:600;padding:8px 10px 10px;color:var(--ink)}
+.cost-calc .dd-opt {padding:14px 12px;font-size:16.5px}
+.cost-calc .dd-backdrop {display:block;position:fixed;inset:0;background:rgba(20,26,38,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:55}
+.cost-calc .dd.open .dd-backdrop {opacity:1;pointer-events:auto}
+}
+@media (prefers-reduced-motion: reduce){
+.cost-calc .dd-pop,
+.cost-calc .dd-chev,
+.cost-calc .dd-backdrop {transition:none}
+}
+.cost-calc .navrow {display:flex;gap:10px;margin-top:22px}
+.cost-calc .btn {background:var(--ink);color:#fff;border:none;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.cost-calc .btn.alt {background:var(--brass)}
+.cost-calc .btn.ghost {background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.cost-calc .navrow .btn {flex:1;padding:15px}
+.cost-calc .track {border-radius:14px;padding:16px 18px;margin:16px 0 4px;font-size:14.5px;line-height:1.58}
+.cost-calc .track.good {background:#f3ead6;border:1.5px solid var(--brass)}
+.cost-calc .track.warn {background:#fbf8f1;border:1.5px dashed var(--brass)}
+.cost-calc .track b.t {display:block;font-size:16px;margin-bottom:3px}
+.cost-calc .frontstats {border:1.5px solid var(--brass);background:#f7efdd;border-radius:14px;padding:14px 16px;margin-top:16px}
+.cost-calc .ptable th,
+.cost-calc .ptable tfoot th,
+.cost-calc .ptable .pt-youpay th,
+.cost-calc .pc-sec {margin-top:22px}
+.cost-calc .pc-h {font-family:var(--serif);font-size:21px;font-weight:600}
+.cost-calc .pc-hsub {font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+@media(min-width:760px){
+}
+.cost-calc .pc-eye {font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-d);font-weight:700}
+.cost-calc .pc-name {font-family:var(--serif);font-size:20px;font-weight:600;margin-top:4px}
+.cost-calc .pc-tag {font-size:13.5px;color:var(--mut);margin-top:5px;line-height:1.45;min-height:38px}
+.cost-calc .pc-price {font-family:var(--serif);font-size:24px;font-weight:700;margin-top:12px;line-height:1.25}
+.cost-calc .pc-price.sm {font-size:21px}
+.cost-calc .pc-cap {font-size:12px;color:var(--mut);margin-top:2px}
+.cost-calc .pc-sub {font-size:13.5px;color:var(--brass-d);font-weight:600;margin-top:6px}
+.cost-calc .pc-btn {margin-top:16px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:12px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.cost-calc .pc-btn:hover {opacity:.88}
+.cost-calc .pc-list {list-style:none;text-align:left;margin-top:18px}
+.cost-calc .pc-list li {padding:9px 0;font-size:13.5px;line-height:1.45;border-top:1px solid var(--line)}
+.cost-calc .pc-lines {text-align:left;margin-top:16px}
+.cost-calc .pc-line {display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13px;border-top:1px solid var(--line)}
+.cost-calc .pc-line span {color:var(--mut)}
+.cost-calc .pc-line b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.cost-calc .pc-line.tot {font-weight:700}
+.cost-calc .pc-line.tot span {color:var(--ink)}
+.cost-calc .pc-you {font-size:12.5px;color:var(--mut);margin-top:12px;text-align:left}
+.cost-calc .pc-foot {font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:auto;padding-top:14px;text-align:left}
+.cost-calc .acc-group {margin-top:12px;display:grid;gap:10px}
+.cost-calc .acc {background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.cost-calc .acc.hot {border-color:var(--brass);background:#fdfaf2}
+.cost-calc .acc-head {width:100%;display:flex;align-items:center;gap:12px;padding:16px 18px;background:none;border:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.cost-calc .acc-name {flex:1;font-family:var(--serif);font-size:18.5px;font-weight:600;line-height:1.25}
+.cost-calc .acc-eye {display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-d);font-weight:700}
+.cost-calc .acc-price {font-family:var(--serif);font-size:19px;font-weight:700;white-space:nowrap}
+.cost-calc .acc-right {text-align:right}
+.cost-calc .acc-tag {display:block;font-size:11.5px;font-weight:700;margin-top:2px}
+.cost-calc .acc-pv {display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin-top:2px;white-space:nowrap}
+.cost-calc .acc-tag.green {color:#1f7a3d}
+.cost-calc .acc-tag.red {color:#b3261e}
+.cost-calc .acc-chev {flex:none;color:var(--brass);transition:transform .3s}
+.cost-calc .acc.open .acc-chev {transform:rotate(180deg)}
+.cost-calc .acc-body {display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.cost-calc .acc.open .acc-body {grid-template-rows:1fr}
+.cost-calc .acc-inner {overflow:hidden;min-height:0}
+.cost-calc .acc-pad {padding:2px 18px 18px}
+.cost-calc .acc .pc-tag {min-height:0;margin-top:0}
+.cost-calc .acc .pc-lines {margin-top:4px}
+.cost-calc .acc .pc-foot {margin-top:0}
+.cost-calc .see-more {display:inline-block;margin-top:14px;background:none;border:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--brass-d);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.cost-calc .info {position:relative;margin-top:10px}
+.cost-calc .info-btn {display:inline-flex;align-items:center;gap:7px;background:none;border:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--brass-d);cursor:pointer;padding:4px 0}
+.cost-calc .info-ico {width:19px;height:19px;border:1.5px solid var(--brass-d);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-style:italic;font-family:var(--serif);flex:none}
+.cost-calc .info-tip {position:absolute;left:0;top:calc(100% + 8px);width:min(600px,88vw);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(20,26,38,.2);padding:14px 16px;font-size:12.5px;line-height:1.6;color:var(--mut);z-index:70;opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity .16s,transform .16s;max-height:46vh;overflow:auto;text-align:left;font-weight:400}
+.cost-calc .info:hover .info-tip,
+.cost-calc .info:focus-within .info-tip,
+.cost-calc .info.on .info-tip {opacity:1;pointer-events:auto;transform:none}
+@media(max-width:640px){
+.cost-calc .acc-price {font-size:16px}
+.cost-calc .acc-name {font-size:16.5px}
+.cost-calc .acc-head {padding:14px}
+.cost-calc .acc-pad {padding:2px 14px 16px}
+}
+@media (prefers-reduced-motion: reduce){
+.cost-calc .acc-body,
+.cost-calc .acc-chev,
+.cost-calc .info-tip {transition:none}
+}
+@media(max-width:640px){
+.cost-calc .ptable th,
+}
+.cost-calc .frow {display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14px;line-height:1.5}
+.cost-calc .frow+.frow {border-top:1px solid var(--line)}
+.cost-calc .frow span {color:var(--mut);font-weight:600}
+.cost-calc .frow b {text-align:right;font-weight:700}
+.cost-calc .frow b .big {font-family:Georgia,serif;font-size:21px}
+@media (min-width:700px){
+}
+.cost-calc .tabs {display:flex;gap:8px;margin-top:18px}
+.cost-calc .tab {flex:1;padding:12px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fbf8f1;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}
+.cost-calc .tab small {display:block;font-weight:400;font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.cost-calc .tab.sel {border-color:var(--brass);background:#f3ead6;box-shadow:0 0 0 1px var(--brass)}
+.cost-calc .panel {display:none;margin-top:14px}
+.cost-calc .panel.on {display:block}
+.cost-calc .walk {margin-top:10px}
+.cost-calc .wsec {font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:16px 0 2px}
+.cost-calc .wsec:first-child {margin-top:4px}
+.cost-calc .wline {display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.cost-calc .wline span:last-child {white-space:nowrap;font-weight:600;text-align:right}
+.cost-calc .wline.muted {color:var(--mut)}
+.cost-calc .wline.muted span:last-child {font-weight:400;font-size:12.5px;white-space:normal}
+.cost-calc .wline.sub {border-bottom:none;border-top:2px solid var(--ink);margin-top:4px;padding-top:9px;font-weight:700}
+.cost-calc .vscard {border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cost-calc .vscard.win {border-color:var(--brass);background:#f7efdd}
+.cost-calc .vscard .vl {font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.cost-calc .vscard .vb {font-family:Georgia,serif;font-size:23px;font-weight:600;margin:5px 0 4px;line-height:1.2}
+.cost-calc .vscard p {font-size:13px;line-height:1.55;color:#3a4048}
+.cost-calc .clock {margin-top:16px;font-size:14.5px;line-height:1.6;background:var(--ink);color:var(--paper);border-radius:14px;padding:16px 18px}
+.cost-calc .clock b {color:#fff}
+.cost-calc .statenote {font-size:13.5px;line-height:1.55;margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef3ec;color:#2f4630}
+.cost-calc .statenote.warn {background:#f9e9e4;color:#7a2d1d}
+.cost-calc .leadknown {font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:10px}
+.cost-calc .lead {margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.cost-calc .lead h3 {font-size:16.5px;margin-bottom:6px}
+.cost-calc .lead p {font-size:13.5px;color:#3a4048;line-height:1.55;margin-bottom:12px}
+.cost-calc .small {font-size:12.5px;line-height:1.6;color:var(--mut);margin-top:16px}
+.cost-calc .card {box-shadow:0 12px 36px rgba(27,42,74,.09)}
+.cost-calc .gates {display:flex;position:relative;margin:16px 0 2px}
+.cost-calc .gates::before {content:"";position:absolute;top:13px;left:10%;right:10%;height:2px;background:var(--line)}
+.cost-calc .gate {flex:1;text-align:center;position:relative;z-index:1}
+.cost-calc .gate i {display:block;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.cost-calc .gate.done i {background:var(--brass);border-color:var(--brass)}
+.cost-calc .gate.done i::after {content:"\2713";color:#fff;font-size:14px;font-style:normal;line-height:23px;display:block;text-align:center}
+.cost-calc .gate.now i {border-color:var(--brass);box-shadow:0 0 0 4px rgba(154,117,64,.18)}
+.cost-calc .gate span {font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.cost-calc .gate.done span {color:#3a4048}
+.cost-calc .gate.now span {color:var(--ink);font-weight:700}
+.cost-calc .chips {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cost-calc .chip {font-size:12.5px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;color:#3a4048;font-family:inherit}
+.cost-calc .chip:hover {border-color:var(--brass)}
+.cost-calc .chip b {color:var(--brass-d)}
+.cost-calc .step.on {animation:stepIn .38s ease both}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cost-calc .relstrip {margin:6px 0 4px}
+.cost-calc .relrow {display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;margin-top:7px;font-size:12.5px;color:var(--mut)}
+.cost-calc .relbar {height:7px;background:#eee7d7;border-radius:99px;overflow:hidden}
+.cost-calc .relbar i {display:block;height:100%;background:var(--brass);border-radius:99px;width:0;transition:width .9s ease}
+.cost-calc .relbar.tan i {background:#c9a86a}
+.cost-calc .relbar.sale i {background:#8a8f98}
+@media (prefers-reduced-motion: reduce){
+.cost-calc .step.on {animation:none}
+.cost-calc .relbar i {transition:none}
+}

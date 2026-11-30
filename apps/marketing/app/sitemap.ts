@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/faq",
     "/free-tools",
+    "/free-tools/cost-calculator",
     "/business-owners",
     "/four-month-path",
     "/benefits",
