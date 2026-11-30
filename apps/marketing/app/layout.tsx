@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/react'
 import { Cormorant_Garamond, DM_Mono, Inter } from 'next/font/google'
 import './globals.css'
-import { Navigation } from './components/layout/Navigation'
-import { GlobalHeader } from './components/layout/GlobalHeader'
-import { GlobalFooter } from './components/layout/GlobalFooter'
+import { SiteHeader } from './components/layout/SiteHeader'
+import { SiteFooter } from './components/layout/SiteFooter'
 import { MaintenanceBanner } from './components/layout/MaintenanceBanner'
 import { ConvexClientProvider } from './components/providers/ConvexProvider'
 import { HomeModalProvider } from './home/components/HomeModalProvider'
@@ -151,10 +150,11 @@ export default function RootLayout({
                     the homepage in app/page.tsx. */}
                 <HomeModalProvider>
                   <MaintenanceBanner />
-                  <GlobalHeader />
-                  <Navigation />
+                  {/* Ink Phase 1: the pill nav + unified SiteFooter replace
+                      the GlobalHeader / Navigation / GlobalFooter chrome. */}
+                  <SiteHeader />
                   {children}
-                  <GlobalFooter />
+                  <SiteFooter />
                   <WebMCP />
                 </HomeModalProvider>
               </ConvexClientProvider>

@@ -198,6 +198,55 @@ export function HomeInkSections() {
         </div>
       </section>
 
+      {/* For Professionals (D1 A, Phase 1) — the real section carrying
+          id="professionals"; the anchor sat on the footer before this.
+          Four cards, one per profession page, in the proof-card pattern.
+          Card copy is draft for Stefano's review. */}
+      <section className="ink-light ink-section-pad" id="professionals" style={{ paddingTop: 0 }}>
+        <div className="ink-wrap">
+          <p className="ink-kicker ink-reveal">For professionals</p>
+          <h2 className="ink-reveal">The professionals owners already trust</h2>
+          <p className="ink-section-lede ink-reveal">
+            Attorneys, brokers, CPAs, and wealth managers each get a page written for their side
+            of the table.
+          </p>
+          <div className="ink-proof-grid ink-grid-4">
+            <Link className="ink-proof-card ink-reveal" href="/legal-practices">
+              <h3>Attorneys</h3>
+              <p>
+                What an employee-ownership closing asks of the owner&rsquo;s counsel — structure,
+                documents, and Section 1042.
+              </p>
+              <span className="ink-go">For attorneys</span>
+            </Link>
+            <Link className="ink-proof-card ink-reveal" href="/brokers">
+              <h3>Brokers</h3>
+              <p>
+                A full-price path for listings that stall: the buyer is the seller&rsquo;s own
+                employees.
+              </p>
+              <span className="ink-go">For brokers</span>
+            </Link>
+            <Link className="ink-proof-card ink-reveal" href="/accounting-firms">
+              <h3>CPAs</h3>
+              <p>
+                The numbers side of the transition — earnings quality, tax treatment, and
+                verified gates.
+              </p>
+              <span className="ink-go">For CPAs</span>
+            </Link>
+            <Link className="ink-proof-card ink-reveal" href="/wealth-managers">
+              <h3>Wealth Managers</h3>
+              <p>
+                What a sale to employees means for your client&rsquo;s proceeds, seller note, and
+                long-term plan.
+              </p>
+              <span className="ink-go">For wealth managers</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Founder statement — three blocks, one row */}
       <section className="ink-statement" id="about">
         <div className="ink-wrap">

@@ -1,0 +1,115 @@
+/* ── SITE FOOTER — dark ink panel, ruled mock (Phase 1) ───────────────────
+   On the shared --ink-* tokens (app/styles/site-ink.css). Small text sits
+   at the --ink-paper-dim tone (72%) or stronger per the audit contrast
+   fix; the .site-gold foil lives in site-ink.css. No phone/email here
+   (D13 A); location is "San Francisco, CA" only (D14 B). */
+
+.site-footer {
+  background: var(--ink-bg);
+  color: var(--ink-paper);
+  border-top: 1px solid var(--ink-line);
+  padding: 64px 0 40px;
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.site-footer-wrap { max-width: var(--ink-maxw); margin: 0 auto; padding: 0 32px; }
+
+.site-footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(5, 1fr);
+  gap: 40px 32px;
+}
+
+.site-footer-brand .site-wordmark { font-size: 19px; }
+.site-footer-tagline {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-paper-dim);
+  max-width: 300px;
+}
+.site-footer-loc {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: var(--ink-paper-dim);
+}
+.site-footer-cta {
+  display: inline-block;
+  margin-top: 24px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 22px;
+  border: none;
+  border-radius: var(--ink-radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.site-footer-contact {
+  display: block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-paper);
+  text-decoration: none;
+}
+.site-footer-contact:hover { color: var(--ink-accent); }
+
+.site-footer-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-paper);
+  margin-bottom: 16px;
+}
+.site-footer-link {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-paper-dim);
+  text-decoration: none;
+  margin-top: 10px;
+  transition: color 0.2s ease;
+}
+.site-footer-link:hover { color: var(--ink-paper); }
+
+.site-footer-bottom {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--ink-paper-dim);
+}
+.site-footer-legal-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+}
+.site-footer-modal-link {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-paper-dim);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.site-footer-modal-link:hover { color: var(--ink-paper); }
+
+@media (max-width: 960px) {
+  .site-footer-main { grid-template-columns: 1fr 1fr; }
+  .site-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .site-footer { padding: 52px 0 34px; }
+  .site-footer-wrap { padding: 0 20px; }
+  .site-footer-main { grid-template-columns: 1fr; }
+}
