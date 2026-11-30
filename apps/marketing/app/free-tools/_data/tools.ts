@@ -35,6 +35,12 @@ export const toolGroups: ToolGroup[] = [
       "The money side of selling to your employees — the full cost, the timeline, and what the business is worth to the people who built it.",
     cards: [
       {
+        name: "ESOP Cost Calculator",
+        promise:
+          "Your numbers against the published cost stack, with a three-way after-tax comparison of what you'd keep.",
+        href: "/free-tools/cost-calculator",
+      },
+      {
         name: "Pricing & the Full Cost Stack",
         promise:
           "Every fee in the open: Self Guided at $3,000, Managed at $75K / $100K / $125K by tier, and the partner costs on top.",
@@ -174,11 +180,5 @@ export const upcomingTools: UpcomingTool[] = [
     name: "§1042 Eligibility Checker",
     promise:
       "Entity, percentage, holding period, and reinvestment intent — an educational read on eligibility, not advice.",
-  },
-  {
-    step: 12,
-    name: "ESOP Cost Calculator",
-    promise:
-      "Your numbers against the published cost stack, with a three-way after-tax comparison of what you'd keep.",
   },
 ];
