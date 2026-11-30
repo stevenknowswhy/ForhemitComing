@@ -52,7 +52,7 @@ export function Footer({ onLegalClick, onSitemapClick, variant = "sticky" }: Foo
             <a href="mailto:contact@forhemit.com" className="footer-nav-link">
               contact@forhemit.com
             </a>
-            <span>55 9th Street, San Francisco, CA</span>
+            <span>San Francisco, CA</span>
           </p>
         </div>
 
