@@ -27,6 +27,7 @@ const sitemapSections: SitemapSection[] = [
     links: [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
+      { label: "Press & Media", href: "/press" },
       { label: "Pricing", href: "/pricing" },
       { label: "Pricing One-Pager", href: "/pricing/one-pager" },
       { label: "Contact", href: "/contact" },

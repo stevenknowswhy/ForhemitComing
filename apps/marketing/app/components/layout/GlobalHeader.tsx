@@ -25,7 +25,7 @@ export function GlobalHeader() {
   }
 
   // Hide on the ink subpages (they carry the ink pill nav, like the homepage)
-  if (pathname === "/benefits" || pathname === "/how-we-do-it-differently") {
+  if (pathname === "/benefits" || pathname === "/how-we-do-it-differently" || pathname === "/press") {
     return null;
   }
 

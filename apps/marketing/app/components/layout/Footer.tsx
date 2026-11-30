@@ -28,6 +28,7 @@ const COMPANY_LINKS = [
   { href: "/blog", label: "Insights" },
   { href: "/the-exit-crisis", label: "The Exit Crisis" },
   { href: "/beyond-the-balance-sheet", label: "Beyond the Balance Sheet" },
+  { href: "/press", label: "Press & Media" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -51,7 +52,7 @@ export function Footer({ onLegalClick, onSitemapClick, variant = "sticky" }: Foo
             <a href="mailto:contact@forhemit.com" className="footer-nav-link">
               contact@forhemit.com
             </a>
-            <span>55 9th Street, San Francisco, CA</span>
+            <span>San Francisco, CA</span>
           </p>
         </div>
 
