@@ -7,6 +7,7 @@ import { GlobalHeader } from './components/layout/GlobalHeader'
 import { GlobalFooter } from './components/layout/GlobalFooter'
 import { MaintenanceBanner } from './components/layout/MaintenanceBanner'
 import { ConvexClientProvider } from './components/providers/ConvexProvider'
+import { HomeModalProvider } from './home/components/HomeModalProvider'
 import { ThemeProvider } from './components/providers/ThemeProvider'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SentryProvider } from './components/providers/SentryProvider'
@@ -144,12 +145,18 @@ export default function RootLayout({
           <ErrorBoundary>
             <SentryProvider>
               <ConvexClientProvider convexUrl={env.NEXT_PUBLIC_CONVEX_URL}>
-                <MaintenanceBanner />
-                <GlobalHeader />
-                <Navigation />
-                {children}
-                <GlobalFooter />
-                <WebMCP />
+                {/* Phase 0c (D2 A): the Check/intake modal provider lives in
+                    the root layout so every Check button on every route
+                    opens the one modal (D3 A). It previously wrapped only
+                    the homepage in app/page.tsx. */}
+                <HomeModalProvider>
+                  <MaintenanceBanner />
+                  <GlobalHeader />
+                  <Navigation />
+                  {children}
+                  <GlobalFooter />
+                  <WebMCP />
+                </HomeModalProvider>
               </ConvexClientProvider>
             </SentryProvider>
           </ErrorBoundary>

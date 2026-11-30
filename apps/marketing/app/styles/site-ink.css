@@ -1,0 +1,64 @@
+/* ── SITE INK THEME — shared DeepBook-ink tokens + scope (Phase 0c, 2026-11-30) ──
+   The ink design tokens were born scoped to .home-ink in
+   app/home/styles/home-ink.css (homepage only). Phase 0c promotes them to
+   a shared site theme so every route builds on the same values:
+   - the --ink-* tokens live on :root below (single source of truth;
+     .home-ink no longer redefines them), and
+   - .site-ink is the shared theme scope for ink surfaces outside the
+     homepage (the Phase 1 chrome consumes it first). It mirrors the
+     .home-ink base so both scopes render identically.
+
+   F1 heading-specificity lesson (PR #86, 2026-11-27), baked in:
+   globals.css sets h1–h6 as DIRECT element rules (Cormorant serif,
+   var(--text-primary)). A direct rule beats color inherited from a scope
+   class, so ink headings on dark surfaces rendered dark-on-dark until
+   each scope declared its own heading family/color (.scope hN,
+   specificity 0-1-1) with dark surfaces opting back into paper
+   explicitly (0-2-1+). Any new ink scope must carry the same guards —
+   do not remove the ones below. */
+
+:root {
+  --ink-bg: #0c1210;
+  --ink-bg-raised: #131b17;
+  --ink-line: rgba(244, 242, 236, 0.14);
+  --ink-paper: #f4f2ec;
+  --ink-paper-dim: rgba(244, 242, 236, 0.72);
+  --ink-paper-faint: rgba(244, 242, 236, 0.42);
+  --ink-light-bg: #efebe2;
+  --ink-text: #14201a;
+  --ink-text-dim: rgba(20, 32, 26, 0.66);
+  --ink-text-line: rgba(20, 32, 26, 0.14);
+  --ink-accent: #2e7d52;
+  --ink-accent-deep: #0f5132;
+  --ink-radius: 999px;
+  --ink-maxw: 1200px;
+}
+
+.site-ink {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  background: var(--ink-bg);
+  color: var(--ink-paper);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.site-ink ::selection { background: var(--ink-accent); color: #fff; }
+.site-ink a { color: inherit; }
+
+/* Heading guard — see the F1 note above. Default is the LIGHT-surface
+   color; dark surfaces opt back into paper explicitly. */
+.site-ink h1,
+.site-ink h2,
+.site-ink h3,
+.site-ink h4 {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  color: var(--ink-text);
+}
+.site-ink .ink-dark h1,
+.site-ink .ink-dark h2,
+.site-ink .ink-dark h3 { color: var(--ink-paper); }
+
+/* Anchor targets clear the sticky pill nav. */
+.site-ink section[id],
+.site-ink footer[id] { scroll-margin-top: 96px; }
