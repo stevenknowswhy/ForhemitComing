@@ -1,0 +1,115 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   BUSINESS OWNERS — INK RESKIN (Ink Phase 3, 2026-11-30)
+   Imported LAST in business-owners.css. The page's stylesheet system is
+   variable-driven, so the reskin is a scoped variable remap onto the shared
+   ink tokens (app/styles/site-ink.css) plus dark-band flips for the hero,
+   the 120-days section (.section-dark), and the closing CTA — the homepage
+   band pattern. Copy and markup are untouched; gold is reserved for the
+   Check button (.site-gold). The confidential intake modal (.ci-*) renders
+   outside the page wrapper, so it receives the same light remap directly.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.business-owners-wrapper,
+.ci-modal {
+  --bo-bg: #ffffff;
+  --bo-bg-secondary: #f8f5ee;
+  --bo-bg-dark: var(--ink-bg);
+  --bo-text-primary: var(--ink-ink);
+  --bo-text-secondary: #4d5a52;
+  --bo-accent: var(--ink-accent-deep);
+  --bo-accent-light: #8a6d35;
+  --bo-muted: #4d5a52;
+  --bo-border: rgba(19, 27, 23, 0.16);
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: #8a6d35;
+  --color-brand-subtle: var(--ink-accent-soft);
+  --color-brand-border: rgba(154, 124, 58, 0.45);
+  --text-primary: var(--ink-ink);
+  --text-secondary: #4d5a52;
+  --text-muted: #6a756d;
+  --text-inverse: var(--ink-paper);
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f5ee;
+  --bg-tertiary: var(--ink-bg);
+  --bg-card: #ffffff;
+  --border-subtle: rgba(19, 27, 23, 0.12);
+  --border-accent: rgba(19, 27, 23, 0.22);
+  --shadow-medium: 0 16px 40px rgba(19, 27, 23, 0.12);
+  --shadow-soft: 0 8px 24px rgba(19, 27, 23, 0.08);
+  --glow-subtle: 0 10px 30px rgba(154, 124, 58, 0.16);
+  --glow-brand: 0 0 24px rgba(198, 158, 74, 0.22);
+}
+
+/* The fixed mesh background belongs to the old theme; the ink page is flat. */
+.business-owners-background { background: #ffffff; }
+.business-owners-background::after { display: none; }
+.business-owners-main { padding-top: 10px; }
+
+/* ── Dark bands: hero, 120-days (.section-dark), closing CTA ── */
+.business-owners-hero,
+.business-owners-wrapper .section-dark,
+.business-owners-cta {
+  --bo-text-primary: var(--ink-paper);
+  --bo-text-secondary: var(--ink-paper-dim);
+  --bo-accent: var(--ink-accent);
+  --text-primary: var(--ink-paper);
+  --text-secondary: var(--ink-paper-dim);
+  --text-muted: var(--ink-paper-dim);
+  --color-brand: var(--ink-accent);
+  --bg-card: var(--ink-panel);
+  --bg-secondary: var(--ink-panel);
+  --border-subtle: var(--ink-line);
+  --bo-border: var(--ink-line);
+}
+
+.business-owners-hero {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(198, 158, 74, 0.16), transparent 60%),
+    var(--ink-bg);
+  border-bottom: none;
+}
+.business-owners-wrapper .section-dark { background: var(--ink-bg); }
+.business-owners-cta { background: var(--ink-bg); border-top: none; }
+
+/* Hero secondary CTA on the dark band */
+.business-owners-hero .hch-hero-cta-secondary {
+  color: var(--ink-paper);
+  border-color: var(--ink-line);
+}
+.business-owners-hero .hch-hero-cta-secondary:hover,
+.business-owners-hero .hch-hero-cta-secondary:focus-visible {
+  color: var(--ink-accent);
+  border-color: var(--ink-accent);
+}
+
+/* The Check button (shared modal opener) */
+.bo-check-btn {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  padding: 0.95rem 1.9rem;
+  border: none;
+  border-radius: var(--ink-radius);
+  cursor: pointer;
+}
+
+/* Closing CTA buttons on the dark band: paper primary, ghost outline.
+   (The intake button is not the Check, so it does not take the gold.) */
+.business-owners-cta .cta-button {
+  background: var(--ink-paper);
+  color: var(--ink-ink);
+}
+.business-owners-cta .cta-button:hover {
+  background: var(--ink-accent-soft);
+  color: var(--ink-ink);
+}
+.business-owners-cta .cta-button-ghost {
+  color: var(--ink-paper);
+  border-color: var(--ink-line);
+}
+.business-owners-cta .cta-button-ghost:hover {
+  border-color: var(--ink-accent);
+  color: var(--ink-accent);
+}
