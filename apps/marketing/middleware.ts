@@ -102,11 +102,15 @@ async function adminAuthResponse(
  * Blog unknown-slug guard (D15, ruled 2026-11-30). Unknown /blog/<slug>
  * requests 500 inside the article route before its notFound() can run
  * (PR #94 residual). This guard resolves the slug against Convex first:
- * a confirmed miss is rewritten to a minimal route that calls
- * notFound(), yielding the site's real 404. Any doubt — Convex error,
- * timeout, or the post exists — falls through to the article route
- * unchanged. The three essay slugs never reach here: the next.config
- * redirects for them run before middleware.
+ * a confirmed miss is rewritten to a path that has no route, so Next
+ * serves its routing-level 404 — the site's real 404 page with a real
+ * 404 status. (PR #99 first rewrote to a minimal page calling
+ * notFound(); live verification showed that returns the 404 content
+ * with a 200 status — a soft-404 — because the streamed shell commits
+ * 200 before notFound() resolves.) Any doubt — Convex error, timeout,
+ * or the post exists — falls through to the article route unchanged.
+ * The three essay slugs never reach here: the next.config redirects
+ * for them run before middleware.
  */
 async function blogSlugGuard(
   request: NextRequest
@@ -132,7 +136,7 @@ async function blogSlugGuard(
     const data = (await res.json()) as { status?: string; value?: unknown };
     if (data.status === "success" && data.value === null) {
       const url = request.nextUrl.clone();
-      url.pathname = "/blog-article-missing";
+      url.pathname = "/blog-article-not-found";
       url.search = "";
       return NextResponse.rewrite(url);
     }
