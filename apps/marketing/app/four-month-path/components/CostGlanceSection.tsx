@@ -16,11 +16,11 @@ export function CostGlanceSection() {
       </p>
       <div className="fmp-cost-card">
         <div className="fmp-cost-card-inner">
-          <p className="fmp-cost-range">3&ndash;5%</p>
-          <p className="fmp-cost-of">of valuation</p>
-          <p className="fmp-cost-note">Forhemit&apos;s Custom Services fee</p>
+          <p className="fmp-cost-range">$75K&ndash;$125K</p>
+          <p className="fmp-cost-of">by tier, fixed</p>
+          <p className="fmp-cost-note">Forhemit&apos;s Managed engagement fee</p>
           <ul className="fmp-cost-points">
-            <li>Our fee for running the transition, set in a written fee document after independent valuation</li>
+            <li>Our fee for running the transition — a fixed fee by tier, agreed in writing before the work begins and paid at the roadmap&rsquo;s gates</li>
             <li>Professional partners are engaged and paid by you directly, at written estimates you approve first</li>
             <li>The full cost picture — our fee plus typical partner costs — is on our Pricing page</li>
           </ul>

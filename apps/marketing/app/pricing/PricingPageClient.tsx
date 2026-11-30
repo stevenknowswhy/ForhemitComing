@@ -42,7 +42,7 @@ const CONTRAST_ROWS: { label: string; self: string; custom: string }[] = [
   {
     label: "Price",
     self: "$3,000 one-time",
-    custom: "3–5% of valuation, set in a written fee document",
+    custom: "$75,000, $100,000, or $125,000 by tier — a fixed fee, agreed in writing at signing",
   },
   {
     label: "Support",
@@ -52,7 +52,7 @@ const CONTRAST_ROWS: { label: string; self: string; custom: string }[] = [
   {
     label: "If it goes wrong",
     self: "Full refund before your roadmap is delivered, and for 14 days after",
-    custom: "No figure is agreed until you have seen it in writing, after an independent valuation",
+    custom: "Gate fees are due only when their gate clears; if a gate stops the deal, the retainer is refunded",
   },
 ];
 
@@ -69,7 +69,7 @@ const PARTNER_CATEGORIES = [
 const FAQS: { q: string; a: React.ReactNode }[] = [
   {
     q: "How does the Upgrade Credit work?",
-    a: "Buy Self Guided and start Custom Services within 12 months, and the full $3,000 is credited toward the Custom Services fee. After 12 months, the credit no longer applies.",
+    a: "Buy Self Guided and start a Managed engagement within 12 months, and the full $3,000 is credited toward the Managed engagement fee. After 12 months, the credit no longer applies.",
   },
   {
     q: "What happens if Forhemit declines my application?",
@@ -98,7 +98,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "What does Self Guided never include?",
-    a: "A dedicated lead, or Forhemit performing the transition steps — that is Custom Services. Legal, tax, or valuation work itself — partners do that work under their own engagements. Any guarantee of financing, valuation, or closing — the guarantee in this product is the money-back guarantee, and it is about our fee, not the deal's outcome. And holding client funds, in any amount, at any stage.",
+    a: "A dedicated lead, or Forhemit performing the transition steps — that is Managed. Legal, tax, or valuation work itself — partners do that work under their own engagements. Any guarantee of financing, valuation, or closing — the guarantee in this product is the money-back guarantee, and it is about our fee, not the deal's outcome. And holding client funds, in any amount, at any stage.",
   },
 ];
 
@@ -134,8 +134,8 @@ export function PricingPageClient() {
             </p>
             <p className="pr-card-body">
               Why $3,000: everything a transition needs except the person running it — the roadmap,
-              the partners, the financing help, the document system, and closing coordination. A
-              led engagement costs 3–5% of valuation because a dedicated lead runs the 120 days with you.
+              the partners, the financing help, the document system, and closing coordination. A Managed
+              engagement costs $75,000–$125,000 by tier because a dedicated lead runs the 120 days with you.
             </p>
             <ul className="pr-list">
               {SELF_SERVICE_SHORT_LIST.map((item) => (
@@ -155,18 +155,18 @@ export function PricingPageClient() {
                 delivered, and for 14 days after.
               </p>
               <p className="pr-credit">
-                Start Custom Services within 12 months and the full $3,000 is credited toward it.
+                Start a Managed engagement within 12 months and the full $3,000 is credited toward the Managed engagement fee.
               </p>
             </div>
           </article>
 
           <article className="pr-card">
-            <p className="pr-card-eyebrow">Custom Services</p>
+            <p className="pr-card-eyebrow">Managed</p>
             <p className="pr-price">
-              3–5% <span className="pr-price-note">of valuation</span>
+              $75K–$125K <span className="pr-price-note">by tier, fixed</span>
             </p>
             <p className="pr-card-body">
-              Forhemit's Custom Services fee is 3–5% of the independent valuation, set in a written fee document after that valuation. It is our fee for running your transition. The independent professionals your transition needs — attorney, valuation firm, trustee, lender, administrator — are engaged by you directly and paid by you directly, each after a written estimate you approve. Their fees are not included in our 3–5%, and we publish what they typically add, below, because you should see the whole cost before you start, not after.
+              Forhemit's Managed engagement fee is fixed by tier — $75,000, $100,000, or $125,000, set by your company's QofE-normalized TTM EBITDA, agreed in writing before the work begins, and paid in milestones at the roadmap's gates. It is our fee for running your transition. The independent professionals your transition needs — attorney, valuation firm, trustee, lender, administrator — are engaged by you directly and paid by you directly, each after a written estimate you approve. Their fees are not included in our fee, and we publish what they typically add, below, because you should see the whole cost before you start, not after.
             </p>
             <p className="pr-card-body">
               What it adds: a dedicated lead runs the Four-Month Path with you — the same roadmap,
@@ -178,11 +178,11 @@ export function PricingPageClient() {
                 Book a call
               </Link>
               <p className="pr-under-cta">
-                No figure is agreed until you have seen it in writing, after an independent
-                valuation — the appraiser works for neither side.
+                Your tier and fee are fixed in writing at signing — the fee never depends on
+                the valuation, and the appraiser works for neither side.
               </p>
               <p className="pr-credit">
-                Start with Self Guided and the full $3,000 is credited toward Custom Services if you start within 12 months.
+                Start with Self Guided and the full $3,000 is credited toward the Managed engagement fee if you start within 12 months.
               </p>
             </div>
           </article>
@@ -191,6 +191,62 @@ export function PricingPageClient() {
           Deciding with a spouse, a CPA, or a co-owner?{" "}
           <Link href="/pricing/one-pager">The one-page summary</Link> puts both offers, the
           guarantee, and the gates on a single page you can hand them.
+        </p>
+      </section>
+
+      {/* ── Managed fee tiers (fee-model ruling 2026-11-22, sample §2) ── */}
+      <section className="pr-section" id="tiers">
+        <h2 className="pr-h2">The Managed fee, by tier.</h2>
+        <p className="pr-body pr-narrow">
+          The Managed engagement fee is a fixed fee, set by your company's
+          QofE-normalized TTM EBITDA, agreed in writing with your CPA at signing, and
+          fixed thereafter. It is paid by the operating company in four milestones tied
+          to the roadmap's gates — no payment beyond the retainer is due unless its
+          gate clears.
+        </p>
+        <table className="pr-cost-table">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">TTM EBITDA (QofE-normalized)</th>
+              <th scope="col">Retainer</th>
+              <th scope="col">Gate fees</th>
+              <th scope="col">Success balance</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>$3,000,000 – less than $5,000,000</td>
+              <td>$15,000</td>
+              <td>$25,000</td>
+              <td>$35,000</td>
+              <td><strong>$75,000</strong></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>$5,000,000 – $10,000,000</td>
+              <td>$25,000</td>
+              <td>$30,000</td>
+              <td>$45,000</td>
+              <td><strong>$100,000</strong></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>$10,000,000 – $15,000,000</td>
+              <td>$25,000</td>
+              <td>$35,000</td>
+              <td>$65,000</td>
+              <td><strong>$125,000</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p className="pr-note">
+          Companies below $3,000,000 in adjusted EBITDA are served by the Self Guided
+          Transition Service; this schedule prices the managed engagement. The Annual
+          Stewardship Fee — a separate post-close engagement, Managed only — is 2.5% of
+          EBITDA annually for 12–24 months.
         </p>
       </section>
 
@@ -241,7 +297,7 @@ export function PricingPageClient() {
         </p>
         <p className="pr-body pr-narrow">
           At a $5M valuation, a realistic all-in cost — our fee included — is roughly
-          $270,000–$570,000, in line with the $250,000–$500,000 NCEO reports for most ESOP
+          $195,000–$445,000, in line with the $250,000–$500,000 NCEO reports for most ESOP
           deals. At a $2M valuation those same fixed costs are a much larger share of the price,
           and for some companies an ESOP does not pencil at all. Our Company Fit check tests
           that before you pay anything, and if the numbers do not work we will tell you so — you
@@ -260,7 +316,7 @@ export function PricingPageClient() {
           company's answers and documents, introductions to vetted professionals at the right
           stage, your financing package brought to lender standard, the document vault, and
           closing coordination — with a full refund before your roadmap is delivered and for 14
-          days after, and the full $3,000 credited toward Custom Services if you start within 12
+          days after, and the full $3,000 credited toward the Managed engagement fee if you start within 12
           months.
         </p>
         <div className="pr-boundary">
@@ -282,14 +338,14 @@ export function PricingPageClient() {
         <h2 className="pr-h2">Which offer is for you?</h2>
         <p className="pr-body pr-narrow">
           Choose Self Guided if you have the time to run your own transition and want the
-          toolkit, the partners, and the plan. Choose Custom Services if you want a dedicated
+          toolkit, the partners, and the plan. Choose Managed if you want a dedicated
           lead running the 120 days with you.
         </p>
-        <div className="pr-contrast" role="table" aria-label="Self Guided compared with Custom Services">
+        <div className="pr-contrast" role="table" aria-label="Self Guided compared with Managed">
           <div className="pr-contrast-head" role="row">
             <span role="columnheader" aria-label="Compared point" />
             <span role="columnheader">Self Guided</span>
-            <span role="columnheader">Custom Services</span>
+            <span role="columnheader">Managed</span>
           </div>
           {CONTRAST_ROWS.map((row) => (
             <div className="pr-contrast-row" role="row" key={row.label}>
@@ -328,7 +384,7 @@ export function PricingPageClient() {
             <p className="pr-not-included">
               Not included: Forhemit does not perform the steps that belong to you or your
               partners — preparing financials, drafting plan documents, the valuation itself.
-              The roadmap directs the work; Custom Services is the offer where we run it with
+              The roadmap directs the work; Managed is the offer where we run it with
               you.
             </p>
           </article>
@@ -425,7 +481,7 @@ export function PricingPageClient() {
         <div className="pr-never">
           <h3 className="pr-h3">What Self Guided never includes</h3>
           <ul className="pr-list">
-            <li>A dedicated lead, or Forhemit performing the transition steps — that is Custom Services.</li>
+            <li>A dedicated lead, or Forhemit performing the transition steps — that is Managed.</li>
             <li>Legal, tax, or valuation work itself — partners do that work under their own engagements.</li>
             <li>Any guarantee of financing, valuation, or closing — the guarantee in this product is the money-back guarantee, and it is about our fee, not the deal's outcome.</li>
             <li>Holding client funds, in any amount, at any stage.</li>
@@ -441,7 +497,7 @@ export function PricingPageClient() {
       <section className="pr-section" id="money">
         <h2 className="pr-h2">How we make money — and how we don't.</h2>
         <p className="pr-body pr-narrow">
-          We make money two ways: the $3,000 Self Guided price, and the Custom Services fee of 3–5% of valuation. That is all.
+          We make money two ways: the $3,000 Self Guided price, and the Managed engagement fee — a fixed $75,000, $100,000, or $125,000 by tier. That is all.
         </p>
         <p className="pr-body pr-narrow">{PARTNER_COMPENSATION_DISCLAIMER}</p>
         <p className="pr-body pr-narrow">
@@ -513,7 +569,7 @@ export function PricingPageClient() {
           </li>
         </ol>
         <p className="pr-body pr-narrow">
-          On the Custom path instead? <Link href="/contact">Book a call</Link> — the call stays
+          On the Managed path instead? <Link href="/contact">Book a call</Link> — the call stays
           available at every step of both paths.
         </p>
       </section>
@@ -533,7 +589,7 @@ export function PricingPageClient() {
         <p className="pr-body pr-narrow">
           <strong>If we miss a date that is ours, it costs us, not you.</strong> If a milestone
           Forhemit controls slips by more than ten business days, Self Guided clients may take a
-          full $3,000 refund — the roadmap already delivered stays yours — and Custom Services
+          full $3,000 refund — the roadmap already delivered stays yours — and Managed
           clients receive a $3,000 credit against the fee for each such milestone, and may end
           the engagement at the next stage gate with fees only for stages already completed.
         </p>
@@ -583,7 +639,7 @@ export function PricingPageClient() {
         </p>
         <p className="pr-body pr-narrow">
           What stands in place of a track record: the money-back guarantee above; a full refund
-          if we decline you; and, on Custom engagements, a price that rests on an independent
+          if we decline you; and, on Managed engagements, a price that rests on an independent
           valuation — set by an appraiser who works for neither side.
         </p>
         <p className="pr-body pr-narrow">

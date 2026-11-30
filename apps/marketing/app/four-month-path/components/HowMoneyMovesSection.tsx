@@ -13,11 +13,11 @@ const MONEY_ITEMS = [
   },
   {
     id: "fees",
-    pct: "3\u20135%",
+    pct: "$75K\u2013$125K",
     title: "Our fee",
-    summary: "Of valuation \u2014 Forhemit\u2019s fee only",
+    summary: "Fixed by tier \u2014 Forhemit\u2019s fee only",
     detail:
-      "Forhemit\u2019s fee typically runs 3\u20135% of valuation \u2014 set in a written fee document after independent valuation. It covers Forhemit\u2019s work running your transition. The independent professionals the transaction requires are engaged by you directly and paid by you directly, each after a written estimate you approve \u2014 their fees are not included in our 3\u20135%. The full cost picture is on our Pricing page.",
+      "Forhemit\u2019s fee is a fixed Managed engagement fee \u2014 $75,000, $100,000, or $125,000 by tier, agreed in writing before the work begins and paid at the roadmap\u2019s gates. It covers Forhemit\u2019s work running your transition. The independent professionals the transaction requires are engaged by you directly and paid by you directly, each after a written estimate you approve \u2014 their fees are not included in our fee. The full cost picture is on our Pricing page.",
   },
   {
     id: "tax",

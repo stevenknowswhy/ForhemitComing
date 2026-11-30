@@ -16,7 +16,7 @@ export function FeeTransparencyContent() {
       <div className="ft-context">
         <h3 className="ft-context-title">What it costs, said plainly.</h3>
         <p className="ft-context-body">
-          Forhemit&rsquo;s Custom Services fee is 3&ndash;5% of the independent valuation, set in a written fee document after that valuation. It is our fee for running your transition. The independent professionals your transition needs &mdash; attorney, valuation firm, trustee, lender, administrator &mdash; are engaged by you directly and paid by you directly, each after a written estimate you approve. Their fees are not included in our 3&ndash;5%, and we publish what they typically add on our Pricing page, because you should see the whole cost before you start, not after.
+          Forhemit&rsquo;s Managed engagement fee is fixed by tier &mdash; $75,000, $100,000, or $125,000, set by your company&rsquo;s QofE-normalized TTM EBITDA, agreed in writing before the work begins, and paid in milestones at the roadmap&rsquo;s gates. It is our fee for running your transition. The independent professionals your transition needs &mdash; attorney, valuation firm, trustee, lender, administrator &mdash; are engaged by you directly and paid by you directly, each after a written estimate you approve. Their fees are not included in our fee, and we publish what they typically add on our Pricing page, because you should see the whole cost before you start, not after.
         </p>
       </div>
 

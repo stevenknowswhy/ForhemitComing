@@ -155,8 +155,8 @@ const FEE_CARDS = [
     text: "$3,000, one time.",
   },
   {
-    title: "Custom Services",
-    text: "Forhemit's fee is 3–5% of valuation. Fees charged by independent transaction professionals and other partners are separate.",
+    title: "Managed",
+    text: "Forhemit's fee is a fixed engagement fee — $75,000, $100,000, or $125,000 by tier, paid at roadmap gates. Fees charged by independent transaction professionals and other partners are separate.",
   },
 ] as const;
 
