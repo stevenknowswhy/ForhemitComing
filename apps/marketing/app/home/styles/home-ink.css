@@ -182,7 +182,7 @@
   opacity: 0;
   transition: opacity 0.8s ease;
 }
-.ink-hero-video.ink-on { opacity: 0.5; }
+.ink-hero-video.ink-on { opacity: 1; }
 .ink-hero::after {
   content: "";
   position: absolute;
