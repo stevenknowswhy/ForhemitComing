@@ -20,9 +20,10 @@ export function HomeInkFooter() {
             <Link href="/#about">About</Link>
           </nav>
         </div>
+        {/* No phone/email in any footer (D13 A, extended to the ink footer
+            at Stefano's direction 2026-11-30). The homepage closing section
+            keeps its phone line — that is body copy, not footer. */}
         <div className="ink-footer-meta">
-          <a href="tel:+15104054330">(510) 405-4330</a>
-          <a href="mailto:Stefano.stokes@forhemit.com">Stefano.stokes@forhemit.com</a>
           <span>Employee-ownership transitions, done in the open.</span>
         </div>
       </div>
