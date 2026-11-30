@@ -13,17 +13,14 @@ import "./SiteHeader.css";
  * provider (D2 A / D3 A) — the AssessmentCta island, same as the homepage.
  *
  * Chrome-free routes keep their own patterns: "/" (the ink homepage),
- * /coming-soon, /admin*, /pricing/one-pager (printable), and the three ink
- * subpages that still carry their own ink chrome until Phase 4
- * (/benefits, /how-we-do-it-differently, /press).
+ * /coming-soon, /admin*, /pricing/one-pager (printable). The three ink
+ * subpages (/benefits, /how-we-do-it-differently, /press) graduated to
+ * this shared chrome in Ink Phase 4 (2026-11-30) and are banner routes.
  */
 const CHROME_FREE_ROUTES = new Set([
   "/",
   "/coming-soon",
   "/pricing/one-pager",
-  "/benefits",
-  "/how-we-do-it-differently",
-  "/press",
 ]);
 
 const BANNER_ROUTES = new Set([
@@ -32,6 +29,9 @@ const BANNER_ROUTES = new Set([
   "/pricing",
   "/about",
   "/faq",
+  "/benefits",
+  "/how-we-do-it-differently",
+  "/press",
   "/legal-practices",
   "/brokers",
   "/accounting-firms",

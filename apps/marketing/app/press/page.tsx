@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { HomeModalProvider } from "../home/components/HomeModalProvider";
 import {
   HomeInkEffects,
-  HomeInkFooter,
-  HomeInkHeader,
 } from "../home";
 import "../home/styles/home-ink.css";
 
@@ -23,13 +20,12 @@ export const metadata: Metadata = {
  * conformed model; $3,000 Self Guided credited toward Managed; 120 days
  * from Documents-Ready). Section 1042 is always stated as a deferral.
  * No street address; no partner names (bench is by role only, D7 B).
- * Chrome: the ink header/footer (global chrome hides on this path).
+ * Chrome: graduated to the shared SiteHeader/SiteFooter in Ink
+ * Phase 4 (2026-11-30); the page keeps its ink body sections.
  */
 export default function PressPage() {
   return (
-    <HomeModalProvider>
-      <div className="home-ink">
-        <HomeInkHeader />
+    <div className="home-ink">
 
         <section className="ink-page-hero">
           <div className="ink-wrap">
@@ -173,9 +169,7 @@ export default function PressPage() {
           </div>
         </section>
 
-        <HomeInkFooter />
         <HomeInkEffects />
-      </div>
-    </HomeModalProvider>
+    </div>
   );
 }
