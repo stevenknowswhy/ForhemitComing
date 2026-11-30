@@ -1,4 +1,9 @@
 export { cn } from "./utils";
+export type {
+	TemplateFormHandle,
+	TemplateFormProps,
+	TemplateFormEntry,
+} from "./template-forms";
 export {
 	PHASE_CHART_CONFIG,
 	normalizePhaseKey,

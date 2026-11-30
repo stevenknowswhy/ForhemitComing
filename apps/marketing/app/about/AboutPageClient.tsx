@@ -6,6 +6,7 @@ import "./about-page.css";
 // Section components
 import { HeroSection } from "./_components/sections/HeroSection";
 import { MissionSection } from "./_components/sections/MissionSection";
+import { EvolutionSection } from "./_components/sections/EvolutionSection";
 import { TeamSection } from "./_components/sections/TeamSection";
 import { WhyWeExistSection } from "./_components/sections/WhyWeExistSection";
 import { PBCSection } from "./_components/sections/PBCSection";
@@ -24,6 +25,9 @@ export function AboutPageClient() {
         <HeroSection />
         <PBCSection />
         <MissionSection />
+        {/* Evolution timeline reconnected (Graphify ruling D2 C, 2026-11-29;
+            placement after Mission, before Team, as proposed on the card). */}
+        <EvolutionSection />
         <TeamSection />
         <WhyWeExistSection />
         <FAQSection />
