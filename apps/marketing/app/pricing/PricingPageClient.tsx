@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, lazy, Suspense } from "react";
+import { AssessmentCta } from "../home/components/AssessmentCta";
 import "./pricing.css";
 
 /** Canonical partner-compensation disclaimer (harmonised site-wide 2026-11-17). */
 const PARTNER_COMPENSATION_DISCLAIMER =
   "We do not receive any money or anything else of value — monetary or non-monetary — from any of our professional partners. We do not pay referral fees or anything else of value for introductions, and we do not promise reciprocal referrals.";
-
-const TwoMinuteCheckModal = lazy(() =>
-  import("@/app/home/intake").then((mod) => ({ default: mod.TwoMinuteCheckModal }))
-);
 
 const PARTNER_FREEDOM_LINE =
   "These are recommendations, not requirements. Use your own professionals, or change any of ours at any time — your price, your roadmap, and our support stay exactly the same.";
@@ -103,10 +99,6 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
 ];
 
 export function PricingPageClient() {
-  const [showCheck, setShowCheck] = useState(false);
-
-  const openCheck = () => setShowCheck(true);
-
   return (
     <div className="pr-outer">
       {/* ── Hero ── */}
@@ -118,9 +110,9 @@ export function PricingPageClient() {
           have Forhemit run it with you, month by month. Either way, the destination is the same:
           your employees own 100% of the company.
         </p>
-        <button type="button" className="pr-btn pr-btn-primary pr-hero-cta" onClick={openCheck}>
+        <AssessmentCta className="site-gold pr-btn pr-hero-cta">
           Start the 2-Minute Check
-        </button>
+        </AssessmentCta>
       </section>
 
       {/* ── The two offers ── */}
@@ -147,9 +139,9 @@ export function PricingPageClient() {
               written estimate and approve it before any work starts.
             </p>
             <div className="pr-card-foot">
-              <button type="button" className="pr-btn pr-btn-primary" onClick={openCheck}>
+              <AssessmentCta className="site-gold pr-btn">
                 Check if you qualify
-              </button>
+              </AssessmentCta>
               <p className="pr-under-cta">
                 Covered by the money-back guarantee below: full refund before your roadmap is
                 delivered, and for 14 days after.
@@ -244,9 +236,19 @@ export function PricingPageClient() {
         </table>
         <p className="pr-note">
           Companies below $3,000,000 in adjusted EBITDA are served by the Self Guided
-          Transition Service; this schedule prices the managed engagement. The Annual
-          Stewardship Fee — a separate post-close engagement, Managed only — is 2.5% of
-          EBITDA annually for 12–24 months. The annual stewardship check-in is $2,500, credited in full toward the first-year fee on a Managed upgrade within 12 months.
+          Transition Service; this schedule prices the managed engagement.
+        </p>
+      </section>
+
+      {/* ── Stewardship (Phase 2 ruling D4 A: promoted to its own section,
+          standardized copy-pass line verbatim) ── */}
+      <section className="pr-section" id="stewardship">
+        <h2 className="pr-h2">Stewardship after closing.</h2>
+        <p className="pr-body pr-narrow">
+          Stewardship after closing: Managed clients pay an Annual Stewardship Fee of
+          2.5% of EBITDA for 12–24 months. The annual stewardship check-in is $2,500,
+          credited in full toward the first-year fee on a Managed upgrade within 12
+          months.
         </p>
       </section>
 
@@ -545,9 +547,7 @@ export function PricingPageClient() {
               site records anonymous metadata only (founder or professional, kind of work,
               industry, and the answers), so we can understand who the check serves.
             </p>
-            <button type="button" className="pr-text-btn" onClick={openCheck}>
-              Run the check →
-            </button>
+            <AssessmentCta className="pr-text-btn">Run the check →</AssessmentCta>
           </li>
           <li>
             <h3 className="pr-h3">2. Show us the shape of your company — Company Fit</h3>
@@ -671,29 +671,17 @@ export function PricingPageClient() {
           apply to every business — and if the answer is not yet, it tells you exactly what
           would have to change.
         </p>
-        <button type="button" className="pr-btn pr-btn-primary" onClick={openCheck}>
-          Start the free assessment
-        </button>
+        {/* Closing pattern (Phase 2 ruling D5 A): "This is free." + the gold
+            Check; the "Start the free assessment" label is retired here. */}
+        <p className="pr-closing-free">This is free.</p>
+        <AssessmentCta className="site-gold pr-btn">
+          Take the 2-Minute Check
+        </AssessmentCta>
         <p className="pr-onepager-line">
           Or hand someone the whole picture first:{" "}
           <Link href="/pricing/one-pager">the one-page summary</Link>.
         </p>
       </section>
-
-      {showCheck && (
-        <Suspense fallback={null}>
-          <TwoMinuteCheckModal
-            isOpen={showCheck}
-            onClose={() => setShowCheck(false)}
-            onPassProceed={() => {
-              setShowCheck(false);
-              document
-                .querySelector("#how-buying-works")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }
