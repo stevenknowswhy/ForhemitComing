@@ -8,8 +8,7 @@ import {
 import "../home/styles/home-ink.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/press" },
-  title: "Press & Media | Forhemit",
+  title: "Press & Media",
   description:
     "For journalists, podcast hosts and event organizers: Forhemit's boilerplate, spokesperson bio, topics and media contact.",
 };
