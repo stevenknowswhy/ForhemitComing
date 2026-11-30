@@ -3,6 +3,7 @@
 // ============================================
 
 import type { Id } from "./_generated/dataModel";
+import { api, internal } from "./_generated/api";
 
 // Declare process.env for Convex runtime (Node.js types not in tsconfig)
 declare const process: {
@@ -181,7 +182,7 @@ export async function sendAndLogEmail(
 
 	if (result.success) {
 		try {
-			await ctx.runMutation((await import("./emailEvents")).logOutbound, {
+			await ctx.runMutation(internal.emailEvents.logOutboundInternal, {
 				from: payload.from || FROM_EMAIL,
 				to: Array.isArray(payload.to) ? payload.to.join(", ") : payload.to,
 				subject: payload.subject,
@@ -200,7 +201,7 @@ export async function sendAndLogEmail(
 		// Journal entry for email sent
 		if (opts?.relatedCompanyId) {
 			try {
-				await ctx.runMutation((await import("./journalEntries")).autoLog, {
+				await ctx.runMutation(api.journalEntries.autoLog, {
 					companyId: opts.relatedCompanyId,
 					entryType: "email",
 					title: `Email Sent: ${payload.subject}`,

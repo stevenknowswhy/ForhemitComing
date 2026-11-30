@@ -1,5 +1,7 @@
 import { v } from "convex/values";
-import { query, mutation } from "./_generated/server";
+import { query, mutation, internalMutation } from "./_generated/server";
+import type { MutationCtx } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import { requireAuth } from "./lib/requireAuth";
 import { logEvent } from "./lib/logEvent";
 import { LOG_ACTIONS } from "./lib/logEvents.constants";
@@ -9,59 +11,89 @@ import { resolveActor } from "./lib/resolveActor";
 // Email Event Logging
 // ============================================
 
+const logOutboundArgs = {
+	from: v.string(),
+	to: v.string(),
+	subject: v.string(),
+	templateId: v.optional(v.string()),
+	resendId: v.optional(v.string()),
+	relatedCompanyId: v.optional(v.id("crmCompanies")),
+	relatedContactId: v.optional(v.id("crmContacts")),
+	metadata: v.optional(v.any()),
+};
+
+type LogOutboundArgs = {
+	from: string;
+	to: string;
+	subject: string;
+	templateId?: string;
+	resendId?: string;
+	relatedCompanyId?: Id<"crmCompanies">;
+	relatedContactId?: Id<"crmContacts">;
+	metadata?: unknown;
+};
+
+async function insertOutboundLog(ctx: MutationCtx, args: LogOutboundArgs) {
+	const id = await ctx.db.insert("emailEvents", {
+		direction: "outbound",
+		from: args.from,
+		to: args.to,
+		subject: args.subject,
+		templateId: args.templateId,
+		resendId: args.resendId,
+		status: "sent",
+		relatedCompanyId: args.relatedCompanyId,
+		relatedContactId: args.relatedContactId,
+		metadata: args.metadata,
+		createdAt: Date.now(),
+	});
+
+	if (args.relatedCompanyId) {
+		const actor = await resolveActor(ctx);
+		await logEvent(ctx, {
+			...actor,
+			eventType: LOG_ACTIONS.EMAIL_SENT,
+			category: "email",
+			summary: `Email sent: ${args.subject}`,
+			clientSummary: `Email sent: ${args.subject}`,
+			source: "admin_ui",
+			visibility: "external",
+			companyId: args.relatedCompanyId,
+			scopeType: "company",
+			scopeId: args.relatedCompanyId,
+			idempotencyKey: args.resendId, // Resend message ID for dedup
+			metadata: {
+				to: args.to,
+				subject: args.subject,
+				resendId: args.resendId,
+			},
+		});
+	}
+
+	return id;
+}
+
 /**
- * Log an outbound email event
+ * Log an outbound email event (authenticated callers, e.g. admin UI)
  */
 export const logOutbound = mutation({
-	args: {
-		from: v.string(),
-		to: v.string(),
-		subject: v.string(),
-		templateId: v.optional(v.string()),
-		resendId: v.optional(v.string()),
-		relatedCompanyId: v.optional(v.id("crmCompanies")),
-		relatedContactId: v.optional(v.id("crmContacts")),
-		metadata: v.optional(v.any()),
-	},
+	args: logOutboundArgs,
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const id = await ctx.db.insert("emailEvents", {
-			direction: "outbound",
-			from: args.from,
-			to: args.to,
-			subject: args.subject,
-			templateId: args.templateId,
-			resendId: args.resendId,
-			status: "sent",
-			relatedCompanyId: args.relatedCompanyId,
-			relatedContactId: args.relatedContactId,
-			metadata: args.metadata,
-			createdAt: Date.now(),
-		});
+		return insertOutboundLog(ctx, args);
+	},
+});
 
-		if (args.relatedCompanyId) {
-			const actor = await resolveActor(ctx);
-			await logEvent(ctx, {
-				...actor,
-				eventType: LOG_ACTIONS.EMAIL_SENT,
-				category: "email",
-				summary: `Email sent: ${args.subject}`,
-				clientSummary: `Email sent: ${args.subject}`,
-				source: "admin_ui",
-				visibility: "external",
-				companyId: args.relatedCompanyId,
-				scopeType: "company",
-				scopeId: args.relatedCompanyId,
-				idempotencyKey: args.resendId, // Resend message ID for dedup
-				metadata: {
-					to: args.to,
-					subject: args.subject,
-					resendId: args.resendId,
-				},
-			});
-		}
-
-		return id;
+/**
+ * Log an outbound email event from system actions (no user identity).
+ * emailCore.sendAndLogEmail runs inside internal actions, whose calls
+ * into the public logOutbound would fail requireAuth; this internal
+ * twin shares the exact same insert logic without the auth gate.
+ */
+export const logOutboundInternal = internalMutation({
+	args: logOutboundArgs,
+	handler: async (ctx, args) => {
+		return insertOutboundLog(ctx, args);
 	},
 });
 
