@@ -98,6 +98,18 @@ async function adminAuthResponse(
 }
 
 export async function middleware(request: NextRequest) {
+  // ── F1 host redirect (D4 cleanup, ruled 2026-11-29) — SEPARATE from the
+  // D2 fee conforming pass; can be split into its own PR. The project's
+  // default Vercel domain must not serve a second copy of the site:
+  // permanently redirect it to the canonical domain, preserving path+query.
+  if (request.headers.get("host") === "forhemit-coming.vercel.app") {
+    const url = request.nextUrl.clone();
+    url.protocol = "https:";
+    url.host = "www.forhemit.com";
+    url.port = "";
+    return NextResponse.redirect(url, 308);
+  }
+
   const accept = request.headers.get('accept') || ''
   const { pathname } = request.nextUrl;
 

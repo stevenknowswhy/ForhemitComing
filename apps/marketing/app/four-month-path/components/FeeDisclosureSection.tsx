@@ -21,7 +21,7 @@ export function FeeDisclosureSection() {
             Every sale has fees. Here&apos;s exactly what to expect.
           </p>
           <p className="fmp-fee-disclosure-body">
-            Our fee: 3–5% of valuation, in writing after independent valuation. Professional partners are paid by you directly, at estimates you approve first. Here is what our fee covers.
+            Our fee: a fixed Managed engagement fee of $75,000, $100,000, or $125,000 by tier — agreed in writing before the work begins, paid at roadmap gates, and never a percentage of your sale. Professional partners are paid by you directly, at estimates you approve first. Here is what our fee covers.
           </p>
         </div>
         <span className="fmp-cta-shell fmp-cta-shell--inline">

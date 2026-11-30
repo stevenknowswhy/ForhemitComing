@@ -2,10 +2,10 @@ export function SavingsStrip() {
   return (
     <div className="bo-savings-strip">
       <div className="bo-savings-item">
-        <div className="bo-savings-num">3&ndash;5%</div>
+        <div className="bo-savings-num">$75K&ndash;$125K</div>
         <div className="bo-savings-label">Our fee</div>
         <div className="bo-savings-sub">
-          Of valuation &mdash; Forhemit&rsquo;s fee, set in a written fee document after independent valuation. Professional partners are paid by you directly, at estimates you approve first.
+          Fixed by tier &mdash; Forhemit&rsquo;s Managed engagement fee, agreed in writing before the work begins and paid at roadmap gates. Professional partners are paid by you directly, at estimates you approve first.
         </div>
       </div>
       <div className="bo-savings-item">

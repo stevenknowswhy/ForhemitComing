@@ -42,7 +42,7 @@ export const faqSections: FAQSection[] = [
       {
         question: "What does Forhemit charge?",
         answer:
-          "Our fee: 3–5% of valuation, in writing after independent valuation. Professional partners are paid by you directly, at estimates you approve first — the full cost picture is on our Pricing page.",
+          "Our fee: a fixed Managed engagement fee of $75,000, $100,000, or $125,000 by tier — agreed in writing before the work begins, paid at roadmap gates, and never a percentage of your sale. Professional partners are paid by you directly, at estimates you approve first — the full cost picture is on our Pricing page.",
       },
     ],
   },
@@ -94,7 +94,7 @@ export const faqSections: FAQSection[] = [
       {
         question: "What does our client pay?",
         answer:
-          "Our fee: 3 to 5% of the valuation, in writing after independent valuation. Professional partners are paid by your client directly, at estimates they approve first. The full cost picture is on our Pricing page, so you can answer your client's question before they ever talk to us.",
+          "Our fee: a fixed Managed engagement fee of $75,000, $100,000, or $125,000 by tier — agreed in writing before the work begins, paid at roadmap gates, and never a percentage of your sale. Professional partners are paid by your client directly, at estimates they approve first. The full cost picture is on our Pricing page, so you can answer your client's question before they ever talk to us.",
       },
       {
         question: "What does an introduction earn me?",
