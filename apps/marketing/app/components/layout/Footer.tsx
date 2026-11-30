@@ -28,6 +28,7 @@ const COMPANY_LINKS = [
   { href: "/blog", label: "Insights" },
   { href: "/the-exit-crisis", label: "The Exit Crisis" },
   { href: "/beyond-the-balance-sheet", label: "Beyond the Balance Sheet" },
+  { href: "/press", label: "Press & Media" },
   { href: "/contact", label: "Contact" },
 ];
 

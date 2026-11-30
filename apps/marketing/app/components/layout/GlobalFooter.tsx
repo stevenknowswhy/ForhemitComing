@@ -28,7 +28,7 @@ export function GlobalFooter() {
   }
 
   // Hide footer on the ink subpages (they carry the ink footer)
-  if (pathname === "/benefits" || pathname === "/how-we-do-it-differently") {
+  if (pathname === "/benefits" || pathname === "/how-we-do-it-differently" || pathname === "/press") {
     return null;
   }
 
