@@ -1,0 +1,70 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   FOUR-MONTH PATH — INK RESKIN (Ink Phase 3, 2026-11-30)
+   Imported LAST by FourMonthPathClient. Like /business-owners, this page's
+   stylesheets are variable-driven, so the reskin is a scoped variable remap
+   onto the shared ink tokens plus dark-panel flips for the hero and the
+   final CTA. Scoped to .fmp-page only: the same stylesheets also render the
+   sections embedded in /business-owners, where that page's own remap rules.
+   Copy and markup are untouched; gold is reserved for the Check button.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.fmp-page {
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: #8a6d35;
+  --color-brand-subtle: var(--ink-accent-soft);
+  --color-brand-border: rgba(154, 124, 58, 0.45);
+  --text-primary: var(--ink-ink);
+  --text-secondary: #4d5a52;
+  --text-muted: #6a756d;
+  --text-inverse: var(--ink-paper);
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f5ee;
+  --bg-tertiary: var(--ink-bg);
+  --bg-card: #ffffff;
+  --border-subtle: rgba(19, 27, 23, 0.12);
+  --border-accent: rgba(19, 27, 23, 0.22);
+  --shadow-medium: 0 16px 40px rgba(19, 27, 23, 0.12);
+  --shadow-soft: 0 8px 24px rgba(19, 27, 23, 0.08);
+  background: #ffffff;
+}
+
+/* The fixed gradient backdrop belongs to the old theme. */
+.fmp-bg { display: none; }
+
+/* ── Dark panels: hero + final CTA ── */
+.fmp-hero,
+.fmp-final-cta {
+  --text-primary: var(--ink-paper);
+  --text-secondary: var(--ink-paper-dim);
+  --text-muted: var(--ink-paper-dim);
+  --color-brand: var(--ink-accent);
+  --border-subtle: var(--ink-line);
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(198, 158, 74, 0.16), transparent 60%),
+    var(--ink-bg);
+  border: none;
+  border-radius: 24px;
+  color: var(--ink-paper);
+}
+.fmp-hero { padding: 3.5rem 2rem; max-width: none; }
+.fmp-hero .fmp-hero-sub { margin-left: auto; margin-right: auto; }
+.fmp-final-cta { padding: 3rem 1.5rem; }
+
+/* The Check button keeps its gold foil against the page's own button rules. */
+.fmp-page .fmp-btn.site-gold {
+  background: linear-gradient(115deg, #8a6a1f 0%, #bf953f 25%, #f6e27a 50%, #bf953f 75%, #8a6a1f 100%);
+  background-size: 200% 100%;
+  color: #231a04;
+  border: none;
+}
+
+/* Intake button on the dark closing panel: paper outline. */
+.fmp-final-cta .fmp-btn-secondary {
+  background: transparent;
+  color: var(--ink-paper);
+  border: 1px solid var(--ink-line);
+}
+.fmp-final-cta .fmp-btn-secondary:hover {
+  border-color: var(--ink-accent);
+  color: var(--ink-accent);
+}

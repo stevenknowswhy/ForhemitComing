@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import {
   AfterCloseSection,
   CheckpointsSection,
@@ -23,24 +23,15 @@ import "./styles/four-month-path.css";
 import "./styles/fee-transparency.css";
 import "./styles/deal-comparison.css";
 import "./styles/sections.css";
-
-const TwoMinuteCheckModal = lazy(() =>
-  import("@/app/home/intake").then((mod) => ({ default: mod.TwoMinuteCheckModal }))
-);
+import "./styles/ink.css";
 
 export function FourMonthPathClient() {
-  const [showTwoMinuteCheck, setShowTwoMinuteCheck] = useState(false);
   const [showIntake, setShowIntake] = useState(false);
   const [intakePath, setIntakePath] = useState<"nda" | "light" | null>(null);
 
   const openIntake = (path?: "nda" | "light") => {
     setIntakePath(path ?? null);
     setShowIntake(true);
-  };
-
-  const handleTwoMinuteCheckPass = () => {
-    // User passed the check, stay on this page (already on four-month-path)
-    setShowTwoMinuteCheck(false);
   };
 
   return (
@@ -112,26 +103,13 @@ export function FourMonthPathClient() {
 
           <FirstCallSection />
 
-          <FinalCtaSection
-            onStartTwoMinuteCheck={() => setShowTwoMinuteCheck(true)}
-            onBeginIntake={() => openIntake("nda")}
-          />
+          <FinalCtaSection onBeginIntake={() => openIntake("nda")} />
         </div>
 
         <div className="fmp-sidebar-col">
           <FloatingNav />
         </div>
       </div>
-
-      {showTwoMinuteCheck && (
-        <Suspense fallback={null}>
-          <TwoMinuteCheckModal
-            isOpen={showTwoMinuteCheck}
-            onClose={() => setShowTwoMinuteCheck(false)}
-            onPassProceed={handleTwoMinuteCheckPass}
-          />
-        </Suspense>
-      )}
 
       <ConfidentialIntakeModal
         isOpen={showIntake}
