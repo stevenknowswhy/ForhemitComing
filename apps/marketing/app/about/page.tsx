@@ -17,6 +17,36 @@ export const metadata: Metadata = {
   }),
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.forhemit.com/about#stefano-stokes",
+  name: "Stefano Stokes",
+  jobTitle: "Founder & CEO",
+  worksFor: { "@id": "https://www.forhemit.com/#organization" },
+  url: "https://www.forhemit.com/about",
+  sameAs: [],
+};
+
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://www.forhemit.com/about",
+  mainEntity: { "@id": "https://www.forhemit.com/about#stefano-stokes" },
+};
+
 export default function AboutPage() {
-  return <AboutPageClient />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+      />
+      <AboutPageClient />
+    </>
+  );
 }
