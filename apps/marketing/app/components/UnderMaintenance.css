@@ -1,0 +1,43 @@
+/* Under-maintenance placeholder page */
+.under-maintenance {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 11rem 1.5rem 7rem;
+  text-align: center;
+}
+
+.under-maintenance-eyebrow {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a6d1f;
+  margin: 0 0 1.25rem;
+}
+
+.under-maintenance-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+.under-maintenance-body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+
+.under-maintenance-body a,
+.under-maintenance-home a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.under-maintenance-home {
+  margin: 2.5rem 0 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.95rem;
+}
