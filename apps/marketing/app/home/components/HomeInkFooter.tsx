@@ -1,13 +1,13 @@
 import Link from "next/link";
 
 /**
- * Ink homepage footer (prototype translation). Carries id="professionals" —
- * the anchor the nav and the hero's professional CTA route to, exactly as
- * in the prototype.
+ * Ink homepage footer (prototype translation). The id="professionals"
+ * anchor moved to the real For Professionals section in HomeInkSections
+ * (D1 A, Phase 1); the nav and hero CTAs route there now.
  */
 export function HomeInkFooter() {
   return (
-    <footer className="ink-footer" id="professionals">
+    <footer className="ink-footer">
       <div className="ink-wrap">
         <div className="ink-footer-row">
           <Link className="ink-wordmark" href="/">
