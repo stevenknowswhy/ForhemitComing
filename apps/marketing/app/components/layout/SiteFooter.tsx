@@ -25,16 +25,14 @@ const LegalModal = lazy(() =>
  * the one Check modal (D2 A).
  *
  * Exceptions are exactly D8 A — /coming-soon, /admin*, /pricing/one-pager —
- * plus the routes that carry their own ink footer until later phases:
- * "/" (homepage), /benefits, /how-we-do-it-differently, /press.
+ * plus "/" (the homepage, which keeps its own ink footer). The three ink
+ * subpages (/benefits, /how-we-do-it-differently, /press) graduated to
+ * this shared footer in Ink Phase 4 (2026-11-30).
  */
 const FOOTER_FREE_ROUTES = new Set([
   "/",
   "/coming-soon",
   "/pricing/one-pager",
-  "/benefits",
-  "/how-we-do-it-differently",
-  "/press",
 ]);
 
 const OWNER_LINKS = [

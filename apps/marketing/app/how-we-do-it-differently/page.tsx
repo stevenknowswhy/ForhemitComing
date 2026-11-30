@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { HomeModalProvider } from "../home/components/HomeModalProvider";
 import {
   HomeInkClosing,
   HomeInkEffects,
-  HomeInkFooter,
-  HomeInkHeader,
 } from "../home";
 import "../home/styles/home-ink.css";
 
@@ -27,9 +24,7 @@ export const metadata: Metadata = {
  */
 export default function HowWeDoItDifferentlyPage() {
   return (
-    <HomeModalProvider>
-      <div className="home-ink">
-        <HomeInkHeader />
+    <div className="home-ink">
 
         <section className="ink-page-hero">
           <div className="ink-wrap">
@@ -120,9 +115,7 @@ export default function HowWeDoItDifferentlyPage() {
         </section>
 
         <HomeInkClosing />
-        <HomeInkFooter />
         <HomeInkEffects />
-      </div>
-    </HomeModalProvider>
+    </div>
   );
 }
