@@ -1,108 +1,104 @@
-/* /pricing — PR-7. Site tokens only (globals.css vars). */
+/* /pricing — Ink Phase 2 rebuild (rulings D1–D6 A, 2026-11-30).
+   Same fourteen sections, same copy; the design system is now the shared
+   ink theme: tokens from app/styles/site-ink.css (--ink-*), dark hero and
+   closing bands in the homepage pattern, ink-table treatment for the fee
+   and cost tables, gold reserved for Check buttons (.site-gold).
+   Class names (pr-*) are unchanged from the pre-ink stylesheet. */
 
 .pr-outer {
-  padding: calc(5.5rem + env(safe-area-inset-top)) var(--space-4) var(--space-12);
-  max-width: 1120px;
-  margin: 0 auto;
-  color: var(--ink);
-  font-family: var(--font-inter);
+  --pr-line: rgba(19, 27, 23, 0.14);
+  --pr-stone: #55605a;
+  --pr-alt: #f8f5ee;
+  color: var(--ink-ink);
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ── Bands ── */
 .pr-hero {
-  max-width: 760px;
-  margin: 0 auto var(--space-12);
-  text-align: left;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(198, 158, 74, 0.16), transparent 60%),
+    var(--ink-bg);
+  color: var(--ink-paper);
+  padding: 88px max(24px, calc((100% - 1000px) / 2)) 96px;
+  margin-top: 10px;
 }
+.pr-hero > * { max-width: 760px; }
 
+.pr-section {
+  background: #fff;
+  padding: 88px max(24px, calc((100% - 1000px) / 2));
+  scroll-margin-top: 110px;
+}
+#tiers, #feasibility, #inside, #guarantee, #verify { background: var(--pr-alt); }
+#money { background: var(--ink-bg); color: var(--ink-paper); }
+.pr-closing { background: var(--ink-bg); color: var(--ink-paper); }
+
+/* ── Type ── */
 .pr-eyebrow {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--stone);
+  color: var(--ink-accent);
   margin: 0;
 }
-
 .pr-title {
-  font-family: var(--font-cormorant);
-  font-size: clamp(2.4rem, 5.5vw, 3.6rem);
-  line-height: 1.06;
+  font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.6rem, 5.5vw, 3.9rem);
+  line-height: 1.05;
   font-weight: 600;
-  margin: 0.6rem 0 1rem;
+  color: var(--ink-paper);
+  margin: 0.7rem 0 1.1rem;
 }
-
 .pr-lede {
   font-size: 1.125rem;
   line-height: 1.65;
-  color: var(--stone);
+  color: var(--ink-paper-dim);
   margin: 0;
   max-width: 640px;
 }
-
-.pr-section {
-  margin: 0 auto var(--space-12);
-  max-width: 1000px;
-}
-
 .pr-h2 {
-  font-family: var(--font-cormorant);
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
   line-height: 1.12;
   font-weight: 600;
+  color: var(--ink-ink);
   margin: 0 0 1.25rem;
 }
-
 .pr-h3 {
-  font-family: var(--font-cormorant);
+  font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, serif;
   font-size: 1.45rem;
   line-height: 1.2;
   font-weight: 600;
+  color: var(--ink-ink);
   margin: 0 0 0.6rem;
 }
-
 .pr-h4 {
   font-size: 1rem;
   font-weight: 600;
+  color: var(--ink-ink);
   margin: 0 0 0.4rem;
 }
+#money .pr-h2, .pr-closing .pr-h2 { color: var(--ink-paper); }
+#money .pr-body { color: var(--ink-paper-dim); }
+#money strong { color: var(--ink-paper); }
+.pr-closing .pr-body { color: var(--ink-paper-dim); }
 
-.pr-body {
-  font-size: 1rem;
-  line-height: 1.65;
-  margin: 0 0 1rem;
-}
-
-.pr-narrow {
-  max-width: 680px;
-}
-
-.pr-list {
-  margin: 0 0 1rem;
-  padding-left: 1.2rem;
-  line-height: 1.6;
-}
-
-.pr-list li {
-  margin-bottom: 0.45rem;
-}
-
+.pr-body { font-size: 1rem; line-height: 1.65; margin: 0 0 1rem; }
+.pr-narrow { max-width: 680px; }
+.pr-list { margin: 0 0 1rem; padding-left: 1.2rem; line-height: 1.6; }
+.pr-list li { margin-bottom: 0.45rem; }
 .pr-note {
-  border-left: 3px solid var(--sage);
+  border-left: 3px solid var(--ink-accent);
   padding: 0.25rem 0 0.25rem 1rem;
   line-height: 1.6;
   margin: 0 0 1rem;
 }
-
-.pr-not-included {
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--stone);
-  margin: 0;
-}
-
+.pr-not-included { font-size: 0.925rem; line-height: 1.6; color: var(--pr-stone); margin: 0; }
 .pr-callout {
-  background: var(--parchment);
-  border: 1px solid var(--border-light);
+  background: var(--ink-accent-soft);
+  border: 1px solid var(--pr-line);
   border-radius: 14px;
   padding: 1.25rem 1.5rem;
   font-size: 1.05rem;
@@ -111,319 +107,151 @@
   margin: 0 0 1.5rem;
 }
 
-/* ── Offer cards ── */
-
-.pr-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-.pr-card {
-  background: var(--parchment);
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: var(--shadow-subtle);
-  display: flex;
-  flex-direction: column;
-}
-
-.pr-card-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--sage);
-  margin: 0 0 0.5rem;
-}
-
-.pr-price {
-  font-family: var(--font-cormorant);
-  font-size: 2.6rem;
-  font-weight: 600;
-  line-height: 1;
-  margin: 0 0 1rem;
-}
-
-.pr-price-note {
-  font-size: 1.1rem;
-  color: var(--stone);
-}
-
-.pr-card-body {
-  line-height: 1.65;
-  margin: 0 0 1rem;
-}
-
+/* ── Buttons ── */
 .pr-btn {
   display: inline-block;
-  font-family: var(--font-inter);
+  font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   padding: 0.85rem 1.6rem;
-  border-radius: 999px;
-  border: 1px solid var(--sage);
+  border-radius: var(--ink-radius);
+  border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
   text-align: center;
   margin-top: auto;
 }
-
-.pr-btn-primary {
-  background: #1a1a1a;
-  border-color: #1a1a1a;
-  color: var(--canvas);
-}
-
-.pr-btn-primary:hover {
-  color: var(--color-brand);
-}
-
-.pr-card-foot {
-  margin-top: auto;
-  padding-top: 1.25rem;
-  display: flex;
-  flex-direction: column;
-}
-
-/* The button sits at the very bottom of the foot so both cards' buttons
-   share a baseline; the notes read above it. */
-.pr-card-foot .pr-btn {
-  order: 3;
-  margin-top: 0.75rem;
-}
-
-.pr-card-foot .pr-under-cta {
-  order: 1;
-}
-
-.pr-card-foot .pr-credit {
-  order: 2;
-}
-
-.pr-hero-cta {
-  margin-top: 1.5rem;
-}
-
 .pr-btn-secondary {
   background: transparent;
-  color: var(--sage);
+  border-color: var(--ink-ink);
+  color: var(--ink-ink);
+  transition: background 0.2s ease, color 0.2s ease;
 }
-
-.pr-under-cta {
-  font-size: 0.925rem;
-  line-height: 1.55;
-  color: var(--stone);
-  margin: 0.9rem 0 0;
-}
-
-.pr-credit {
-  font-size: 0.925rem;
-  line-height: 1.55;
-  font-weight: 600;
-  margin: 0.6rem 0 0;
-}
-
-.pr-onepager-line {
-  margin-top: 1.5rem;
-  line-height: 1.6;
-}
-
-.pr-onepager-line a,
-.pr-body a {
-  color: var(--sage);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* ── Contrast ── */
-
-.pr-contrast {
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  overflow: hidden;
-  margin-top: 1.5rem;
-}
-
-.pr-contrast-head,
-.pr-contrast-row {
-  display: grid;
-  grid-template-columns: 0.7fr 1fr 1fr;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-}
-
-.pr-contrast-head {
-  background: var(--parchment);
-  font-weight: 600;
-}
-
-.pr-contrast-row {
-  border-top: 1px solid var(--border-light);
-  line-height: 1.55;
-}
-
-.pr-contrast-label {
-  font-weight: 600;
-}
-
-/* ── Deliverables ── */
-
-.pr-deliverables {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.pr-deliverable {
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 2rem;
-  background: var(--bg-primary);
-  box-shadow: var(--shadow-subtle);
-}
-
-.pr-never {
-  margin-top: 1.5rem;
-  background: var(--parchment);
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 2rem;
-}
-
-/* ── Gates ── */
-
-.pr-gates-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin: 1.5rem 0 2rem;
-}
-
-.pr-gate-fact {
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 1.25rem 1.5rem;
-  line-height: 1.6;
-}
-
-.pr-gate-fact p {
-  margin: 0;
-}
-
-.pr-steps {
-  list-style: none;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-}
-
+.pr-btn-secondary:hover { background: var(--ink-ink); color: var(--ink-paper); }
+.pr-hero-cta { margin-top: 1.5rem; }
 .pr-text-btn {
   background: none;
   border: none;
   padding: 0;
-  font-family: var(--font-inter);
+  font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--sage);
+  color: var(--ink-accent-deep);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* ── FAQ ── */
-
-.pr-faqs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem 2rem;
+/* ── Offer cards ── */
+.pr-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.pr-card {
+  background: #fff;
+  border: 1px solid var(--pr-line);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
 }
-
-.pr-faq .pr-body {
-  margin-bottom: 0;
-  color: var(--stone);
+.pr-card-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-accent-deep);
+  margin: 0 0 0.5rem;
 }
+.pr-price {
+  font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-ink);
+  margin: 0 0 1rem;
+}
+.pr-price-note { font-size: 1.1rem; color: var(--pr-stone); }
+.pr-card-body { line-height: 1.65; margin: 0 0 1rem; }
+.pr-card-foot { margin-top: auto; padding-top: 1.25rem; display: flex; flex-direction: column; }
+.pr-card-foot .pr-btn { order: 3; margin-top: 0.75rem; }
+.pr-card-foot .pr-under-cta { order: 1; }
+.pr-card-foot .pr-credit { order: 2; }
+.pr-under-cta { font-size: 0.925rem; line-height: 1.55; color: var(--pr-stone); margin: 0.9rem 0 0; }
+.pr-credit { font-size: 0.925rem; line-height: 1.55; font-weight: 600; margin: 0.6rem 0 0; }
+.pr-onepager-line { margin-top: 1.5rem; line-height: 1.6; }
+.pr-onepager-line a, .pr-body a {
+  color: var(--ink-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pr-closing .pr-onepager-line { color: var(--ink-paper-dim); }
+.pr-closing .pr-onepager-line a { color: var(--ink-accent); }
+.pr-closing-phone { font-size: 1.05rem; margin: 1.4rem 0 0; color: var(--ink-paper); }
+.pr-closing-phone a { color: var(--ink-accent); text-decoration: none; font-weight: 600; }
 
-.pr-closing {
+/* ── Tables — ink terms-table language (D2 A) ── */
+.pr-cost-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 1rem; font-size: 1rem; }
+.pr-cost-table th, .pr-cost-table td {
   text-align: left;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--pr-line);
+}
+.pr-cost-table thead th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pr-stone);
+  border-bottom: 2px solid var(--ink-ink);
+}
+.pr-cost-table td:last-child, .pr-cost-table th:last-child { text-align: right; white-space: nowrap; }
+.pr-cost-table .pr-cost-total td { font-weight: 700; color: var(--ink-ink); background: var(--ink-accent-soft); }
+
+/* ── Contrast ── */
+.pr-contrast { border: 1px solid var(--pr-line); border-radius: 16px; overflow: hidden; margin-top: 1.5rem; background: #fff; }
+.pr-contrast-head, .pr-contrast-row {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+.pr-contrast-head { background: var(--pr-alt); font-weight: 600; }
+.pr-contrast-row { border-top: 1px solid var(--pr-line); line-height: 1.55; }
+.pr-contrast-label { font-weight: 600; }
+
+/* ── Deliverables ── */
+.pr-deliverables { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+.pr-deliverable { border: 1px solid var(--pr-line); border-radius: 20px; padding: 2rem; background: #fff; }
+.pr-never { margin-top: 1.5rem; background: var(--ink-accent-soft); border: 1px solid var(--pr-line); border-radius: 20px; padding: 2rem; }
+.pr-boundary {
+  border: 1px solid var(--pr-line);
+  border-left: 3px solid var(--ink-accent);
+  border-radius: 14px;
+  background: #fff;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  max-width: 760px;
 }
 
-.pr-closing .pr-btn {
-  margin-top: 0.5rem;
-}
+/* ── Gates / steps ── */
+.pr-gates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 2rem; }
+.pr-gate-fact { border: 1px solid var(--pr-line); border-radius: 16px; padding: 1.25rem 1.5rem; line-height: 1.6; background: #fff; }
+.pr-gate-fact p { margin: 0; }
+.pr-steps { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-direction: column; gap: 1.75rem; }
+
+/* ── FAQ ── */
+.pr-faqs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
+.pr-faq .pr-body { margin-bottom: 0; color: var(--pr-stone); }
+
+/* ── Closing ── */
+.pr-closing .pr-btn { margin-top: 0.5rem; }
 
 /* ── Mobile ── */
-
 @media (max-width: 860px) {
-  .pr-cards,
-  .pr-gates-grid,
-  .pr-faqs {
-    grid-template-columns: 1fr;
-  }
-
-  .pr-contrast-head {
-    display: none;
-  }
-
-  .pr-contrast-row {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-  }
-
-  .pr-contrast-label {
-    font-family: var(--font-cormorant);
-    font-size: 1.2rem;
-  }
-
-  .pr-card,
-  .pr-deliverable,
-  .pr-never {
-    padding: 1.5rem;
-  }
-}
-
-/* P0 fix pack (2026-11-21): cost-stack table + feasibility boundary box */
-.pr-cost-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: var(--space-6) 0 var(--space-4);
-  font-size: 1rem;
-}
-
-.pr-cost-table th,
-.pr-cost-table td {
-  text-align: left;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid var(--border-light);
-}
-
-.pr-cost-table th {
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--parchment);
-}
-
-.pr-cost-table td:last-child,
-.pr-cost-table th:last-child {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.pr-cost-table .pr-cost-total td {
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--parchment);
-}
-
-.pr-boundary {
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
-  background: var(--parchment);
-  padding: var(--space-6);
-  margin-top: var(--space-8);
-  max-width: 760px;
+  .pr-cards, .pr-gates-grid, .pr-faqs { grid-template-columns: 1fr; }
+  .pr-contrast-head { display: none; }
+  .pr-contrast-row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .pr-contrast-label { font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, serif; font-size: 1.2rem; }
+  .pr-card, .pr-deliverable, .pr-never { padding: 1.5rem; }
+  .pr-hero { padding-top: 64px; padding-bottom: 72px; }
+  .pr-section { padding-top: 64px; padding-bottom: 64px; }
+  .pr-cost-table td:last-child, .pr-cost-table th:last-child { white-space: normal; }
 }
