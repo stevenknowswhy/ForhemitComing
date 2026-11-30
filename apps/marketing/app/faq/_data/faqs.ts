@@ -42,7 +42,7 @@ export const faqSections: FAQSection[] = [
       {
         question: "What does Forhemit charge?",
         answer:
-          "Our fee: a fixed Managed engagement fee of $75,000, $100,000, or $125,000 by tier — agreed in writing before the work begins, paid at roadmap gates, and never a percentage of your sale. Professional partners are paid by you directly, at estimates you approve first — the full cost picture is on our Pricing page.",
+          "Our fee: a fixed Managed engagement fee of $75,000, $100,000, or $125,000 by tier — agreed in writing before the work begins, paid at roadmap gates, and never a percentage of your sale. Professional partners are paid by you directly, at estimates you approve first — the full cost picture is on our Pricing page. Prefer to run it yourself? The Self Guided Transition Service is $3,000 one-time — the complete toolkit for your transition, credited in full toward a Managed engagement if you upgrade.",
       },
     ],
   },

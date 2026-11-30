@@ -23,6 +23,9 @@ export function FeeDisclosureSection() {
           <p className="fmp-fee-disclosure-body">
             Our fee: a fixed Managed engagement fee of $75,000, $100,000, or $125,000 by tier — agreed in writing before the work begins, paid at roadmap gates, and never a percentage of your sale. Professional partners are paid by you directly, at estimates you approve first. Here is what our fee covers.
           </p>
+          <p className="fmp-fee-disclosure-body">
+            Prefer to run it yourself? The Self Guided Transition Service is $3,000 one-time &mdash; the complete toolkit for your transition, credited in full toward a Managed engagement if you upgrade.
+          </p>
         </div>
         <span className="fmp-cta-shell fmp-cta-shell--inline">
           <span className="fmp-cta-shell__glow" aria-hidden />

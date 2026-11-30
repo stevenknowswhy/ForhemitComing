@@ -3,7 +3,7 @@ import { OptInPageClient } from "./OptInPageClient";
 
 const title = "Opt In | Forhemit Updates";
 const description =
-  "Stay informed about employee ownership trends, ESOP news, and Forhemit updates.";
+  "Stay informed on employee ownership: ESOP news, transition evidence, and Forhemit updates by email. Unsubscribe any time.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/opt-in" },
