@@ -97,6 +97,51 @@ async function adminAuthResponse(
   return NextResponse.redirect(url);
 }
 
+
+/**
+ * Blog unknown-slug guard (D15, ruled 2026-11-30). Unknown /blog/<slug>
+ * requests 500 inside the article route before its notFound() can run
+ * (PR #94 residual). This guard resolves the slug against Convex first:
+ * a confirmed miss is rewritten to a minimal route that calls
+ * notFound(), yielding the site's real 404. Any doubt — Convex error,
+ * timeout, or the post exists — falls through to the article route
+ * unchanged. The three essay slugs never reach here: the next.config
+ * redirects for them run before middleware.
+ */
+async function blogSlugGuard(
+  request: NextRequest
+): Promise<NextResponse | null> {
+  const match = request.nextUrl.pathname.match(/^\/blog\/([^/]+)$/);
+  if (!match) return null;
+  const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+  if (!convexUrl) return null;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    const res = await fetch(`${convexUrl}/api/query`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        path: "posts:getBySlug",
+        args: { slug: decodeURIComponent(match[1]) },
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = (await res.json()) as { status?: string; value?: unknown };
+    if (data.status === "success" && data.value === null) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/blog-article-missing";
+      url.search = "";
+      return NextResponse.rewrite(url);
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export async function middleware(request: NextRequest) {
   // ── F1 host redirect (D4 cleanup, ruled 2026-11-29) — SEPARATE from the
   // D2 fee conforming pass; can be split into its own PR. The project's
@@ -126,6 +171,9 @@ export async function middleware(request: NextRequest) {
 
   const adminRes = await adminAuthResponse(request);
   if (adminRes) return adminRes;
+
+  const blogRes = await blogSlugGuard(request);
+  if (blogRes) return blogRes;
 
   if (isGateDisabled()) {
     return NextResponse.next();
