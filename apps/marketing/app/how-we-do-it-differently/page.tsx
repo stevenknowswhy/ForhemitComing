@@ -10,6 +10,7 @@ import "../home/styles/home-ink.css";
 
 export const metadata: Metadata = {
   title: "How We Do It Differently",
+  alternates: { canonical: "/how-we-do-it-differently" },
   description:
     "No gatekeepers: published fees ($3,000 Self Guided; Managed by tier), a 120-day clock with four verified gates, a published Documents-Ready definition, an Evidence Register, and a cost test you can run yourself.",
 };
