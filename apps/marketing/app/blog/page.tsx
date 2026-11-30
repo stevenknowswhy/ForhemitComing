@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { BlogIndex, type BlogEssay } from './_components/BlogIndex';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: 'Insights',
   description:
     "Essays by Stefano Stokes, Forhemit's founder, on the exit crisis facing retiring founders, the philosophy that answers it, and how employees actually pay for the company.",

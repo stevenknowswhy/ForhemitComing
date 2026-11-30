@@ -29,7 +29,7 @@ export function ogMetadata({
   title,
   description,
   path,
-}: OgCard): Pick<Metadata, "openGraph" | "twitter"> {
+}: OgCard): Pick<Metadata, "openGraph" | "twitter" | "alternates"> {
   const images = [
     {
       url: `/${file}`,
@@ -54,6 +54,9 @@ export function ogMetadata({
       title,
       description,
       images: images.map((image) => image.url),
+    },
+    alternates: {
+      canonical: path,
     },
   };
 }

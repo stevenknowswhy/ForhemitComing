@@ -10,6 +10,7 @@ const description =
   "Free tools and resources for selling your business to your employees — the full cost stack, the four-month path, feasibility, and pages for your advisors. No signup.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/free-tools" },
   title,
   description,
   openGraph: {

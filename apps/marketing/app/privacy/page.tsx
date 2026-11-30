@@ -6,6 +6,7 @@ const description =
   "How Forhemit collects, uses, and protects your personal information. Our commitment to data privacy and confidentiality.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title,
   description,
   openGraph: {

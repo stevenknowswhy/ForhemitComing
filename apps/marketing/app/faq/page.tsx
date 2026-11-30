@@ -6,6 +6,7 @@ const description =
   "Common questions about selling your business to your employees, Section 1042 tax deferral, and how Forhemit works with founders, brokers, and advisors.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title,
   description,
   openGraph: {
