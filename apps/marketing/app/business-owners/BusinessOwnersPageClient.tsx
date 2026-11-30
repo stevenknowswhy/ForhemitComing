@@ -117,6 +117,25 @@ export function BusinessOwnersPageClient() {
         {/* Savings Strip */}
         <SavingsStrip />
 
+        {/* Copy pass (ruled 2026-11-30, D4 A + D6 A): the Self Guided offer and the stewardship terms beside the Managed fee strip */}
+        <section className="business-owners-section">
+          <div className="container">
+            <div className="section-header">
+              <h2>The other offer, and what follows the close</h2>
+              <p className="section-intro">
+                Prefer to run it yourself? The Self Guided Transition Service is $3,000 one-time
+                &mdash; the complete toolkit for your transition, credited in full toward a Managed
+                engagement if you upgrade.
+              </p>
+              <p className="section-intro">
+                Stewardship after closing: Managed clients pay an Annual Stewardship Fee of 2.5% of
+                EBITDA for 12&ndash;24 months. The annual stewardship check-in is $2,500, credited
+                in full toward the first-year fee on a Managed upgrade within 12 months.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* W13 retrofit (ruled 2026-11-22): the sell-to-employees answer block */}
         <section className="business-owners-section">
           <div className="container">

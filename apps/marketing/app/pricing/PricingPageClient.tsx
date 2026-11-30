@@ -246,7 +246,7 @@ export function PricingPageClient() {
           Companies below $3,000,000 in adjusted EBITDA are served by the Self Guided
           Transition Service; this schedule prices the managed engagement. The Annual
           Stewardship Fee — a separate post-close engagement, Managed only — is 2.5% of
-          EBITDA annually for 12–24 months.
+          EBITDA annually for 12–24 months. The annual stewardship check-in is $2,500, credited in full toward the first-year fee on a Managed upgrade within 12 months.
         </p>
       </section>
 

@@ -25,6 +25,13 @@ const AFTER_ITEMS = [
       "Your employees receive shares in the company, held in the ESOP trust and allocated to their individual accounts over time, on top of their regular pay. They do not buy in and they do not take on the company\u2019s debts. As the company performs and the acquisition financing is repaid, the value of what they hold grows.",
   },
   {
+    id: "stewardship",
+    title: "Stewardship after closing",
+    summary: "2.5% of EBITDA for 12\u201324 months \u2014 Managed only",
+    detail:
+      "Managed clients pay an Annual Stewardship Fee of 2.5% of EBITDA for 12\u201324 months after closing. The annual stewardship check-in is $2,500, credited in full toward the first-year fee on a Managed upgrade within 12 months.",
+  },
+  {
     id: "after",
     title: "After the transition period",
     summary: "The shape of your involvement is yours to choose",
