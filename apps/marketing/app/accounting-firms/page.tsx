@@ -7,6 +7,7 @@ const description =
 	"For CPAs: you see the succession problem first. Now you can offer the answer — how Forhemit works with the CPA who makes the introduction.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/accounting-firms" },
 	title: "For CPAs & Accounting Firms",
 	description,
 	openGraph: {

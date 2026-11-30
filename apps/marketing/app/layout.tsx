@@ -93,12 +93,6 @@ export const metadata: Metadata = {
     images: [`${baseUrl}/og-image.png`],
     creator: '@forhemit',
   },
-  alternates: {
-    canonical: baseUrl,
-    languages: {
-      en: baseUrl,
-    },
-  },
 }
 
 export const viewport: Viewport = {

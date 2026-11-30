@@ -7,6 +7,7 @@ const description =
   "For wealth managers: raise succession before someone else sets the terms. How Forhemit works with the advisor who makes the introduction.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/wealth-managers" },
   title: "For Wealth Managers",
   description,
   openGraph: {

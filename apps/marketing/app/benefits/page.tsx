@@ -9,6 +9,7 @@ import {
 import "../home/styles/home-ink.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/benefits" },
   title: "For the Employees | Forhemit",
   description:
     "What becoming an employee-owner actually means: an ownership stake in the company you work for, retirement wealth built through the ESOP on top of regular pay, and a company that stays local and independent.",

@@ -6,6 +6,7 @@ const description =
   "Stay informed about employee ownership trends, ESOP news, and Forhemit updates.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/opt-in" },
   title,
   description,
   openGraph: {

@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${slug}` },
     ...(ogUrl
       ? { openGraph: { title, description, images: [{ url: ogUrl }] } }
       : {}),

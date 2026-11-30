@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ContactPageClient } from "./ContactPageClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Start the free assessment or send a message. Your answers are confidential, saved for review by Stefano Stokes, and never shared.",
