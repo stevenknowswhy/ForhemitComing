@@ -6,6 +6,7 @@ import {
 	emailLayout,
 	BRAND,
 } from "./emailCore";
+import { api } from "./_generated/api";
 import { logEvent } from "./lib/logEvent";
 import { LOG_ACTIONS } from "./lib/logEvents.constants";
 import type { Id } from "./_generated/dataModel";
@@ -77,7 +78,7 @@ async function logLetterGenerated(
 	companyId?: Id<"crmCompanies">,
 ) {
 	try {
-		await ctx.runMutation((await import("./clientEmails")).logLetterEvent, {
+		await ctx.runMutation(api.clientEmails.logLetterEvent, {
 			eventType: LOG_ACTIONS.DOC_GENERATED,
 			summary,
 			visibility: "internal",
@@ -99,7 +100,7 @@ async function logLetterSent(
 	companyId?: Id<"crmCompanies">,
 ) {
 	try {
-		await ctx.runMutation((await import("./clientEmails")).logLetterEvent, {
+		await ctx.runMutation(api.clientEmails.logLetterEvent, {
 			eventType: LOG_ACTIONS.DOC_EMAILED,
 			summary,
 			clientSummary,
