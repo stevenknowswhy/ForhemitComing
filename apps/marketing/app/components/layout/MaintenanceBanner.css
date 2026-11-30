@@ -1,0 +1,28 @@
+/* Maintenance banner - bottom bar in the site's ink/gold palette */
+.maintenance-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #16130c;
+  color: #f4e5c2;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+  border-top: 1px solid #c9a227;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.maintenance-banner p {
+  margin: 0;
+}
+
+.maintenance-banner a {
+  color: #f4e5c2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}

@@ -5,6 +5,7 @@ import './globals.css'
 import { Navigation } from './components/layout/Navigation'
 import { GlobalHeader } from './components/layout/GlobalHeader'
 import { GlobalFooter } from './components/layout/GlobalFooter'
+import { MaintenanceBanner } from './components/layout/MaintenanceBanner'
 import { ConvexClientProvider } from './components/providers/ConvexProvider'
 import { ThemeProvider } from './components/providers/ThemeProvider'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -143,6 +144,7 @@ export default function RootLayout({
           <ErrorBoundary>
             <SentryProvider>
               <ConvexClientProvider convexUrl={env.NEXT_PUBLIC_CONVEX_URL}>
+                <MaintenanceBanner />
                 <GlobalHeader />
                 <Navigation />
                 {children}
