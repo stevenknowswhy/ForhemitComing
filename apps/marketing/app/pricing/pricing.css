@@ -30,7 +30,7 @@
   padding: 88px max(24px, calc((100% - 1000px) / 2));
   scroll-margin-top: 110px;
 }
-#tiers, #feasibility, #inside, #guarantee, #verify { background: var(--pr-alt); }
+#tiers, #costs, #which, #guarantee, #verify { background: var(--pr-alt); }
 #money { background: var(--ink-bg); color: var(--ink-paper); }
 .pr-closing { background: var(--ink-bg); color: var(--ink-paper); }
 
@@ -184,8 +184,7 @@
 }
 .pr-closing .pr-onepager-line { color: var(--ink-paper-dim); }
 .pr-closing .pr-onepager-line a { color: var(--ink-accent); }
-.pr-closing-phone { font-size: 1.05rem; margin: 1.4rem 0 0; color: var(--ink-paper); }
-.pr-closing-phone a { color: var(--ink-accent); text-decoration: none; font-weight: 600; }
+.pr-closing-free { font-size: 1.05rem; font-weight: 600; color: var(--ink-accent); margin: 0 0 0.25rem; }
 
 /* ── Tables — ink terms-table language (D2 A) ── */
 .pr-cost-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 1rem; font-size: 1rem; }

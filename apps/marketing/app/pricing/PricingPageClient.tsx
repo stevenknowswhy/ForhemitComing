@@ -236,9 +236,19 @@ export function PricingPageClient() {
         </table>
         <p className="pr-note">
           Companies below $3,000,000 in adjusted EBITDA are served by the Self Guided
-          Transition Service; this schedule prices the managed engagement. The Annual
-          Stewardship Fee — a separate post-close engagement, Managed only — is 2.5% of
-          EBITDA annually for 12–24 months. The annual stewardship check-in is $2,500, credited in full toward the first-year fee on a Managed upgrade within 12 months.
+          Transition Service; this schedule prices the managed engagement.
+        </p>
+      </section>
+
+      {/* ── Stewardship (Phase 2 ruling D4 A: promoted to its own section,
+          standardized copy-pass line verbatim) ── */}
+      <section className="pr-section" id="stewardship">
+        <h2 className="pr-h2">Stewardship after closing.</h2>
+        <p className="pr-body pr-narrow">
+          Stewardship after closing: Managed clients pay an Annual Stewardship Fee of
+          2.5% of EBITDA for 12–24 months. The annual stewardship check-in is $2,500,
+          credited in full toward the first-year fee on a Managed upgrade within 12
+          months.
         </p>
       </section>
 
@@ -661,18 +671,15 @@ export function PricingPageClient() {
           apply to every business — and if the answer is not yet, it tells you exactly what
           would have to change.
         </p>
+        {/* Closing pattern (Phase 2 ruling D5 A): "This is free." + the gold
+            Check; the "Start the free assessment" label is retired here. */}
+        <p className="pr-closing-free">This is free.</p>
         <AssessmentCta className="site-gold pr-btn">
-          Start the free assessment
+          Take the 2-Minute Check
         </AssessmentCta>
-        {/* Closing mirrors the homepage closing (Phase 2 ruling D6 A):
-            the "Prefer to talk?" phone line is the one phone line D13 A
-            preserves, and the one-pager link carries its ruled label. */}
-        <p className="pr-closing-phone">
-          Prefer to talk? Call <a href="tel:+15104054330">(510) 405-4330</a>
-        </p>
         <p className="pr-onepager-line">
           Or hand someone the whole picture first:{" "}
-          <Link href="/pricing/one-pager">Print the one-page summary</Link>.
+          <Link href="/pricing/one-pager">the one-page summary</Link>.
         </p>
       </section>
     </div>
