@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { AssessPageClient } from "./AssessPageClient";
 
-const title = "ESOP Feasibility Assessment | Free 2-Minute Check";
+const title = "AI Feasibility Assessment (15–20 min)";
 const description =
-  "Take Forhemit's free ESOP feasibility assessment. Find out if your business qualifies for a tax-deferred (Section 1042) employee ownership transition in 2 minutes.";
+  "Take Forhemit's free AI feasibility assessment (15–20 minutes). Find out if your business qualifies for a tax-deferred (Section 1042) employee ownership transition.";
 
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: "/assess" },
   openGraph: {
     title,
     description,
