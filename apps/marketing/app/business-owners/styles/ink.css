@@ -67,6 +67,10 @@
     radial-gradient(1100px 520px at 85% -10%, rgba(198, 158, 74, 0.16), transparent 60%),
     var(--ink-bg);
   border-bottom: none;
+  /* QA F4 (2026-11-30): the legacy min-height:100vh left ~40% empty black
+     above the headline once the hero went dark. Content height rules now. */
+  min-height: 0;
+  padding: 4.5rem 0 4rem;
 }
 .business-owners-wrapper .section-dark { background: var(--ink-bg); }
 .business-owners-cta { background: var(--ink-bg); border-top: none; }
