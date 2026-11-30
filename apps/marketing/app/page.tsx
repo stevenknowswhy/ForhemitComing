@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ogMetadata } from "@/lib/og";
-import { HomeModalProvider } from "./home/components/HomeModalProvider";
 import {
   HomeInkEffects,
   HomeInkFooter,
@@ -74,20 +73,18 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       {/* DeepBook-ink homepage (2026-11-27): static sections render on the
-          server and appear in view-source; the provider hydrates only the
-          modal islands and CTA openers, and HomeInkEffects runs the muted
-          motion system. The global header/nav/footer hide on "/" (blog /
-          admin pattern) — HomeInkHeader/HomeInkFooter are this page's
-          chrome. */}
-      <HomeModalProvider>
-        <div className="home-ink">
-          <HomeInkHeader />
-          <HomeInkHero />
-          <HomeInkSections />
-          <HomeInkFooter />
-          <HomeInkEffects />
-        </div>
-      </HomeModalProvider>
+          server and appear in view-source; the modal provider (lifted to
+          the root layout in Phase 0c, D2 A) hydrates only the modal islands
+          and CTA openers, and HomeInkEffects runs the muted motion system.
+          The global header/nav/footer hide on "/" (blog / admin pattern) —
+          HomeInkHeader/HomeInkFooter are this page's chrome. */}
+      <div className="home-ink">
+        <HomeInkHeader />
+        <HomeInkHero />
+        <HomeInkSections />
+        <HomeInkFooter />
+        <HomeInkEffects />
+      </div>
     </>
   );
 }

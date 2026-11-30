@@ -1,25 +1,15 @@
 /* ── HOME · DEEPBOOK-INK HOMEPAGE (2026-11-27) ─────────────────────────────
    Translation of PROTOTYPE-homepage-deepbook-ink-2026-11-27.html into the
-   app. Tokens are scoped to .home-ink (globals.css already owns --ink) and
-   every class carries the ink- prefix per AGENTS.md. Reveal hidden states
-   are gated behind html.js (set pre-paint in app/layout.tsx), so no-JS,
-   print, and crawler contexts always see the full content. */
+   app. Every class carries the ink- prefix per AGENTS.md. Reveal hidden
+   states are gated behind html.js (set pre-paint in app/layout.tsx), so
+   no-JS, print, and crawler contexts always see the full content.
+   TOKENS (Phase 0c, 2026-11-30): the --ink-* custom properties moved to
+   the shared site theme at app/styles/site-ink.css (:root scope) so every
+   route can use them; this file keeps the homepage's component styles and
+   the .home-ink scope base + heading guards. */
 
 .home-ink {
-  --ink-bg: #0c1210;
-  --ink-bg-raised: #131b17;
-  --ink-line: rgba(244, 242, 236, 0.14);
-  --ink-paper: #f4f2ec;
-  --ink-paper-dim: rgba(244, 242, 236, 0.72);
-  --ink-paper-faint: rgba(244, 242, 236, 0.42);
-  --ink-light-bg: #efebe2;
-  --ink-text: #14201a;
-  --ink-text-dim: rgba(20, 32, 26, 0.66);
-  --ink-text-line: rgba(20, 32, 26, 0.14);
-  --ink-accent: #2e7d52;
-  --ink-accent-deep: #0f5132;
-  --ink-radius: 999px;
-  --ink-maxw: 1200px;
+  /* --ink-* tokens: see app/styles/site-ink.css (:root) */
 
   font-family: "Inter", var(--font-inter), system-ui, sans-serif;
   background: var(--ink-bg);
