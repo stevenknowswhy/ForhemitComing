@@ -8,6 +8,7 @@
 @import './styles/components-sections.css';
 @import './styles/interactions.css';
 @import './styles/responsive.css';
+@import './styles/ink.css';
 
 /* Fixed Logo Header */
 .legal-practices-logo-header {
