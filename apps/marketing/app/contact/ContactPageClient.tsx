@@ -3,6 +3,7 @@
 import { useState, lazy, Suspense } from "react";
 import { ContactFormExperience } from "../components/contact/ContactFormExperience";
 import "./contact-page.css";
+import "./ink.css";
 
 const TwoMinuteCheckModal = lazy(() =>
   import("@/app/home/intake").then((mod) => ({ default: mod.TwoMinuteCheckModal }))

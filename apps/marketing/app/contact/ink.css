@@ -1,0 +1,77 @@
+/* ── INK PHASE 6 — /contact ink treatment (2026-11-30) ─────────────────────
+   Final layer for the contact page, imported by ContactPageClient AFTER
+   ./contact-page.css. The client's import order already places
+   ContactFormExperience (and thus the shared contact-modal.css) before
+   contact-page.css, so this layer lands last in the cascade and wins at
+   equal specificity; where the shared sheet's selectors are matched, the
+   rules below add the .contact-page-shell ancestor (0-2-0+) and win on
+   specificity as well.
+
+   STYLING ONLY. The form posts to Convex (api.contactSubmissions.submit)
+   via ContactFormExperience — no logic, fields, or markup are touched by
+   this PR; this file only recolors the page that hosts the form.
+
+   SCOPE — page variant only, modal variant deliberately untouched:
+   the variable remap sits on .contact-page-shell, which wraps ONLY the
+   inline page variant of ContactFormExperience (variant="page"). The
+   ContactModal variant (variant="modal") renders through the shared
+   ModalDialog → createPortal to document.body, so it never sits inside
+   .contact-page-shell and keeps resolving the brand variables from
+   :root — visually unchanged by this layer. The header's Check modal
+   (TwoMinuteCheckModal, also portaled) is likewise out of reach and out
+   of scope; its retint is the modal work (PR #127). */
+
+/* ── 1 · Page chrome ──────────────────────────────────────────────────────
+   Warm-paper ground, ink eyebrow/title/intro. The title drops the
+   pre-ink Cormorant for Inter per the site-ink heading rule. */
+.contact-page-outer {
+  background: var(--ink-light-bg);
+}
+
+.contact-page-eyebrow {
+  color: var(--ink-accent-deep);
+}
+
+.contact-page-title {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  color: var(--ink-text);
+}
+
+.contact-page-intro {
+  color: var(--ink-text-dim);
+}
+
+/* ── 2 · The shell card ───────────────────────────────────────────────────
+   Paper face + ink hairline, replacing the theme gradient/border.
+   Radius and the soft shadow shape are kept from contact-page.css. */
+.contact-page-shell {
+  background: var(--ink-paper);
+  border-color: var(--ink-text-line);
+}
+
+/* ── 3 · Page-only form retint ────────────────────────────────────────────
+   Redefining the brand variables on the shell greens everything in the
+   shared contact-modal.css that consumes them INSIDE the page form:
+   the sidebar wash (.contact-info-section background), the info icons
+   and links, the focus border/background, and the primary button's
+   shadow tint. The button face itself already rides the --cta-primary-bg
+   ink ladder and is unchanged. Because the modal variant never renders
+   inside .contact-page-shell, it is not affected. */
+.contact-page-shell {
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --border-accent: rgba(15, 81, 50, 0.35);
+}
+
+/* ── 4 · The one orange literal ───────────────────────────────────────────
+   contact-modal.css:310 gives focused fields an orange glow
+   (rgba warm-orange at 0.1). Same ring, ink green, scoped to the page
+   shell so the modal variant keeps its shared-sheet value. The focus
+   border-color and background already flow from the remapped variables
+   in §3. */
+.contact-page-shell .form-input:focus,
+.contact-page-shell .form-select:focus,
+.contact-page-shell .form-textarea:focus {
+  box-shadow: 0 0 0 3px rgba(46, 125, 82, 0.12);
+}
