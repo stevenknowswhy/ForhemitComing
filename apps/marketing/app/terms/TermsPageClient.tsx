@@ -1,6 +1,7 @@
 "use client";
 
 import "@forhemit/shared/styles/privacy-page.css";
+import "../styles/legal-ink.css";
 
 export function TermsPageClient() {
   return (
