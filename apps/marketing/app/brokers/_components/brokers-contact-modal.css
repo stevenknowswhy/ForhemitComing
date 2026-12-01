@@ -11,6 +11,15 @@
 }
 
 .brk-contact-modal-content {
+  /* Ink retint: ModalDialog portals this modal to <body>, outside .brk-page,
+     so the page layer's brand remap never inherits — the brand variables are
+     redefined on the modal's own root (the sitemap/legal modal pattern).
+     Every accent in this sheet flows through --brk-accent / --brk-accent-soft,
+     which alias these variables on .brk-contact-flow. */
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --color-brand-border: rgba(15, 81, 50, 0.35);
   max-width: 720px;
 }
 

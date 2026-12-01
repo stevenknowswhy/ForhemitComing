@@ -22,6 +22,14 @@
 
 /* Content Container */
 .bsm-content {
+  /* Ink retint: ModalDialog portals this modal to <body>, outside .brk-page,
+     so the page layer's brand remap never inherits — the brand variables are
+     redefined on the modal's own root (the sitemap/legal modal pattern).
+     All 21 brand-var uses in this sheet sit inside this root. */
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --color-brand-border: rgba(15, 81, 50, 0.35);
   background: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;

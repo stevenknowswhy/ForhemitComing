@@ -26,9 +26,13 @@
 
 /* Modal Content - Wider to use horizontal space */
 .sitemap-modal-content {
-  /* Ink retint: the brand accent inside this modal is the ink green */
+  /* Ink retint: the brand accent inside this modal is the ink green.
+     --border-accent (whose theme value is a pale orange) drives the modal
+     border and the section-heading rules — remapped to a pale ink green
+     so those hairlines stop reading orange/gold. */
   --color-brand: var(--ink-accent-deep);
   --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --border-accent: rgba(15, 81, 50, 0.25);
   background: linear-gradient(
     135deg,
     var(--bg-secondary) 0%,
