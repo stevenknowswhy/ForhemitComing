@@ -7,7 +7,9 @@ import { api } from "@/convex/_generated/api";
 import { useToast } from "../hooks/useToast";
 import { ToastContainer } from "../components/ui/Toast";
 import "@forhemit/shared/styles/privacy-page.css";
+import "../styles/legal-ink.css";
 import "@forhemit/shared/styles/opt-in-page.css";
+import "./ink.css";
 
 /** Race a mutation against a 15s timeout (A1/A3 fix, 2026-11-21) so a
  * stalled call can never leave a button stuck on its busy label. */
