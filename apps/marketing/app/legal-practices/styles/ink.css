@@ -229,3 +229,28 @@
     box-shadow: 0 0 0 8px transparent;
   }
 }
+
+/* ── 5 · Fix pass (post-merge verification, 2026-11-30) ───────────────────
+   Orange literals the first pass missed: the primary card's hover halo
+   (the visible defect), the timeline dot glow, the warning stat card's
+   border, and the subtlePulse keyframe's mid-point. */
+.legal-wrapper .cta-option.primary:hover {
+  box-shadow: 0 0 60px rgba(46, 125, 82, 0.22);
+}
+
+.legal-wrapper .risk-timeline-line::before {
+  box-shadow: 0 0 12px rgba(46, 125, 82, 0.6);
+}
+
+.legal-wrapper .stat-card.warning {
+  border-color: rgba(46, 125, 82, 0.45);
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    border-color: var(--lp-border-accent);
+  }
+  50% {
+    border-color: rgba(46, 125, 82, 0.5);
+  }
+}
