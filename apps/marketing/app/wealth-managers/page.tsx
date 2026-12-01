@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@forhemit/shared/styles/wealth-managers.css";
+import "./styles/ink.css";
 import { WealthManagersPageClient } from "@forhemit/shared/pages/WealthManagersPageClient";
 
 const title = "For Wealth Managers | Forhemit";

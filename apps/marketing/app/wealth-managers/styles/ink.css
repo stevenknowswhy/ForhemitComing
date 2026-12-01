@@ -1,0 +1,141 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   WEALTH MANAGERS — INK THEME LAYER (Phase 3, profession pages)
+   Page-local layer imported by app/wealth-managers/page.tsx immediately
+   after the shared stylesheet (@forhemit/shared/styles/wealth-managers.css).
+   The shared stylesheet is NOT edited. This layer remaps the page's
+   --wealth-* variables onto the shared --ink-* tokens
+   (app/styles/site-ink.css), flips the hero and closing sections dark,
+   and retints the one hard-coded brand-orange literal. Removing the
+   import reverts the page. All rules are scoped to .wealth-wrapper,
+   which only this page renders.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1 · Token remap ─────────────────────────────────────────────────────── */
+.wealth-wrapper {
+  --wealth-bg: var(--ink-light-bg);
+  --wealth-bg-secondary: var(--ink-paper);
+  --wealth-bg-card: #fbf9f3;
+  --wealth-bg-elevated: #fbf9f3;
+  --wealth-text-primary: var(--ink-text);
+  --wealth-text-secondary: var(--ink-text-dim);
+  --wealth-text-muted: var(--ink-text-dim);
+  --wealth-accent: var(--ink-accent-deep);
+  --wealth-accent-light: var(--ink-accent);
+  /* Overrides the shared sheet's hard-coded burnt-orange literal
+     (--wealth-accent-dark: #cc5500). */
+  --wealth-accent-dark: var(--ink-accent-deep);
+  /* The shared sheet sets this from a shadow value (--glow-brand) yet
+     spends it as a gradient color stop; a true color, in palette. */
+  --wealth-accent-glow: rgba(46, 125, 82, 0.35);
+  --wealth-border: var(--ink-text-line);
+  --wealth-border-accent: rgba(15, 81, 50, 0.35);
+
+  /* Theme variables this page consumes, retinted inside the page only */
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --color-brand-border: rgba(15, 81, 50, 0.3);
+  --mesh-color-1: rgba(46, 125, 82, 0.07);
+  --mesh-color-2: rgba(46, 125, 82, 0.045);
+  --mesh-color-3: rgba(46, 125, 82, 0.03);
+
+  background: var(--ink-light-bg);
+}
+
+/* Semantic colors are deliberately left alone: --wealth-success and
+   --wealth-warning keep their shared values. */
+
+/* ── 2 · Hero — dark ink panel ───────────────────────────────────────────── */
+.wealth-wrapper .wealth-hero {
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(46, 125, 82, 0.18) 0%, transparent 55%),
+    var(--ink-bg);
+}
+
+.wealth-wrapper .wealth-eyebrow {
+  color: #a7dcbc;
+}
+
+.wealth-wrapper .wealth-title {
+  color: var(--ink-paper);
+}
+
+.wealth-wrapper .wealth-lead {
+  color: var(--ink-paper-dim);
+}
+
+.wealth-wrapper .wealth-hero .cta-button {
+  background: var(--ink-accent);
+}
+
+.wealth-wrapper .wealth-hero .cta-button:hover {
+  background: #359e66;
+}
+
+.wealth-wrapper .scroll-mouse {
+  border-color: rgba(167, 220, 188, 0.4);
+}
+
+.wealth-wrapper .scroll-wheel {
+  background: #a7dcbc;
+}
+
+.wealth-wrapper .scroll-indicator span {
+  color: var(--ink-paper-faint);
+}
+
+/* ── 3 · Closing CTA — dark ink panel ────────────────────────────────────── */
+.wealth-wrapper .cta-section {
+  background: var(--ink-bg);
+}
+
+.wealth-wrapper .cta-eyebrow {
+  color: #a7dcbc;
+}
+
+.wealth-wrapper .cta-content h2 {
+  color: var(--ink-paper);
+}
+
+.wealth-wrapper .cta-subtitle {
+  color: var(--ink-paper-dim);
+}
+
+.wealth-wrapper .cta-option {
+  background: var(--ink-bg-raised);
+  border-color: var(--ink-line);
+}
+
+.wealth-wrapper .cta-option.primary {
+  border-color: rgba(167, 220, 188, 0.3);
+  background: linear-gradient(135deg, var(--ink-bg-raised) 0%, rgba(46, 125, 82, 0.16) 100%);
+}
+
+.wealth-wrapper .cta-option h3 {
+  color: var(--ink-paper);
+}
+
+.wealth-wrapper .cta-option p {
+  color: var(--ink-paper-dim);
+}
+
+.wealth-wrapper .cta-option:hover {
+  border-color: rgba(167, 220, 188, 0.45);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.wealth-wrapper .cta-section .cta-button {
+  background: var(--ink-accent);
+}
+
+.wealth-wrapper .cta-section .cta-button:hover {
+  background: #359e66;
+}
+
+.wealth-wrapper .cta-contact p {
+  color: var(--ink-paper-dim);
+}
+
+.wealth-wrapper .cta-contact a {
+  color: #a7dcbc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
