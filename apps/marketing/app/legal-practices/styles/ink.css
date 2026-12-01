@@ -1,0 +1,231 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   LEGAL PRACTICES — INK TREATMENT (Ink Phase 3 template, 2026-11-30)
+   Final layer, imported last. Remaps the page's --lp-* variables onto the
+   shared ink tokens (app/styles/site-ink.css), flips the hero and the
+   closing section to dark ink panels, and retints the few hard-coded
+   orange glows to the ink green. No legacy stylesheet is edited and no
+   copy changes; remove this import to revert. The same treatment is the
+   template for the other profession pages (Brokers, CPAs, Wealth
+   Managers), whose variables differ in name but not in structure.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1 · Variable remap — warm paper body, ink text, deep-green accent ── */
+.legal-wrapper {
+  --lp-bg: var(--ink-light-bg);
+  --lp-bg-secondary: var(--ink-paper);
+  --lp-bg-tertiary: #e6e0cf;
+  --lp-bg-card: #fbf9f3;
+  --lp-bg-dark: var(--ink-bg);
+
+  --lp-text-primary: var(--ink-text);
+  --lp-text-secondary: var(--ink-text-dim);
+  --lp-text-muted: rgba(20, 32, 26, 0.5);
+
+  --lp-accent: var(--ink-accent-deep);
+  --lp-accent-light: var(--ink-accent);
+  --lp-accent-glow: 0 0 12px rgba(46, 125, 82, 0.35);
+  --lp-accent-subtle: rgba(46, 125, 82, 0.08);
+
+  --lp-border: var(--ink-text-line);
+  --lp-border-accent: rgba(46, 125, 82, 0.4);
+
+  --lp-overlay-bg: rgba(12, 18, 16, 0.95);
+  --lp-card-solid: #fbf9f3;
+  --lp-card-gradient-start: #fbf9f3;
+  --lp-card-gradient-end: #ece5d3;
+  --lp-warning-gradient: #f4ecd9;
+  --lp-image-overlay: #e7dfca;
+  --lp-shadow-color: rgba(20, 32, 26, 0.1);
+  --shadow-glow: 0 0 20px rgba(46, 125, 82, 0.14);
+
+  /* Theme variables this page's styles consume directly (background
+     glows, tag fills, hover halos) — retinted inside this page only. */
+  --color-brand-subtle: rgba(46, 125, 82, 0.07);
+  --color-brand-border: rgba(46, 125, 82, 0.3);
+}
+
+.legal-wrapper ::selection {
+  background: rgba(46, 125, 82, 0.28);
+}
+
+/* Fixed backdrop: warm paper gradient, green-soft glows (was orange). */
+.legal-wrapper .legal-background {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(46, 125, 82, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(46, 125, 82, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 50% 50%, rgba(46, 125, 82, 0.04) 0%, transparent 60%),
+    linear-gradient(180deg,
+      var(--ink-light-bg) 0%,
+      var(--ink-paper) 30%,
+      var(--ink-light-bg) 70%,
+      var(--ink-paper) 100%);
+}
+
+/* ── 2 · Dark hero ─────────────────────────────────────────────────────── */
+.legal-wrapper .legal-hero {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(46, 125, 82, 0.28) 0%, transparent 62%),
+    var(--ink-bg);
+}
+
+.legal-wrapper .legal-title {
+  color: var(--ink-paper);
+}
+
+/* The gradient-text highlight needs light greens on the dark hero. */
+.legal-wrapper .legal-title .highlight {
+  background: linear-gradient(135deg, #a7dcbc 0%, #3f9e68 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.legal-wrapper .legal-lead {
+  color: var(--ink-paper-dim);
+}
+
+.legal-wrapper .legal-eyebrow {
+  color: #a7dcbc;
+  background: rgba(46, 125, 82, 0.16);
+  border-color: rgba(46, 125, 82, 0.45);
+}
+
+.legal-wrapper .legal-hero .cta-button {
+  background: var(--ink-accent);
+}
+
+.legal-wrapper .legal-hero .cta-button:hover {
+  background: #359e66;
+  box-shadow: 0 0 24px rgba(46, 125, 82, 0.45);
+}
+
+.legal-wrapper .scroll-mouse {
+  border-color: rgba(46, 125, 82, 0.55);
+}
+
+.legal-wrapper .scroll-wheel {
+  background: #a7dcbc;
+}
+
+.legal-wrapper .scroll-indicator span {
+  color: var(--ink-paper-faint);
+}
+
+/* ── 3 · Dark closing section ──────────────────────────────────────────── */
+.legal-wrapper .cta-section {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 100%, rgba(46, 125, 82, 0.2) 0%, transparent 60%),
+    var(--ink-bg);
+}
+
+.legal-wrapper .cta-section::before {
+  background: linear-gradient(180deg, transparent 0%, var(--ink-line) 50%, transparent 100%);
+}
+
+.legal-wrapper .cta-section h2,
+.legal-wrapper .cta-section h3 {
+  color: var(--ink-paper);
+}
+
+.legal-wrapper .cta-section p {
+  color: var(--ink-paper-dim);
+}
+
+.legal-wrapper .cta-option,
+.legal-wrapper .who-we-are-card {
+  background: var(--ink-bg-raised);
+  border-color: var(--ink-line);
+}
+
+.legal-wrapper .cta-option.primary {
+  background: linear-gradient(135deg, rgba(46, 125, 82, 0.2) 0%, var(--ink-bg-raised) 100%);
+  border-color: rgba(46, 125, 82, 0.45);
+}
+
+.legal-wrapper .cta-section .cta-button {
+  background: var(--ink-accent);
+}
+
+.legal-wrapper .cta-section .cta-button:hover {
+  background: #359e66;
+  box-shadow: 0 0 24px rgba(46, 125, 82, 0.45);
+}
+
+.legal-wrapper .who-we-are-card:hover {
+  border-color: rgba(46, 125, 82, 0.45);
+  box-shadow: 0 0 60px rgba(46, 125, 82, 0.12);
+}
+
+.legal-wrapper .pbc-badge {
+  color: #a7dcbc;
+  background: rgba(46, 125, 82, 0.16);
+  border-color: rgba(46, 125, 82, 0.45);
+}
+
+.legal-wrapper .key-point {
+  background: rgba(244, 242, 236, 0.06);
+  border-color: var(--ink-line);
+  color: var(--ink-paper-dim);
+}
+
+.legal-wrapper .key-point.accent {
+  background: rgba(46, 125, 82, 0.14);
+  border-color: rgba(46, 125, 82, 0.45);
+  color: #a7dcbc;
+}
+
+/* ── 4 · Hard-coded orange retints (Risk timeline, tags, pulse) ────────── */
+.legal-wrapper .risk-timeline-line {
+  background: linear-gradient(180deg,
+    var(--ink-accent-deep) 0%,
+    rgba(46, 125, 82, 0.5) 50%,
+    rgba(46, 125, 82, 0.2) 100%);
+}
+
+.legal-wrapper .risk-step-badge {
+  box-shadow: 0 0 20px rgba(46, 125, 82, 0.22);
+}
+
+.legal-wrapper .risk-step-item:hover .risk-step-badge {
+  box-shadow: 0 0 30px rgba(46, 125, 82, 0.42);
+}
+
+.legal-wrapper .risk-step-card.final {
+  background: linear-gradient(135deg,
+    rgba(46, 125, 82, 0.1) 0%,
+    var(--lp-card-gradient-start) 50%,
+    var(--lp-card-gradient-end) 100%);
+  border-color: rgba(46, 125, 82, 0.3);
+}
+
+.legal-wrapper .risk-step-tag.warning {
+  background: rgba(46, 125, 82, 0.14);
+}
+
+.legal-wrapper .risk-step-tag.highlight {
+  border-color: rgba(46, 125, 82, 0.4);
+}
+
+.legal-wrapper .risk-step-item:hover .risk-step-tag {
+  background: rgba(46, 125, 82, 0.14);
+}
+
+.legal-wrapper .risk-step-complete {
+  border-top-color: rgba(46, 125, 82, 0.3);
+}
+
+.legal-wrapper .comparison-block.stewardship:hover {
+  box-shadow: 0 0 40px rgba(46, 125, 82, 0.12);
+}
+
+/* Defined twice in the legacy sheets (content-sections + interactions);
+   this last definition wins for both pulse users (risk icon, process
+   step badges). */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(46, 125, 82, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
