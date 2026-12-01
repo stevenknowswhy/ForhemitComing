@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
+import { updateSession } from "@/lib/supabase/middleware";
 
 const markdownRoutes: Record<string, string> = {
   '/': `# Forhemit
@@ -173,6 +174,25 @@ export async function middleware(request: NextRequest) {
     return new NextResponse('Not found', { status: 404 })
   }
 
+  // ── Wave 6 Step 5: Supabase session refresh, running ALONGSIDE the
+  // ADMIN_TOKEN gate below (which is unchanged). The refreshed-cookie
+  // response is what the pass-through branches at the bottom return.
+  const { response: supabaseResponse, user: supabaseUser } =
+    await updateSession(request);
+
+  // /portal/* requires a Supabase session; /admin/* keeps its existing
+  // ADMIN_TOKEN gating in this step (Supabase admin acceptance arrives
+  // with Steps 6/10).
+  if (
+    (pathname === "/portal" || pathname.startsWith("/portal/")) &&
+    !supabaseUser
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   const adminRes = await adminAuthResponse(request);
   if (adminRes) return adminRes;
 
@@ -180,15 +200,15 @@ export async function middleware(request: NextRequest) {
   if (blogRes) return blogRes;
 
   if (isGateDisabled()) {
-    return NextResponse.next();
+    return supabaseResponse;
   }
 
   if (isPublicPath(pathname)) {
-    return NextResponse.next();
+    return supabaseResponse;
   }
 
   if (hasPreviewAccess(request) || hasDevPreviewBypass(request)) {
-    return NextResponse.next();
+    return supabaseResponse;
   }
 
   const url = request.nextUrl.clone();
