@@ -17,6 +17,9 @@
 }
 
 .legal-modal-content {
+  /* Ink retint: the brand accent inside this modal is the ink green */
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
   background: linear-gradient(145deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
