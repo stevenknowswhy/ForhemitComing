@@ -10,8 +10,6 @@
 .cost-calc {--ink:#10151f;--paper:#f7f3ec;--brass:#a8853f;--brass-soft:#b7ab90;--line:#d8d0bf;--mut:#5c6470;--card:#fff}
 .cost-calc * {margin:0;padding:0;box-sizing:border-box}
 .cost-calc {font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);padding:26px 14px 60px}
-.cost-calc .wrap {max-width:760px;margin:0 auto}
-.cost-calc .wordmark {font-family:Georgia,serif;font-size:14px;letter-spacing:.34em;font-weight:700;white-space:nowrap}
 .cost-calc .kicker {font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:26px 0 10px}
 .cost-calc h1 {font-family:Georgia,serif;font-size:30px;line-height:1.15;font-weight:600}
 .cost-calc .stand {font-size:15.5px;line-height:1.6;color:#2a2f38;margin-top:12px}
@@ -44,7 +42,6 @@
 .cost-calc .dd-pop {position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(20,26,38,.18);padding:6px;max-height:264px;overflow:auto;opacity:0;transform:translateY(-4px) scale(.99);pointer-events:none;transition:opacity .16s ease,transform .16s ease;z-index:40}
 .cost-calc .dd.open .dd-pop {opacity:1;transform:none;pointer-events:auto}
 .cost-calc .dd-opt {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:9px;font-size:15.5px;cursor:pointer;color:var(--ink)}
-.cost-calc .dd-opt.dis {opacity:.38;pointer-events:none}
 .cost-calc .dd-opt:hover,
 .cost-calc .dd-opt.act {background:#f4efe4}
 .cost-calc .dd-opt.sel {color:var(--brass-d);font-weight:600}
@@ -74,32 +71,19 @@
 .cost-calc .track.warn {background:#fbf8f1;border:1.5px dashed var(--brass)}
 .cost-calc .track b.t {display:block;font-size:16px;margin-bottom:3px}
 .cost-calc .frontstats {border:1.5px solid var(--brass);background:#f7efdd;border-radius:14px;padding:14px 16px;margin-top:16px}
-.cost-calc .ptable th,
-.cost-calc .ptable tfoot th,
-.cost-calc .ptable .pt-youpay th,
 .cost-calc .pc-sec {margin-top:22px}
 .cost-calc .pc-h {font-family:var(--serif);font-size:21px;font-weight:600}
 .cost-calc .pc-hsub {font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.5}
 @media(min-width:760px){
 }
-.cost-calc .pc-eye {font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-d);font-weight:700}
-.cost-calc .pc-name {font-family:var(--serif);font-size:20px;font-weight:600;margin-top:4px}
 .cost-calc .pc-tag {font-size:13.5px;color:var(--mut);margin-top:5px;line-height:1.45;min-height:38px}
-.cost-calc .pc-price {font-family:var(--serif);font-size:24px;font-weight:700;margin-top:12px;line-height:1.25}
-.cost-calc .pc-price.sm {font-size:21px}
-.cost-calc .pc-cap {font-size:12px;color:var(--mut);margin-top:2px}
 .cost-calc .pc-sub {font-size:13.5px;color:var(--brass-d);font-weight:600;margin-top:6px}
-.cost-calc .pc-btn {margin-top:16px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:12px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;width:100%}
-.cost-calc .pc-btn:hover {opacity:.88}
 .cost-calc .pc-list {list-style:none;text-align:left;margin-top:18px}
 .cost-calc .pc-list li {padding:9px 0;font-size:13.5px;line-height:1.45;border-top:1px solid var(--line)}
 .cost-calc .pc-lines {text-align:left;margin-top:16px}
 .cost-calc .pc-line {display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13px;border-top:1px solid var(--line)}
 .cost-calc .pc-line span {color:var(--mut)}
 .cost-calc .pc-line b {font-variant-numeric:tabular-nums;white-space:nowrap}
-.cost-calc .pc-line.tot {font-weight:700}
-.cost-calc .pc-line.tot span {color:var(--ink)}
-.cost-calc .pc-you {font-size:12.5px;color:var(--mut);margin-top:12px;text-align:left}
 .cost-calc .pc-foot {font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:auto;padding-top:14px;text-align:left}
 .cost-calc .acc-group {margin-top:12px;display:grid;gap:10px}
 .cost-calc .acc {background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
@@ -141,15 +125,6 @@
 .cost-calc .acc-chev,
 .cost-calc .info-tip {transition:none}
 }
-@media(max-width:640px){
-.cost-calc .ptable {table-layout:fixed;font-size:12.5px}
-.cost-calc .ptable th,.cost-calc .ptable td {padding:8px 7px;overflow-wrap:break-word}
-.cost-calc .ptable th.rowlab {width:27%;font-size:11.5px}
-.cost-calc .ptable thead th {font-size:12px}
-.cost-calc .ptable thead th small {font-size:9.5px}
-.cost-calc .ptable .pt-big {font-size:13.5px}
-.cost-calc .ptable .pt-mult {font-size:14.5px}
-}
 .cost-calc .frow {display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14px;line-height:1.5}
 .cost-calc .frow+.frow {border-top:1px solid var(--line)}
 .cost-calc .frow span {color:var(--mut);font-weight:600}
@@ -164,13 +139,6 @@
 .cost-calc .panel {display:none;margin-top:14px}
 .cost-calc .panel.on {display:block}
 .cost-calc .walk {margin-top:10px}
-.cost-calc .wsec {font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:16px 0 2px}
-.cost-calc .wsec:first-child {margin-top:4px}
-.cost-calc .wline {display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
-.cost-calc .wline span:last-child {white-space:nowrap;font-weight:600;text-align:right}
-.cost-calc .wline.muted {color:var(--mut)}
-.cost-calc .wline.muted span:last-child {font-weight:400;font-size:12.5px;white-space:normal}
-.cost-calc .wline.sub {border-bottom:none;border-top:2px solid var(--ink);margin-top:4px;padding-top:9px;font-weight:700}
 .cost-calc .vscard {border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .cost-calc .vscard.win {border-color:var(--brass);background:#f7efdd}
 .cost-calc .vscard .vl {font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
@@ -180,7 +148,6 @@
 .cost-calc .clock b {color:#fff}
 .cost-calc .statenote {font-size:13.5px;line-height:1.55;margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef3ec;color:#2f4630}
 .cost-calc .statenote.warn {background:#f9e9e4;color:#7a2d1d}
-.cost-calc .leadknown {font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:10px}
 .cost-calc .lead {margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
 .cost-calc .lead h3 {font-size:16.5px;margin-bottom:6px}
 .cost-calc .lead p {font-size:13.5px;color:#3a4048;line-height:1.55;margin-bottom:12px}
@@ -212,3 +179,4 @@
 .cost-calc .step.on {animation:none}
 .cost-calc .relbar i {transition:none}
 }
+
