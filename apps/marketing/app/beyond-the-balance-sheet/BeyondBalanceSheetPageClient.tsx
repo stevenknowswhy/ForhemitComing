@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import "@forhemit/shared/styles/beyond-balance-sheet.css";
+import "./ink.css";
 import { ClosingCheck } from "../blog/_components/ClosingCheck";
 
 export function BeyondBalanceSheetPageClient() {

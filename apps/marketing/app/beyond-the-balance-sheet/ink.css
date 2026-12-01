@@ -1,0 +1,104 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   BEYOND THE BALANCE SHEET — INK THEME LAYER (Phase 4, editorial pages)
+   Page-local layer imported by BeyondBalanceSheetPageClient.tsx immediately
+   after the shared stylesheet (@forhemit/shared/styles/beyond-balance-sheet.css).
+   The shared stylesheet is NOT edited. This layer remaps the page's
+   --bbs-* variables onto the shared --ink-* tokens
+   (app/styles/site-ink.css), flips the hero and closing sections dark,
+   and retints the one hard-coded brand-orange literal. Removing the
+   import reverts the page. All rules are scoped to .bbs-wrapper,
+   which only this page renders.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1 · Token remap ─────────────────────────────────────────────────────── */
+.bbs-wrapper {
+  --bbs-bg: var(--ink-light-bg);
+  --bbs-bg-secondary: var(--ink-paper);
+  --bbs-bg-tertiary: #fbf9f3;
+  --bbs-bg-dark: var(--ink-bg);
+  --bbs-text-primary: var(--ink-text);
+  --bbs-text-secondary: var(--ink-text-dim);
+  --bbs-text-muted: var(--ink-text-dim);
+  --bbs-accent: var(--ink-accent-deep);
+  --bbs-accent-light: var(--ink-accent);
+  --bbs-accent-glow: rgba(46, 125, 82, 0.35);
+  --bbs-border: rgba(15, 81, 50, 0.35);
+  --bbs-card-bg: #fbf9f3;
+
+  /* Mesh tints this page consumes, retinted inside the page only */
+  --mesh-color-1: rgba(46, 125, 82, 0.07);
+  --mesh-color-2: rgba(46, 125, 82, 0.045);
+  --mesh-color-3: rgba(46, 125, 82, 0.03);
+
+  background: var(--ink-light-bg);
+}
+
+/* Semantic colors are deliberately left alone: --bbs-danger-* (the
+   light-red scenario family) and --bbs-success-* keep their shared
+   values. */
+
+/* ── 2 · Background — warm paper under the green mesh ────────────────────── */
+.bbs-wrapper .bbs-background {
+  background:
+    radial-gradient(ellipse at 20% 20%, var(--mesh-color-1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, var(--mesh-color-2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, var(--mesh-color-3) 0%, transparent 70%),
+    linear-gradient(180deg, var(--ink-light-bg) 0%, var(--ink-paper) 50%, var(--ink-light-bg) 100%);
+}
+
+/* ── 3 · Hero — dark ink panel (plain text hero, no photo) ───────────────── */
+.bbs-wrapper .bbs-hero {
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(46, 125, 82, 0.18) 0%, transparent 55%),
+    var(--ink-bg);
+}
+
+.bbs-wrapper .bbs-eyebrow {
+  color: #a7dcbc;
+}
+
+.bbs-wrapper .bbs-title {
+  color: var(--ink-paper);
+}
+
+.bbs-wrapper .bbs-subhead {
+  color: var(--ink-paper-dim);
+}
+
+/* ── 4 · The one orange literal ──────────────────────────────────────────── */
+/* The shared sheet's .tag-good ("good" tag) carries the page's only
+   hard-coded brand-orange background; its text already rides
+   --bbs-accent, which the remap above greens. */
+.bbs-wrapper .tag-good {
+  background: rgba(46, 125, 82, 0.18);
+}
+
+/* ── 5 · Closing — dark band, raised box ─────────────────────────────────── */
+.bbs-wrapper .bbs-closer {
+  background: var(--ink-bg);
+}
+
+.bbs-wrapper .closer-box {
+  background: var(--ink-bg-raised);
+  border-color: var(--ink-line);
+}
+
+.bbs-wrapper .closer-headline {
+  color: var(--ink-paper);
+}
+
+.bbs-wrapper .closer-sub {
+  color: var(--ink-paper-dim);
+}
+
+.bbs-wrapper .closer-sub a {
+  color: #a7dcbc;
+}
+
+.bbs-wrapper .bbs-cta-btn {
+  background: var(--ink-accent);
+}
+
+.bbs-wrapper .bbs-cta-btn:hover {
+  background: #359e66;
+}
