@@ -20,6 +20,7 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
   { href: "/admin/crm", label: "CRM" },
   { href: "/admin/esop-partners", label: "ESOP Partners" },
   { href: "/admin/blog", label: "Blog Posts" },
+  { href: "/admin/client-access", label: "Client access" },
 ];
 
 function isActive(pathname: string, href: string, exact?: boolean) {
