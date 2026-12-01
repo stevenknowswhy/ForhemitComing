@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import "./ink.css";
 
 const PROMPT_URL = "/prompts/esop-feasibility.txt";
 
@@ -28,6 +29,7 @@ export function AssessPageClient() {
 
   return (
     <main
+      className="assess-page"
       style={{
         minHeight: "100vh",
         display: "flex",

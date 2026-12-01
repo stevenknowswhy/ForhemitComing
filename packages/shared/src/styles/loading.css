@@ -23,7 +23,7 @@
   width: 100%;
   height: 100%;
   border: 2px solid transparent;
-  border-top-color: var(--color-primary-orange, #FF6B00);
+  border-top-color: #2e7d52;
   border-radius: 50%;
   animation: spin 1.2s linear infinite;
 }
@@ -33,7 +33,7 @@
   height: 80%;
   top: 10%;
   left: 10%;
-  border-top-color: var(--color-primary-red, var(--color-brand-hover));
+  border-top-color: #0f5132;
   animation-duration: 1s;
   animation-direction: reverse;
 }
@@ -43,7 +43,7 @@
   height: 60%;
   top: 20%;
   left: 20%;
-  border-top-color: rgba(255, 107, 0, 0.5);
+  border-top-color: rgba(46, 125, 82, 0.5);
   animation-duration: 0.8s;
 }
 
@@ -68,7 +68,7 @@
   .spinner-ring {
     animation: none;
     border-top-color: transparent;
-    border: 2px solid var(--color-primary-orange, #FF6B00);
+    border: 2px solid #2e7d52;
   }
   
   .loading-text::after {
