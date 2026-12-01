@@ -4,6 +4,7 @@ import { useGlobalScrollReveal } from "@forhemit/shared/hooks/useIntersectionObs
 
 // Import styles from about page since we're using the same CSS classes
 import "../about/about-page.css";
+import "../about/ink.css";
 
 // Section components
 import {
