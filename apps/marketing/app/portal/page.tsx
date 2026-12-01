@@ -6,14 +6,17 @@
 //   1. Where things stand — current phase in plain words
 //   2. The four gates — cleared/pending, RULED D5 A names, day underneath
 //   3. Documents still needed from you — client_documents_needed (D4 A)
-//   4. Next call — only when the case data carries one (never invented)
-//   5. Messages — portal_messages thread, read + post, 1-business-day
+//   4. Messages — portal_messages thread, read + post, 1-business-day
 //      reply standard stated on the block
+// There is deliberately NO next-call / next-step block: the merged
+// client-safe view (supabase/006_client_safe_views.sql) carries no
+// scheduling or next-step fields, and the portal never invents them.
+// If a future view revision adds them, the block returns with the data.
 // Not in Phase 2: uploads, payments, Self Guided surface.
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import {
   getCaseStatus,
   getDocumentsNeeded,
@@ -26,17 +29,6 @@ import MessageComposer from "./MessageComposer";
 export const dynamic = "force-dynamic";
 
 const PT = "America/Los_Angeles";
-
-function formatWhen(iso: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: PT,
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(new Date(iso));
-}
 
 function formatWhenShort(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -59,7 +51,12 @@ export default async function PortalPage({
 }: {
   searchParams: Promise<{ case?: string }>;
 }) {
-  const supabase = await createSupabaseServerClient();
+  const supabase = await createClient();
+  if (!supabase) {
+    // Supabase env not configured in this deployment — same outward
+    // behavior as an unauthenticated visit.
+    redirect("/login");
+  }
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -107,7 +104,7 @@ export default async function PortalPage({
     pickerLabels = new Map(
       statuses
         .filter((s): s is ClientCaseStatus => s !== null)
-        .map((s) => [s.case_id, s.client_name])
+        .map((s) => [s.id, s.client_name])
     );
   }
 
@@ -138,9 +135,6 @@ export default async function PortalPage({
         {status ? (
           <>
             <p className="portal-phase">{plainPhase(status.phase)}</p>
-            {status.next_step ? (
-              <p className="portal-next-step">{status.next_step}</p>
-            ) : null}
           </>
         ) : (
           <p className="portal-empty">
@@ -156,7 +150,7 @@ export default async function PortalPage({
           <h2>Your path to closing</h2>
           <ul className="portal-gates">
             {GATE_DEFS.map((g) => {
-              const cleared = status[g.key] === "cleared";
+              const cleared = status[g.key];
               return (
                 <li
                   key={g.key}
@@ -194,18 +188,7 @@ export default async function PortalPage({
         )}
       </section>
 
-      {/* 4 — Next call (only when present in the case data) */}
-      {status?.next_call_at ? (
-        <section className="portal-card">
-          <h2>Next call</h2>
-          <p className="portal-call-when">{formatWhen(status.next_call_at)}</p>
-          {status.next_call_label ? (
-            <p className="portal-call-label">{status.next_call_label}</p>
-          ) : null}
-        </section>
-      ) : null}
-
-      {/* 5 — Messages (D3 A; 1-business-day reply standard stated) */}
+      {/* 4 — Messages (D3 A; 1-business-day reply standard stated) */}
       <section className="portal-card">
         <h2>Messages</h2>
         {messages.length > 0 ? (

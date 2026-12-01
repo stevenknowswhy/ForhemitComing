@@ -32,7 +32,7 @@ export async function getCaseStatus(
   const { data, error } = await supabase
     .from("client_case_status")
     .select("*")
-    .eq("case_id", caseId)
+    .eq("id", caseId) // 006 projects the case id as `id`, not `case_id`
     .maybeSingle();
   if (error) throw new Error(`client_case_status read failed: ${error.message}`);
   return (data as ClientCaseStatus | null) ?? null;

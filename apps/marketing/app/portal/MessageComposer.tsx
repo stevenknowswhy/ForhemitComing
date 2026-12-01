@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 
 export default function MessageComposer({
   caseId,
@@ -28,7 +28,10 @@ export default function MessageComposer({
     setSending(true);
     setError(null);
     try {
-      const supabase = createSupabaseBrowserClient();
+      const supabase = createClient();
+      if (!supabase) {
+        throw new Error("Supabase is not configured in this environment.");
+      }
       const { error: insertError } = await supabase
         .from("portal_messages")
         .insert({
