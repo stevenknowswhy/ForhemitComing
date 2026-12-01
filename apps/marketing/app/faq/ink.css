@@ -1,0 +1,60 @@
+/*
+ * Ink Phase 6 — FAQ: plain ink typography layer.
+ *
+ * /faq borrows the /about shell: FAQPageClient renders .about-wrapper and
+ * imports ../about/about-page.css plus the shared faq-page.css. This file
+ * is imported ONLY by FAQPageClient, after both of those sheets, so every
+ * rule here is scoped to .about-wrapper as loaded on /faq. /about never
+ * imports it and is untouched; neither legacy sheet is edited.
+ *
+ * The Phase 6 ruling for utility pages is plain ink typography:
+ * deliberately NO dark hero flip and NO dark closing panel (unlike the
+ * Phase 3–4 reskins). The photo hero and the light sections stay; only
+ * the orange accent system and the pre-ink display type change.
+ */
+
+/* 1 — Brand-variable remap. faq-page.css consumes the theme brand vars
+   directly (43 uses: accordion open-state backgrounds, borders and
+   chevron, the CTA card hover border, and .faq-cta-button's
+   `background: var(--color-brand) !important` — the !important sits on
+   the consuming declaration, so redefining the variable in wrapper
+   scope still governs it). */
+.about-wrapper {
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --border-accent: rgba(15, 81, 50, 0.35);
+}
+
+/* 2 — Eyebrows. about-page.css colors .about-eyebrow via --about-accent
+   and hard-codes the hero badge orange (its one live orange literal on
+   this page, about-page.css:153). The /about ink layer is not loaded
+   here, so the color is set directly: deep ink green for the section
+   eyebrows on light ground… */
+.about-wrapper .about-eyebrow {
+  color: var(--ink-accent-deep);
+}
+
+/* …and the light green the /about layer (PR #131) uses for the badge
+   over the dark photo hero, same selector stack. */
+.about-wrapper .about-hero .about-eyebrow {
+  color: #a7dcbc;
+}
+
+/* 3 — The one orange literal inside faq-page.css (faq-page.css:100, in
+   a section component the client does not render — retinted anyway):
+   the value-prop icon's gradient end-stop. */
+.about-wrapper .faq-value-prop-icon {
+  background: linear-gradient(135deg, var(--color-brand-subtle) 0%, rgba(46, 125, 82, 0.1) 100%);
+}
+
+/* 4 — Plain ink type. faq-page.css sets the CTA heading, the column
+   titles and the accordion questions in Outfit; the ink system sets its
+   headings in Inter with ink text (the site-ink.css heading stack).
+   Sizes, weights and spacing are the legacy sheet's and stay. */
+.about-wrapper .faq-cta-card h2,
+.about-wrapper .faq-column-title,
+.about-wrapper .faq-accordion-question {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  color: var(--ink-text);
+}
