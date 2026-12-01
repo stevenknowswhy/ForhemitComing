@@ -1,0 +1,73 @@
+/* Ink Phase 6 — /opt-in page layer.
+   Loaded after the shared opt-in-page.css; the shared legal layer
+   (../styles/legal-ink.css, imported by the client) already remaps
+   --color-brand* on .legal-page-wrapper, which greens everything in
+   the shared sheet that flows through those variables (checked
+   checkmarks, the SMS disclosure box, links and bullets). This layer
+   adds the form-specific card/input/button treatments in ink tones
+   and fixes two pre-existing legibility bugs from the shared sheet
+   (§3). Colors and type only — no form behavior is touched. */
+
+/* 1. Cards */
+.legal-page-wrapper .opt-in-card,
+.legal-page-wrapper .opt-out-card,
+.legal-page-wrapper .right-item {
+  background: var(--ink-paper);
+  border-color: var(--ink-text-line);
+}
+
+/* Card headings: Inter + ink text, replacing the shared Cinzel */
+.legal-page-wrapper .opt-in-card h2,
+.legal-page-wrapper .opt-out-card h2,
+.legal-page-wrapper .rights-section h2,
+.legal-page-wrapper .right-item h3,
+.legal-page-wrapper .opt-out-help h4 {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink-text);
+}
+
+/* 2. Form controls */
+.legal-page-wrapper .form-group input {
+  background: var(--ink-paper);
+  border-color: var(--ink-text-line);
+  color: var(--ink-text);
+}
+
+.legal-page-wrapper .form-group input:focus {
+  border-color: var(--ink-accent);
+}
+
+/* Checked checkmark in ink green (also rides the legal-layer remap) */
+.legal-page-wrapper .consent-checkbox input:checked + .checkmark {
+  background: var(--ink-accent-deep);
+  border-color: var(--ink-accent-deep);
+}
+
+/* Submit button: ink-green gradient with a green shadow */
+.legal-page-wrapper .opt-in-submit {
+  background: linear-gradient(135deg, var(--ink-accent-deep) 0%, var(--ink-accent) 100%);
+  box-shadow: 0 4px 15px -5px rgba(15, 81, 50, 0.45);
+}
+
+.legal-page-wrapper .opt-in-submit:hover:not(:disabled) {
+  box-shadow: 0 8px 25px -10px rgba(15, 81, 50, 0.5);
+}
+
+/* 3. Latent-bug fixes (pre-existing in the shared sheet, fixed here) */
+/* .consent-label strong was #ffffff — white text on the light legal
+   shell, illegible; the span's #888888 was a dark-theme value too */
+.legal-page-wrapper .consent-label strong {
+  color: var(--ink-text);
+}
+
+.legal-page-wrapper .consent-label span {
+  color: var(--ink-text-dim);
+}
+
+/* .opt-out-btn:hover set BOTH color and background to
+   var(--color-error), making the label invisible on hover. Keep the
+   error-red text and border, on a subtle error tint instead. */
+.legal-page-wrapper .opt-out-btn:hover:not(:disabled) {
+  background: rgba(180, 35, 24, 0.08);
+  color: var(--color-error);
+}
