@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./financial-accounting.css";
+import "./ink.css";
 import { FinancialAccountingClient } from "@forhemit/shared/pages/FinancialAccountingClient";
 
 const title = "For Financial & Accounting Professionals | ESOP Advisory";
