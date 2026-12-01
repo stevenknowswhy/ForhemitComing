@@ -2,6 +2,7 @@
 
 import { useGlobalScrollReveal } from "@forhemit/shared/hooks/useIntersectionObserver";
 import "./about-page.css";
+import "./ink.css";
 
 // Section components
 import { HeroSection } from "./_components/sections/HeroSection";
