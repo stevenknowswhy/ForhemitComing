@@ -321,7 +321,7 @@ export function WealthManagersPageClient() {
 				/>
 			</div>
 
-			<main className="wealth-main">
+			<main id="main" tabIndex={-1} className="wealth-main">
 				{/* Hero Section */}
 				<section className="wealth-hero">
 					<div className="container">

@@ -14,6 +14,8 @@ export function OnePagerClient() {
           </button>
         </header>
 
+        <main id="main" tabIndex={-1}>
+
         <h1 className="op-title">Selling your business to your employees — the two offers</h1>
         <p className="op-lede">
           Forhemit helps founders sell their business to their employees — 100% employee
@@ -74,6 +76,8 @@ export function OnePagerClient() {
           professionals, or change any of ours at any time — your price, your roadmap, and
           our support stay exactly the same.
         </p>
+
+        </main>
 
         <footer className="op-foot">
           <p>

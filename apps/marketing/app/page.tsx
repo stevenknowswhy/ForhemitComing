@@ -80,8 +80,10 @@ export default function Home() {
           HomeInkHeader/HomeInkFooter are this page's chrome. */}
       <div className="home-ink">
         <HomeInkHeader />
-        <HomeInkHero />
-        <HomeInkSections />
+        <main id="main" tabIndex={-1}>
+          <HomeInkHero />
+          <HomeInkSections />
+        </main>
         <HomeInkFooter />
         <HomeInkEffects />
       </div>

@@ -5,7 +5,7 @@ import "@forhemit/shared/styles/privacy-page.css";
 export function PrivacyPageClient() {
 	return (
 		<div className="legal-page-wrapper">
-			<main className="legal-main">
+			<main id="main" tabIndex={-1} className="legal-main">
 				<section className="legal-hero">
 					<div className="container">
 						<span className="legal-eyebrow">Legal</span>

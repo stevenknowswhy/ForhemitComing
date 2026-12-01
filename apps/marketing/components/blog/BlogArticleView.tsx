@@ -44,7 +44,7 @@ export function BlogArticleView({
   const article = postDocToArticle(doc);
 
   return (
-    <main className="pt-20 sm:pt-24 pb-24 sm:pb-32">
+    <main id="main" tabIndex={-1} className="pt-20 sm:pt-24 pb-24 sm:pb-32">
       <ScrollProgress />
 
       {preview && (

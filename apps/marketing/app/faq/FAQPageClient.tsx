@@ -17,7 +17,7 @@ export function FAQPageClient() {
     <div className="about-wrapper">
       <div className="about-background"></div>
 
-      <main className="about-main">
+      <main id="main" tabIndex={-1} className="about-main">
         <HeroSection />
         <FAQSections />
         <CTASection />

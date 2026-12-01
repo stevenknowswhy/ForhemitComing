@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 export default function PressPage() {
   return (
     <div className="home-ink">
+      <main id="main" tabIndex={-1}>
 
         <section className="ink-page-hero">
           <div className="ink-wrap">
@@ -169,6 +170,7 @@ export default function PressPage() {
           </div>
         </section>
 
+      </main>
         <HomeInkEffects />
     </div>
   );

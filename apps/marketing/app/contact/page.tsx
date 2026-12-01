@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
+    <main id="main" tabIndex={-1}>
     <Suspense
       fallback={
         <div className="contact-page-outer" style={{ minHeight: "40vh" }} aria-busy="true" />
@@ -18,5 +19,6 @@ export default function ContactPage() {
     >
       <ContactPageClient />
     </Suspense>
+    </main>
   );
 }

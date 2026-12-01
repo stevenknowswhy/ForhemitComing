@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="not-found-hero">
+    <main id="main" tabIndex={-1} className="not-found-hero">
       <div className="not-found-content">
         <p className="not-found-code" aria-hidden="true">
           404

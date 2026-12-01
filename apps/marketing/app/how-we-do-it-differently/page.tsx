@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 export default function HowWeDoItDifferentlyPage() {
   return (
     <div className="home-ink">
+      <main id="main" tabIndex={-1}>
 
         <section className="ink-page-hero">
           <div className="ink-wrap">
@@ -115,6 +116,7 @@ export default function HowWeDoItDifferentlyPage() {
         </section>
 
         <HomeInkClosing />
+      </main>
         <HomeInkEffects />
     </div>
   );

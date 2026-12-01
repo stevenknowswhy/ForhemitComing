@@ -26,7 +26,7 @@ export function LegalPracticesClient() {
 		<div className="legal-wrapper">
 			<div className="legal-background"></div>
 
-			<main className="legal-main">
+			<main id="main" tabIndex={-1} className="legal-main">
 				<HeroSection />
 				<StatsSection />
 				<QuestionsSection />

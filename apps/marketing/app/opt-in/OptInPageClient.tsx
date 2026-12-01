@@ -279,7 +279,7 @@ export function OptInPageClient() {
     <div className="legal-page-wrapper">
       <ToastContainer toasts={toasts} onRemove={removeToast} />
       
-      <main className="legal-main">
+      <main id="main" tabIndex={-1} className="legal-main">
         <section className="legal-hero">
           <div className="container">
             <span className="legal-eyebrow">Preferences</span>

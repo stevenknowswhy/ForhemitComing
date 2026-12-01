@@ -57,7 +57,7 @@ export function BusinessOwnersPageClient() {
     <div className="business-owners-wrapper">
       <div className="business-owners-background"></div>
       
-      <main className="business-owners-main">
+      <main id="main" tabIndex={-1} className="business-owners-main">
         {/* Hero Section */}
         <section className="business-owners-hero hch-hero-section">
           <div className="container">

@@ -9,7 +9,7 @@ import { AssessmentCta } from "./AssessmentCta";
  */
 export function HomeInkHeader() {
   return (
-    <>
+    <header>
       <div className="ink-announce">
         <Link href="/benefits">See why employees love us! →</Link>
       </div>
@@ -28,6 +28,6 @@ export function HomeInkHeader() {
           <AssessmentCta className="ink-nav-cta ink-gold">Take the 2-Minute Check</AssessmentCta>
         </nav>
       </div>
-    </>
+    </header>
   );
 }
