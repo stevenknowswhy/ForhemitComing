@@ -13,7 +13,7 @@
 
 ## 2. Findings covered
 
-Baseline verdict: Partially Supports — Critical 0 / Serious 7 (A11Y-01…07) / Moderate 5 (A11Y-08…12). Every finding is in scope. Implementation is sequenced into PRs A–E in §10; each PR is built from fresh `main` after the previous merge (snapshot pushes replace whole files — never stage from a pre-merge fetch).
+Baseline verdict: Partially Supports — Critical 0 / Serious 7 (A11Y-01…07) / Moderate 5 (A11Y-08…12). A second pass on 2026-11-30 (all 25 sitemap routes crawled; measured contrast from the shipped CSS; live checks of the hero video, /faq, Check modal steps 2–7, /opt-in, /blog + one essay, /pricing tables, and the Legal modal's Accessibility tab) added A11Y-13…16 and the measured contrast table in §7.3, and cleared several suspected issues (§11). Every finding is in scope. Implementation is sequenced into PRs A–E in §10; each PR is built from fresh `main` after the previous merge (snapshot pushes replace whole files — never stage from a pre-merge fetch).
 
 ## 3. PR A — Shared chrome: skip link, landmarks, focus (A11Y-01, 02, 07, 08)
 
@@ -42,6 +42,7 @@ One shared dialog implementation; all three modals consume it. Full APG dialog (
 - Background page is inert / not reachable by Tab or AT virtual navigation while open.
 - Sitemap dialog: remove the duplicate heading — two h2s named "Sitemap" today (A11Y-09). One heading, serving as the `aria-labelledby` target.
 - Legal dialog tabs (Privacy / Terms / Accessibility) implement the APG tabs pattern: `role="tablist/tab/tabpanel"`, `aria-selected` in sync, arrow-key navigation between tabs (Tab moves into/out of the tablist once).
+- **Check modal option state (A11Y-14; 1.4.1 Use of Color, A; 4.1.2, A).** All 7 steps use plain `<button>` options whose selected state is conveyed only visually (peach background / orange text) — no `aria-pressed`/checked in the tree, and hover on an unselected option produces the same peach highlight, so hover and selected are indistinguishable even visually. Apply the same fix as the calculator (§6.1): radiogroup semantics or `aria-pressed` in sync, and a selected style that differs from hover. (The /blog audience filter already does this correctly with `[pressed]` — reuse that pattern.)
 
 **Acceptance:** keyboard-only script passes for each modal: open → Close reachable by Tab → trap wraps both ways → Esc closes → focus back on trigger with visible outline. NVDA browse mode cannot read the page behind an open modal.
 
@@ -55,6 +56,7 @@ WCAG 1.3.1 (A), 3.3.1 Error Identification (A), 3.3.2 Labels or Instructions (A)
 4. **Progressive disclosure:** fields hidden until a category is chosen must be hidden from *both* paint and the accessibility tree (`hidden` / conditional render), never present-in-tree-but-invisible as today. When they appear, the change is not a focus theft — focus stays on the combobox.
 5. **Instruction fix (A11Y-10):** page copy tells users to choose 'Just a question' — no such option exists. Change the instruction to name the actual option ("General Inquiry").
 6. Disabled "Review Message" button: keep the disabled-until-valid pattern only if the reason is conveyed; preferred — button always enabled, validation on activate per §5.3.
+7. **Autocomplete (1.3.5 Identify Input Purpose, AA — WCAG 2.1).** First name `autocomplete="given-name"`, Last name `family-name`, Email `email`, Phone `tel`, Company `organization`. (The /opt-in forms already label correctly — see §11 — but get the same autocomplete tokens.)
 
 **Acceptance:** NVDA/JAWS/VoiceOver announce label + required + error for every field; keyboard-only completion of the whole form including correcting a deliberate email error; no invalid state on first load.
 
@@ -71,8 +73,11 @@ WCAG 1.3.1 (A), 3.3.1 Error Identification (A), 3.3.2 Labels or Instructions (A)
 
 1. **Month cards become disclosures.** Each card is a `<button aria-expanded="false" aria-controls="…">` (or a heading containing that button) controlling its "WHAT HAPPENS" panel. Today they are generic [clickable] elements with no role/state (4.1.2, A; 2.1.1, A). Focus-expansion behavior may stay in addition, but state must be programmatic and operable with Enter/Space; only-one-open behavior keeps `aria-expanded` in sync.
 2. **Copy correction:** collapsed cards say "Hover for details" — replace with "Select for details" (hover is not the only, or the primary, interaction anymore).
-3. **Contrast & perceivability sweep (A11Y-12) — measure, then fix to threshold:**
-   - 1.4.3 Contrast (Minimum, AA): normal text ≥ 4.5:1, large text ≥ 3:1 — measure every ink token pairing actually used (paper on deep green, muted/gold text on dark, dark text on gold, footer text), with a contrast tool, recorded in the PR. Fix by adjusting the token, not by shrinking the design.
+3. **Hero video (A11Y-13; 2.2.2 Pause, Stop, Hide, A; 2.3.3, AAA/best practice).** The homepage hero video is decorative (office-meeting mood scene; headline is HTML overlay) and is correctly `aria-hidden="true"`, `tabindex="-1"`, muted, with no captions needed for decorative content — but it autoplays, loops, and was still moving after 5+ seconds with **no pause/stop control**. Fix: pause control reachable by keyboard, **or** stop the motion after 5 seconds, **and** in all cases do not autoplay when `prefers-reduced-motion` is set (show the still frame). The semi-transparent blend with the still image noted in earlier QA is a visual issue, not an accessibility one — out of scope here.
+4. **Contrast & perceivability sweep (A11Y-12) — measured 2026-11-30 from the shipped CSS; fix the named failures:**
+   - 1.4.3 Contrast (Minimum, AA): normal text ≥ 4.5:1, large text ≥ 3:1. **Measured failures:** (a) gold CTA gradient — label `#231a04` on the gradient's darkest stop `#8a6a1f` = **3.41:1 FAIL** (mid stop `#bf953f` 6.21:1 and highlight `#f6e27a` 13.17:1 pass; the gradient must meet 4.5:1 at *every* stop behind text, so raise the darkest stop or darken-to-solid behind the label); (b) `--ink-paper-faint` (42% paper) on `--ink-bg` = **3.77:1** — fails wherever it carries normal-size text (footer/small print is the known usage); restrict it to large text/decorative or raise its alpha. **Measured passes (do not regress):** paper on ink-bg 16.91:1, paper-dim 8.99:1, ink-text on light-bg 14.11:1, text-dim on light 5.04:1, paper on accent-deep 8.36:1. **Borderline:** brass `#9A7540` on ink-bg = exactly 4.50:1 — treat any brass-as-text on light backgrounds (3.54:1) as a failure. **Suspect, measure in this PR:** /opt-in checkbox label titles render white on a very pale grey card and were hard to read in screenshots — measure and fix if below threshold (likely).
+   - Essay heading order (A11Y-15; 1.3.1, A; 2.4.6, AA): article pages skip a level — e.g. /the-exit-crisis runs H1 → three H3s before any H2. Fix the essay template so body headings start at H2 and never skip. (Served HTML on marketing pages showed no skips; this is specific to the essay/article body template.)
+   - /pricing tables: add row headers (`<th scope="row">`) to the first column of "The Managed fee, by tier." and "What the whole transition costs." tables — today a screen reader announces column headers only for those two (the comparison table already has row headers; all 8+ column headers already carry `scope` — keep).
    - 1.4.11 (2.1): UI components and focus indicators ≥ 3:1.
    - 1.4.10 Reflow (2.1, AA): no horizontal scroll at 320 CSS px / 400% zoom at 1280px — includes the /pricing 6-column table, still unverified at mobile width since the Nov 30 QA (give it a responsive/stacked treatment or a properly headed scroll region with a name).
    - 1.4.12 Text Spacing (2.1, AA): no clipped content with the standard spacing overrides.
@@ -80,6 +85,10 @@ WCAG 1.3.1 (A), 3.3.1 Error Identification (A), 3.3.2 Labels or Instructions (A)
    - 1.4.1: audit every place color alone carries meaning site-wide (status, selection, errors) — each gets a text/shape redundant cue.
 
 **Acceptance:** cards announce name + expanded state and operate by keyboard; a contrast table (pairing, ratio, pass/fail) is attached to the PR; 400% reflow pass on /, /pricing, /four-month-path, calculator with screenshots.
+
+## 7b. Accessibility Statement accuracy (A11Y-16 — Moderate)
+
+The Legal modal's Accessibility tab carries a statement dated March 2026 claiming WCAG 2.1 AA as the goal plus keyboard navigation, screen-reader compatibility, sufficient colour contrast, alt text, and regular testing. Several of those are currently failing (this spec exists because of them), and the statement predates the current site. This is a representation risk, not a code defect: **when PRs A–E have merged and the §9 gate has run, update the statement** — date, what was tested, with which AT, and what (if anything) remains partial. Do not edit it before then, and do not strengthen its language in the interim.
 
 ## 8. Explicitly out of scope / do not do
 
@@ -104,9 +113,21 @@ Per implementation PR, and once more when A–E are all merged:
 |----|-------|-----------|
 | Spec (this PR) | This document only | — |
 | A | Chrome: skip link, landmarks, focus, homepage footer parity | Spec merged |
-| B | Shared dialog component + 3 modals | A |
-| C | Contact form | A |
+| B | Shared dialog component + 3 modals + Check-modal option state (A11Y-14) | A |
+| C | Contact form + autocomplete (1.3.5) | A |
 | D | Calculator radiogroups, labels, gate focus | A |
-| E | Month cards + contrast/reflow sweep | A |
+| E | Month cards + hero-video motion (A11Y-13) + measured contrast fixes (§7.4) + essay heading order (A11Y-15) + pricing row headers + reflow sweep; then Accessibility Statement update (A11Y-16) after the §9 gate | A |
 
 A–E are separate PRs, each built from fresh `main`, each verified live after merge before the next begins. Do not batch them into one mega-PR.
+
+## 11. Second-pass clearances — verified, do not "fix"
+
+Checked 2026-11-30 and passing; regression-watch only:
+
+- **/faq accordions are a model implementation:** all 18 questions are real `<button>`s inside `<h3>`s with regions, `aria-expanded` flips correctly, Enter/Space operate them. Use this component as the reference pattern for §7.1.
+- **/opt-in (Communication Preferences) forms:** visible labels above every field (not placeholder-only) and real, labelled checkboxes whose checked state is programmatic. The model the Contact form should follow (contrast of its label titles is the one suspect — §7.4).
+- **/blog audience filter:** buttons expose `[pressed]` correctly — the reference pattern for §4 / §6.1.
+- **Tables:** every `<th>` found carries `scope`; the Self Guided vs Managed table has both column and row headers.
+- **Site-wide crawl (25 sitemap routes):** no iframes, no PDF links, no duplicate IDs, no positive `tabindex`, no images missing `alt`, and alt text is descriptive (e.g. "A founder in conversation with an advisor"), not filename junk.
+- **Hero video treatment:** `aria-hidden`, `tabindex="-1"`, muted — correct for decorative media; its only defect is motion control (§7.3).
+- **"Sort by" on /blog** renders as plain text, not a control — it is a label for the current order, not an inoperable widget; leave it unless a real sort control is added, in which case it follows §6.1.
