@@ -162,7 +162,7 @@ export function BeyondBalanceSheetPageClient() {
         </section>
 
         {/* ⑥ Single closing action at the foot (ruling D2 A, 2026-11-27) */}
-        <section className="bbs-section">
+        <section id="closing-check" className={`bbs-section ${visibleSections.has("closing-check") ? "visible" : ""}`}>
           <div className="container">
             <ClosingCheck />
           </div>
