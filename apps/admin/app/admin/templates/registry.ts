@@ -9,45 +9,22 @@
  *   3. Seed the template in Convex (documentTemplates.seed) with a matching `formKey`
  *
  * That's it — the TemplatesTab and DocumentPreviewModal will pick it up automatically.
+ *
+ * The form contract (TemplateFormHandle / TemplateFormProps /
+ * TemplateFormEntry) lives in the shared package —
+ * @forhemit/shared/lib/template-forms (promoted 2026-11-30, ruling
+ * D13 B) — and is re-exported here so existing imports from this
+ * module keep working unchanged. Only the registry array and its
+ * lookup helper remain app-local.
  */
 
-import type { ComponentType, Ref } from "react";
+import type {
+  TemplateFormHandle,
+  TemplateFormProps,
+  TemplateFormEntry,
+} from "@forhemit/shared/lib/template-forms";
 
-/** Every template form must expose this handle via forwardRef + useImperativeHandle */
-export interface TemplateFormHandle {
-  /** Returns the current form data for logging / reprinting */
-  getFormData: () => Record<string, unknown>;
-  /** Returns the form's root DOM node for PDF rendering (fallback for html2canvas) */
-  getContainerRef: () => HTMLDivElement | null;
-  /**
-   * Optional: If the form provides its own PDF generator (e.g. jsPDF-based),
-   * the modal will call this instead of html2canvas. Returns void when done.
-   */
-  generatePDF?: () => Promise<void>;
-  /**
-   * Optional: If the form needs special printing behavior (e.g. printing only
-   * the contract DOM, not the data-entry UI), implement this method.
-   */
-  printContract?: () => void;
-}
-
-/** Props that every template form component must accept */
-export interface TemplateFormProps {
-  ref?: Ref<TemplateFormHandle>;
-  initialData?: Record<string, unknown>;
-}
-
-/** Registry entry – connects a Convex `formKey` to a lazy-loaded React component */
-export interface TemplateFormEntry {
-  /** Must match `formKey` on the Convex documentTemplates record */
-  formKey: string;
-  /** Human-readable label (used as PDF filename prefix) */
-  label: string;
-  /** Lazy-loaded component */
-  component: () => Promise<{
-    default: ComponentType<TemplateFormProps>;
-  }>;
-}
+export type { TemplateFormHandle, TemplateFormProps, TemplateFormEntry };
 
 /**
  * ╔══════════════════════════════════════════╗
