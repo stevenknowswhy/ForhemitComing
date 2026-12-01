@@ -1,0 +1,58 @@
+/* ── LEGAL INK — plain ink typography for the legal shell (Phase 6, 2026-11-30) ──
+   One wrapper-scoped layer for every page built on the shared legal shell
+   (.legal-page-wrapper + packages/shared privacy-page.css): /privacy,
+   /terms and /opt-in. Each page imports this file right after the shared
+   stylesheet; the shared sheet itself is never edited.
+
+   The ruled Phase 6 treatment for legal pages is PLAIN INK TYPOGRAPHY —
+   no dark hero, no panels: the warm-paper ground, ink text, green links,
+   and Inter headings in place of the pre-ink Cinzel. Two moves do it:
+   1. the brand variables are redefined inside the wrapper, which greens
+      everything the shared sheet drives off them (eyebrow, links and
+      their hover, the logo underline) on all three pages at once; and
+   2. explicit type rules below — globals.css sets h1–h6 as direct
+      element rules, so the headings are restated here at wrapper scope
+      (the F1 heading-specificity lesson from site-ink.css). */
+
+.legal-page-wrapper {
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --border-accent: rgba(15, 81, 50, 0.35);
+  background: var(--ink-light-bg);
+  color: var(--ink-text-dim);
+}
+
+.legal-page-wrapper .legal-eyebrow {
+  color: var(--ink-accent-deep);
+}
+
+.legal-page-wrapper .legal-title {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  color: var(--ink-text);
+}
+
+.legal-page-wrapper .legal-subtitle {
+  color: var(--ink-text-dim);
+}
+
+.legal-page-wrapper .legal-text-content {
+  color: var(--ink-text-dim);
+}
+
+.legal-page-wrapper .legal-text-content h2 {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  color: var(--ink-text);
+}
+
+.legal-page-wrapper .legal-text-content strong {
+  color: var(--ink-text);
+}
+
+.legal-page-wrapper .legal-text-content a {
+  color: var(--ink-accent-deep);
+}
+
+.legal-page-wrapper .legal-text-content a:hover {
+  color: var(--ink-accent);
+}
