@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@forhemit/shared/styles/appraisers.css";
+import "./ink.css";
 import { AppraisersPageClient } from "@forhemit/shared/pages/AppraisersPageClient";
 
 const title = "For Appraisers | ESOP Valuation Partnerships";

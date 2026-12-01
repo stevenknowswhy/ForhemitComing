@@ -1,0 +1,230 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   APPRAISERS — INK THEME LAYER (Wave 4; page never treated in Phases 0–6)
+   Page-local layer imported by app/appraisers/page.tsx immediately after
+   the shared stylesheet (@forhemit/shared/styles/appraisers.css), following
+   the Wealth Managers PR #128 / CPAs PR #123 pattern. The shared stylesheet
+   and the shared client (@forhemit/shared/pages/AppraisersPageClient) are
+   NOT edited. This layer remaps the page's --appraisers-* variables onto
+   the shared --ink-* tokens (app/styles/site-ink.css), retints the theme
+   variables this page consumes, flips the hero and closing sections dark,
+   and retints every hard-coded brand-orange literal in the shared sheet.
+   Removing the import reverts the page. All rules are scoped to
+   .appraisers-wrapper, which only this page renders.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1 · Token remap ─────────────────────────────────────────────────────── */
+.appraisers-wrapper {
+  --appraisers-bg: var(--ink-light-bg);
+  --appraisers-bg-secondary: var(--ink-paper);
+  --appraisers-bg-card: #fbf9f3;
+  --appraisers-text-primary: var(--ink-text);
+  --appraisers-text-secondary: var(--ink-text-dim);
+  --appraisers-accent: var(--ink-accent-deep);
+  --appraisers-accent-light: var(--ink-accent);
+  --appraisers-border: var(--ink-text-line);
+  --appraisers-border-accent: rgba(15, 81, 50, 0.35);
+  /* The shared sheet's --appraisers-gold (#fbbf24) only paints the
+     calculator's "total" row (border + tint). Gold is reserved for Check
+     buttons site-wide, so the total row takes the ink accent instead. */
+  --appraisers-gold: var(--ink-accent);
+
+  /* Theme variables this page consumes, retinted inside the page only */
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --color-brand-border: rgba(15, 81, 50, 0.3);
+  --border-accent: rgba(15, 81, 50, 0.35);
+  --border-hover: rgba(15, 81, 50, 0.5);
+  --mesh-color-1: rgba(46, 125, 82, 0.07);
+  --mesh-color-2: rgba(46, 125, 82, 0.045);
+  --mesh-color-3: rgba(46, 125, 82, 0.03);
+  --glow-brand: 0 0 12px rgba(46, 125, 82, 0.3);
+  --glow-subtle: 0 0 20px rgba(46, 125, 82, 0.12);
+  --selection-bg: rgba(46, 125, 82, 0.25);
+
+  background: var(--ink-light-bg);
+}
+
+/* Semantic color deliberately left alone: --appraisers-success (#22c55e)
+   keeps its shared value (calculator "recurring" row). */
+
+/* Warm-paper page background with green-soft glows (replaces the orange
+   mesh the fixed .appraisers-background paints behind every section). */
+.appraisers-wrapper .appraisers-background {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(46, 125, 82, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(46, 125, 82, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, var(--ink-light-bg) 0%, var(--ink-paper) 100%);
+}
+
+/* ── 2 · Hero — dark ink panel ───────────────────────────────────────────── */
+.appraisers-wrapper .appraisers-hero {
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(46, 125, 82, 0.18) 0%, transparent 55%),
+    var(--ink-bg);
+}
+
+.appraisers-wrapper .appraisers-hero .appraisers-eyebrow {
+  color: #a7dcbc;
+}
+
+.appraisers-wrapper .appraisers-title {
+  color: var(--ink-paper);
+}
+
+.appraisers-wrapper .appraisers-title .highlight {
+  color: #a7dcbc;
+}
+
+.appraisers-wrapper .appraisers-lead {
+  color: var(--ink-paper-dim);
+}
+
+.appraisers-wrapper .appraisers-hero .cta-button {
+  background: var(--ink-accent);
+  border-color: var(--ink-accent);
+  color: #fff;
+}
+
+.appraisers-wrapper .appraisers-hero .cta-button:hover {
+  background: #359e66;
+  border-color: #359e66;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(46, 125, 82, 0.25);
+}
+
+.appraisers-wrapper .scroll-indicator {
+  color: var(--ink-paper-faint);
+}
+
+.appraisers-wrapper .scroll-mouse {
+  border-color: rgba(167, 220, 188, 0.4);
+}
+
+.appraisers-wrapper .scroll-wheel {
+  background: #a7dcbc;
+}
+
+/* ── 3 · Closing CTA — dark ink panel ────────────────────────────────────── */
+.appraisers-wrapper .cta-section {
+  background: var(--ink-bg);
+}
+
+.appraisers-wrapper .cta-content h2 {
+  color: var(--ink-paper);
+}
+
+.appraisers-wrapper .cta-subtitle {
+  color: var(--ink-paper-dim);
+}
+
+.appraisers-wrapper .cta-lead {
+  color: var(--ink-paper);
+}
+
+.appraisers-wrapper .cta-option {
+  background: var(--ink-bg-raised);
+  border-color: var(--ink-line);
+}
+
+.appraisers-wrapper .cta-option.primary {
+  border-color: rgba(167, 220, 188, 0.3);
+  background: linear-gradient(135deg, var(--ink-bg-raised) 0%, rgba(46, 125, 82, 0.16) 100%);
+}
+
+.appraisers-wrapper .cta-option h3 {
+  color: var(--ink-paper);
+}
+
+.appraisers-wrapper .cta-option p {
+  color: var(--ink-paper-dim);
+}
+
+.appraisers-wrapper .cta-option-badge {
+  background: var(--ink-accent);
+}
+
+.appraisers-wrapper .cta-section .cta-button {
+  background: var(--ink-accent);
+  border-color: var(--ink-accent);
+  color: #fff;
+}
+
+.appraisers-wrapper .cta-section .cta-button:hover {
+  background: #359e66;
+  border-color: #359e66;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(46, 125, 82, 0.25);
+}
+
+.appraisers-wrapper .cta-section .cta-button.secondary {
+  background: transparent;
+  color: #a7dcbc;
+  border-color: rgba(167, 220, 188, 0.5);
+}
+
+.appraisers-wrapper .cta-section .cta-button.secondary:hover {
+  background: rgba(46, 125, 82, 0.25);
+  color: var(--ink-paper);
+  border-color: rgba(167, 220, 188, 0.5);
+  box-shadow: none;
+}
+
+.appraisers-wrapper .cta-contact p {
+  color: var(--ink-paper-dim);
+}
+
+.appraisers-wrapper .cta-email {
+  color: #a7dcbc;
+}
+
+/* ── 4 · Hard-coded orange literals in the shared sheet, retinted ────────── */
+/* .cta-button:hover shadow (shared sheet ~:182) — hero/closing hovers are
+   restated in §2/§3; this covers any other instance. */
+.appraisers-wrapper .cta-button:hover {
+  box-shadow: 0 10px 30px rgba(46, 125, 82, 0.22);
+}
+
+/* .solution-highlight background (~:341); its border-left already rides
+   --appraisers-accent, remapped in §1. */
+.appraisers-wrapper .solution-highlight {
+  background: rgba(46, 125, 82, 0.08);
+}
+
+/* .calculator-slider::-webkit-slider-thumb glow (~:418); the thumb fill
+   already rides --appraisers-accent, remapped in §1. */
+.appraisers-wrapper .calculator-slider::-webkit-slider-thumb {
+  box-shadow: 0 0 10px rgba(46, 125, 82, 0.45);
+}
+
+/* .feature-icon-wrapper (~:602) + .hovered (~:614) */
+.appraisers-wrapper .feature-icon-wrapper {
+  background: rgba(46, 125, 82, 0.08);
+}
+
+.appraisers-wrapper .feature-icon-wrapper.hovered {
+  background: rgba(46, 125, 82, 0.16);
+}
+
+/* .feature-glow radial (~:639) */
+.appraisers-wrapper .feature-glow {
+  background: radial-gradient(circle at center, rgba(46, 125, 82, 0.12) 0%, transparent 70%);
+}
+
+/* .result-item.total background (~:442) — gold tint replaced; its
+   border-left rides --appraisers-gold, remapped in §1. */
+.appraisers-wrapper .result-item.total {
+  background: rgba(46, 125, 82, 0.06);
+}
+
+/* ── 5 · Legibility guards ───────────────────────────────────────────────────
+   The shared sheet paints the calculator slider track and result rows in
+   white alpha (rgba(255,255,255,…)), which is near-invisible on this
+   page's light card. Restated in ink-dark alpha at the same weights. */
+.appraisers-wrapper .calculator-slider {
+  background: rgba(20, 32, 26, 0.12);
+}
+
+.appraisers-wrapper .result-item {
+  background: rgba(20, 32, 26, 0.03);
+}
