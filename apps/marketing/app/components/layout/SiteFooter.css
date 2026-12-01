@@ -5,6 +5,11 @@
    (D13 A); location is "San Francisco, CA" only (D14 B). */
 
 .site-footer {
+  /* Own layer: some pages (e.g. /legal-practices) run a fixed,
+     full-viewport background at z-index 0, which otherwise paints
+     over this static footer and hides it. */
+  position: relative;
+  z-index: 1;
   background: var(--ink-bg);
   color: var(--ink-paper);
   border-top: 1px solid var(--ink-line);
