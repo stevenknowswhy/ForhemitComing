@@ -1,5 +1,7 @@
 /* Scoped additions for /brokers (FMP layout + shared four-month-path styles). */
 
+@import './brokers-ink.css';
+
 .brk-page {
   --brk-surface-border: color-mix(in srgb, var(--color-brand-border) 55%, var(--border-subtle));
   --brk-surface-shadow:
