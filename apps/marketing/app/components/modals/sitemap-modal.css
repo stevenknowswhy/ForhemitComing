@@ -26,6 +26,9 @@
 
 /* Modal Content - Wider to use horizontal space */
 .sitemap-modal-content {
+  /* Ink retint: the brand accent inside this modal is the ink green */
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
   background: linear-gradient(
     135deg,
     var(--bg-secondary) 0%,

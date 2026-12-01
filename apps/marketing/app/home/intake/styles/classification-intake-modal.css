@@ -52,8 +52,8 @@
   --ci-off: var(--text-primary);
   --ci-muted: var(--text-muted);
   --ci-line: var(--border-subtle);
-  --ci-brass: var(--color-brand);
-  --ci-brass-dim: var(--color-brand-subtle);
+  --ci-brass: var(--ink-accent-deep);
+  --ci-brass-dim: rgba(46, 125, 82, 0.08);
   --ci-green: var(--color-success);
   min-height: min(520px, 70vh);
   display: flex;
@@ -130,7 +130,7 @@
 }
 
 .ci-prog-seg.ci-done {
-  background: var(--color-brand-subtle);
+  background: var(--ci-brass-dim);
 }
 
 .ci-prog-seg.ci-done::after {
@@ -526,7 +526,7 @@
 }
 
 .ci-precoop {
-  border: 1px solid var(--color-brand-border);
+  border: 1px solid rgba(15, 81, 50, 0.35);
   padding: 1.5rem;
   margin-bottom: 2rem;
   position: relative;
