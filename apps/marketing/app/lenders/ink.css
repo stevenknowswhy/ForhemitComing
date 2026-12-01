@@ -1,0 +1,42 @@
+/* ── LENDERS INK — ink treatment for /lenders (Wave 4, 2026-11-30) ──
+   Page-local layer imported by app/lenders/page.tsx right after the
+   shared stylesheet (@forhemit/shared/styles/lenders.css); the shared
+   sheet itself is never edited. Scoped to the page's root wrapper
+   (.lenders-wrapper, rendered by the shared LendersPageClient).
+
+   The shared sheet drives the whole page off the brand variables —
+   mostly through its own :root intermediates (--lenders-accent,
+   --lenders-accent-light, --lenders-border-accent), which are computed
+   once at :root from the orange brand values, so redefining
+   --color-brand inside the wrapper alone would not reach them. This
+   layer therefore redefines BOTH the brand variables and the
+   --lenders-* intermediates inside the wrapper (the PR #127/#134
+   remap values), plus the mesh background tints the page's fixed
+   background paints with. That greens all 27 var(--lenders-accent)
+   uses (eyebrow, CTA buttons, FAQ icons, stat figures, borders), the
+   accent gradient and hover tone, and the three direct
+   var(--color-brand-subtle) washes.
+
+   One literal retint follows: .bottom-line's orange gradient wash
+   (lenders.css:533, rendered by the shared client). Left alone on
+   purpose: the semantic alert/success colors (#ff4444 / #ff6666 /
+   #00cc66 families) and the dead .lenders-cta-section block
+   (lenders.css:1236) — the shared client renders a differently named
+   section, so that rule never paints. */
+
+.lenders-wrapper {
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --color-brand-border: rgba(15, 81, 50, 0.3);
+  --border-accent: rgba(15, 81, 50, 0.35);
+  --lenders-accent: var(--ink-accent-deep);
+  --lenders-accent-light: var(--ink-accent);
+  --lenders-border-accent: rgba(15, 81, 50, 0.35);
+  --mesh-color-1: rgba(46, 125, 82, 0.08);
+  --mesh-color-2: rgba(46, 125, 82, 0.05);
+}
+
+.lenders-wrapper .bottom-line {
+  background: linear-gradient(135deg, rgba(46, 125, 82, 0.1) 0%, var(--lenders-overlay-bg) 100%);
+}

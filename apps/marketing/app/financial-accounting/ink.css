@@ -1,0 +1,48 @@
+/* ── FINANCIAL/ACCOUNTING INK — ink treatment for /financial-accounting
+   (Wave 4, 2026-11-30) ──
+   Page-local layer imported by app/financial-accounting/page.tsx right
+   after ./financial-accounting.css (the aggregator for styles/base,
+   hero, tabs, stats, sources, responsive); none of those sheets is
+   edited. Scoped to the page's root wrapper (.financial-wrapper,
+   rendered by the shared FinancialAccountingClient).
+
+   styles/base.css defines the page's intermediates at :root from the
+   brand variables (--fa-accent, --fa-accent-light, --fa-border),
+   computed once at :root from the orange brand values, so redefining
+   --color-brand inside the wrapper alone would not reach them. This
+   layer therefore redefines BOTH the brand variables and the --fa-*
+   intermediates inside the wrapper (the PR #127/#134 remap values),
+   plus the mesh background tints. That greens every var(--fa-accent)
+   use (eyebrow, title highlight, tab active state, process steps,
+   feature checks, stat figures, CTA button), the --fa-border rules,
+   and the five direct var(--color-brand-subtle) washes (tab hover /
+   active, .note, highlight block, sources, responsive).
+
+   Two literal retints follow, both in styles/tabs.css: .cta-block's
+   orange gradient wash (:210) and the .cta-button:hover orange glow
+   (:243). Left alone on purpose: .content-block.warning-block's amber
+   tint (rgba(255, 200, 100, …)) — a rendered semantic warning
+   treatment, not brand orange; and the fixed logo header rules in
+   financial-accounting.css, which the shared client never renders. */
+
+.financial-wrapper {
+  --color-brand: var(--ink-accent-deep);
+  --color-brand-hover: var(--ink-accent);
+  --color-brand-subtle: rgba(46, 125, 82, 0.08);
+  --color-brand-border: rgba(15, 81, 50, 0.3);
+  --border-accent: rgba(15, 81, 50, 0.35);
+  --fa-accent: var(--ink-accent-deep);
+  --fa-accent-light: var(--ink-accent);
+  --fa-border: rgba(15, 81, 50, 0.35);
+  --mesh-color-1: rgba(46, 125, 82, 0.08);
+  --mesh-color-2: rgba(46, 125, 82, 0.05);
+  --mesh-color-3: rgba(46, 125, 82, 0.04);
+}
+
+.financial-wrapper .cta-block {
+  background: linear-gradient(135deg, rgba(46, 125, 82, 0.1) 0%, rgba(26, 18, 9, 0.6) 100%);
+}
+
+.financial-wrapper .cta-button:hover {
+  box-shadow: 0 8px 30px rgba(46, 125, 82, 0.3);
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@forhemit/shared/styles/lenders.css";
+import "./ink.css";
 import { LendersPageClient } from "@forhemit/shared/pages/LendersPageClient";
 
 const title = "For Lenders | ESOP Financing Opportunities";
