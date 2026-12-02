@@ -286,10 +286,46 @@ p {
   background: var(--sage-light);
 }
 
-/* Focus states — single global ring (P0-5); local overrides removed */
+/* Focus states — single global ring (P0-5); local overrides removed.
+   PR A (A11Y-07, WCAG 2.4.7 AA + 1.4.11): the old ring was
+   var(--focus-ring) = 2px solid var(--ink) (#1a1a1a) — ~1:1 against the
+   dark ink pill nav / footer, so focus was effectively invisible there.
+   The replacement is dual-tone: a paper outline (#f4f2ec) that carries
+   on dark ink surfaces, ringed by a deep-ink band (#14201a) that carries
+   on light paper and gold surfaces. Against every surface the site
+   uses, at least one band is >= 3:1 (see PR A report for the table). */
 :focus-visible {
-  outline: var(--focus-ring);
+  outline: 3px solid #f4f2ec;
   outline-offset: 2px;
+  box-shadow: 0 0 0 8px #14201a;
+}
+
+/* The skip-link target takes programmatic focus; a page-wide ring
+   around <main> is noise, not information (GOV.UK pattern). */
+#main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Skip link (A11Y-01, WCAG 2.4.1): off-screen until focused, then
+   pinned to the top-left, above the sticky pill nav (z-index 50). */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -200px;
+  z-index: 300;
+  background: #14201a;
+  color: #f4f2ec;
+  font-family: var(--font-inter);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  top: 0;
 }
 
 /* Reduced motion */

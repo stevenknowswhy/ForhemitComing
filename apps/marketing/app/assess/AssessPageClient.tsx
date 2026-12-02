@@ -29,6 +29,8 @@ export function AssessPageClient() {
 
   return (
     <main
+      id="main"
+      tabIndex={-1}
       className="assess-page"
       style={{
         minHeight: "100vh",

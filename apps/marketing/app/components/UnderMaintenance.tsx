@@ -12,7 +12,7 @@ export function UnderMaintenance() {
   const until = maintenanceUntilLabel();
 
   return (
-    <main className="under-maintenance">
+    <main id="main" tabIndex={-1} className="under-maintenance">
       <p className="under-maintenance-eyebrow">Under maintenance</p>
       <h1 className="under-maintenance-title">This page is being finished.</h1>
       <p className="under-maintenance-body">

@@ -429,6 +429,14 @@
 .ink-footer-meta a { text-decoration: none; }
 .ink-footer-meta a:hover { color: var(--ink-paper-dim); }
 
+/* PR A (A11Y-08): Sitemap/Legal rows — values mirror .site-footer-bottom /
+   .site-footer-legal-row / .site-footer-modal-link in SiteFooter.css so the
+   homepage footer behaves and reads like the shared footer. */
+.ink-footer-bottom { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--ink-line); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--ink-paper-faint); }
+.ink-footer-legal-row { margin-top: 14px; display: flex; align-items: center; }
+.ink-footer-modal-link { font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-paper-dim); background: none; border: none; padding: 0; cursor: pointer; }
+.ink-footer-modal-link:hover { color: var(--ink-paper); }
+
 /* ── Motion (muted): staggered per-section reveals, armed only under html.js.
    F3 fix (2026-11-27): fades shortened to ≤500ms; with the 90ms stagger
    capped at 540ms in HomeInkEffects, a whole section finishes revealing in

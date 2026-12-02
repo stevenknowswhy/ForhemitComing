@@ -286,7 +286,7 @@ export function AppraisersPageClient() {
     <div className="appraisers-wrapper">
       <div className="appraisers-background"></div>
       
-      <main className="appraisers-main">
+      <main id="main" tabIndex={-1} className="appraisers-main">
         {/* Hero Section */}
         <section className="appraisers-hero">
           <div className="container">

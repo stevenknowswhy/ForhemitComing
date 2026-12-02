@@ -56,7 +56,7 @@ export function SiteHeader() {
   const showCheck = pathname !== "/contact";
 
   return (
-    <>
+    <header>
       {showBanner && (
         <div className="site-announce">
           <Link href="/benefits">See why employees love us! →</Link>
@@ -82,6 +82,6 @@ export function SiteHeader() {
           )}
         </nav>
       </div>
-    </>
+    </header>
   );
 }

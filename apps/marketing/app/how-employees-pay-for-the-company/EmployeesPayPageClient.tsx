@@ -37,7 +37,7 @@ export function EmployeesPayPageClient() {
     <div className="bbs-wrapper">
       <div className="bbs-background"></div>
 
-      <main className="bbs-main">
+      <main id="main" tabIndex={-1} className="bbs-main">
         {/* Hero + answer block */}
         <section id="hero" className={`bbs-section bbs-hero ${visibleSections.has("hero") ? "visible" : ""}`}>
           <div className="container">

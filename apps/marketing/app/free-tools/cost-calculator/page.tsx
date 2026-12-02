@@ -18,5 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function CostCalculatorPage() {
-  return <CostCalculatorClient />;
+  return (
+    <main id="main" tabIndex={-1}>
+      <CostCalculatorClient />
+    </main>
+  );
 }

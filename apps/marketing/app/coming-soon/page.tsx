@@ -17,7 +17,7 @@ function ComingSoonFallback() {
   return (
     <div className="home-wrapper">
       <div className="background-mesh"></div>
-      <main className="hero coming-soon-hero">
+      <main id="main" tabIndex={-1} className="hero coming-soon-hero">
         <div className="container">
           <p className="coming-soon-text">Coming Soon</p>
           <h1 className="brand-title">FORHEMIT</h1>
