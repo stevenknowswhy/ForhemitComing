@@ -139,3 +139,18 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ── 4 · FAQ focus ring — A11Y fix-forward (2026-12-02, §9 finding) ───────
+   The global :focus-visible ring (globals.css: 3px solid #f4f2ec outline,
+   2px offset, 0 0 0 8px #14201a box-shadow) is drawn entirely outside the
+   button's border box — and .faq-question sits inside .faq-item, whose
+   overflow: hidden (shared wealth-managers.css) clips it completely, so
+   the accordion buttons showed no focus indicator at all. No outline
+   override exists; the ring is painted, then clipped. This rule redraws
+   the same dual-tone ring INSIDE the button, where clipping cannot reach
+   it, using the global ring's exact two colors. */
+.wealth-wrapper .faq-question:focus-visible {
+  outline: 3px solid #14201a;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px #f4f2ec;
+}
