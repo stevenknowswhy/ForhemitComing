@@ -71,6 +71,7 @@ export function SiteHeader() {
           <div className="site-nav-links">
             <Link href="/#how">How it works</Link>
             <Link href="/pricing">Pricing</Link>
+            <Link href="/education">Education</Link>
             <Link href="/#professionals">For Professionals</Link>
             <Link href="/#about">About</Link>
           </div>

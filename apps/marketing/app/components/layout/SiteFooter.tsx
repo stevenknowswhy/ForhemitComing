@@ -50,6 +50,7 @@ const PROFESSION_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
+  { href: "/education", label: "ESOP Education" },
   { href: "/blog", label: "Blog" },
   { href: "/the-exit-crisis", label: "The Exit Crisis" },
   { href: "/beyond-the-balance-sheet", label: "Beyond the Balance Sheet" },
