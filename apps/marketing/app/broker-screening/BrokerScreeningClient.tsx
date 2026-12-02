@@ -48,7 +48,7 @@ const SECTIONS: Section[] = [
         id: "p3",
         type: "pass",
         title: "20 or more full-time W-2 employees",
-        description: "15 is the absolute floor. 20+ is strongly preferred for plan participation and ownership culture.",
+        description: "20 verifiable U.S. employees is the minimum in Forhemit's published screen — the count that supports plan participation and ownership culture.",
       },
       {
         id: "p4",
@@ -59,7 +59,7 @@ const SECTIONS: Section[] = [
       {
         id: "p5",
         type: "pass",
-        title: "Owner is motivated by legacy, willing to stay 12–24 months",
+        title: "Owner is motivated by legacy, willing to be available on call for 4 to 12 months after close",
         description: "Realistic about after-tax total proceeds vs. Day 1 cash. Not purely price-driven.",
       },
       {
@@ -209,7 +209,7 @@ const SECTIONS: Section[] = [
         id: "o6",
         type: "pass",
         title: "20+ full-time W-2 employees (excluding owner)",
-        description: "Preferred floor — not the absolute minimum. More employees means better plan participation and a more robust ownership culture.",
+        description: "This is the minimum in Forhemit's published screen, not a preference. More employees means better plan participation and a more robust ownership culture.",
       },
     ],
   },
@@ -236,13 +236,13 @@ const SECTIONS: Section[] = [
         id: "d3",
         type: "fail",
         title: "Owner plans full exit within 12 months with no named successor",
-        description: "Seller must stay in a defined transition role for 12–24 months, OR a qualified successor is already running day-to-day operations.",
+        description: "Seller must be available on call for 4 to 12 months after close — not working hands-on — OR a qualified successor is already running day-to-day operations.",
         note: "Immediate exit with no successor kills the deal. Lenders won't fund it. Trustees won't approve it.",
       },
       {
         id: "d4",
         type: "fail",
-        title: "Fewer than 15 full-time W-2 employees",
+        title: "Fewer than 20 full-time W-2 employees",
         description: "ESOP administration costs, 409(p) anti-abuse rules, and plan participation minimums require a sufficient employee base.",
       },
       {

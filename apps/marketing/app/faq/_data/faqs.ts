@@ -15,6 +15,11 @@ export const faqSections: FAQSection[] = [
     eyebrow: "Selling Your Business",
     items: [
       {
+        question: "What is an ESOP?",
+        answer:
+          "An ESOP is a retirement plan that buys company stock and holds it in a trust, so employees build an ownership stake over time without paying for it.",
+      },
+      {
         question: "Do I have to sell 100% of the company?",
         answer:
           "Forhemit's model is a 100% transition — the full company moves into employee ownership. That completeness is what unlocks the strongest tax treatment, the cleanest financing, and an unambiguous new chapter for the business. If a partial sale fits you better, we will tell you honestly and point you to advisors who do that work.",
