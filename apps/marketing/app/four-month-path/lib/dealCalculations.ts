@@ -25,8 +25,26 @@ const PE_EARNOUT_REALIZED = 0.45; // 45% average realization (industry research,
 const PE_ROLLOVER_PCT = 0.154; // 15.4% forced minority equity rollover
 const PE_ROLLOVER_RETURN = 1.8; // 1.8x return assumption over 6 years (modest)
 
-// Seller-paid transaction cost rates
-const ESOP_SELLER_FEE = 45_000; // Forhemit advisory (only direct seller cost)
+// ── Forhemit Managed fee (ruled model — follow-up flag F1, 2026-12-02) ──
+// Tiered by QofE-normalized TTM EBITDA. Tier boundaries and amounts mirror
+// the site's canonical fee schedule (packages/convex/feeSchedule.ts)
+// exactly: a tier applies while EBITDA is below its ceiling.
+// The fee is paid by the operating company. It is never deducted from
+// the seller's proceeds.
+export const FORHEMIT_FEE_TIERS = [
+  { tier: 1, maxEbitda: 5_000_000, fee: 75_000 },
+  { tier: 2, maxEbitda: 10_000_000, fee: 100_000 },
+  { tier: 3, maxEbitda: 15_000_000, fee: 125_000 },
+] as const;
+
+export function forhemitFeeForEbitda(ebitda: number): number {
+  for (const t of FORHEMIT_FEE_TIERS) {
+    if (ebitda < t.maxEbitda) return t.fee;
+  }
+  return 125_000;
+}
+
+// Seller-paid transaction cost rates (PE path only — the ESOP path has none)
 const PE_BROKER_RATE = 0.10; // M&A broker success fee (capped near market norms)
 const PE_BROKER_CAP = 650_000;
 const PE_OTHER_COSTS = 235_000; // QoE $85k + seller legal $95k + R&W insurance $55k
@@ -35,12 +53,16 @@ export type DealInputs = {
   esopValue: number;
   taxBasis: number;
   state: StateKey;
+  // QofE-normalized TTM EBITDA — selects the Forhemit fee tier. Optional:
+  // when omitted, the Tier 1 floor is assumed (the published screen's
+  // $3M EBITDA minimum falls in Tier 1).
+  ebitda?: number;
 };
 
 export type DealResults = {
   // ── ESOP path ──
   esopValue: number;
-  esopSellerCost: number;
+  esopForhemitFee: number; // tier fee, paid by the operating company — NOT deducted from the seller
   esopNetProceeds: number;
   esopTaxableGain: number;
   esopFedTax: number;
@@ -70,14 +92,16 @@ export type DealResults = {
   peEquivalentFor1042: number; // PE headline needed to match ESOP §1042 net
 };
 
-export function calculateDeal({ esopValue, taxBasis, state }: DealInputs): DealResults {
+export function calculateDeal({ esopValue, taxBasis, state, ebitda }: DealInputs): DealResults {
   const stateRate = STATE_RATES[state];
 
   // ── ESOP path ──────────────────────────────────────────────────────
   // ESOP transaction costs are borne by the company/trust, not the seller.
-  // Only the Forhemit advisory fee ($45k) is directly seller-paid.
-  const esopSellerCost = ESOP_SELLER_FEE;
-  const esopNetProceeds = esopValue - esopSellerCost;
+  // The Forhemit Managed fee is paid by the operating company and is
+  // carried here for display only — it is NOT deducted from the seller's
+  // proceeds, so the seller's net is the full ESOP value.
+  const esopForhemitFee = forhemitFeeForEbitda(ebitda ?? 3_000_000);
+  const esopNetProceeds = esopValue;
   const esopTaxableGain = Math.max(esopNetProceeds - taxBasis, 0);
   const esopFedTax = esopTaxableGain * FED_LT_CAP_GAINS;
   const esopNIIT = esopTaxableGain * NIIT;
@@ -126,7 +150,7 @@ export function calculateDeal({ esopValue, taxBasis, state }: DealInputs): DealR
 
   return {
     esopValue,
-    esopSellerCost,
+    esopForhemitFee,
     esopNetProceeds,
     esopTaxableGain,
     esopFedTax,

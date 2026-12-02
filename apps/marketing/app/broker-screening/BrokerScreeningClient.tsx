@@ -71,7 +71,7 @@ const SECTIONS: Section[] = [
       {
         id: "p7",
         type: "pass",
-        title: "7+ years of operating history",
+        title: "3+ years of operating history",
         description: "3+ years of tax returns and reviewed or audited financial statements available.",
       },
     ],
@@ -111,12 +111,6 @@ const SECTIONS: Section[] = [
         type: "signal",
         title: "Revenue has grown in 2 of the last 3 years",
         description: "Organic growth signals market demand, pricing power, and management competence.",
-      },
-      {
-        id: "s6",
-        type: "signal",
-        title: "Business is in Florida, Texas, or Tennessee",
-        description: "Forhemit Phase 1 target states — facilitates faster trustee engagement and legal review.",
       },
       {
         id: "s7",
@@ -189,7 +183,7 @@ const SECTIONS: Section[] = [
       {
         id: "o3",
         type: "pass",
-        title: "7+ years of operating history",
+        title: "3+ years of operating history",
         description: "Longevity indicates market durability, repeat customer relationships, and having survived at least one economic cycle.",
       },
       {
@@ -461,7 +455,7 @@ function ResultsCard({ results, onRestart }: { results: Results; onRestart: () =
           <div className="bsp-score-label">Disqualifiers</div>
         </div>
         <div className="bsp-score-cell">
-          <div className="bsp-score-number bsp-amber">{results.signalCount}/7</div>
+          <div className="bsp-score-number bsp-amber">{results.signalCount}/6</div>
           <div className="bsp-score-label">Priority Signals</div>
         </div>
         <div className="bsp-score-cell">
@@ -737,6 +731,21 @@ export function BrokerScreeningClient() {
             Work through it with your client&apos;s listing in front of you — no personal information 
             is collected or stored at any point.
           </p>
+        </div>
+
+        {/* Front Gate — Forhemit's published screen. Must pass before scoring starts. */}
+        <div className="bsp-card">
+          <div className="bsp-card-header">
+            <span className="bsp-section-badge">Front Gate</span>
+            <div className="bsp-card-header-text">
+              <h2>The published screen — pass this first</h2>
+              <p>
+                Before any scoring: $3M+ revenue · 20+ verifiable U.S. employees · profitable.
+                A company must clear all three to pass the front gate. If any one fails, stop
+                here — the deal does not proceed, whatever the checklist below would score.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Live Score Indicator */}
