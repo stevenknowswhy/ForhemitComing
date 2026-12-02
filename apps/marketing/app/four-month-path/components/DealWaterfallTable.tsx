@@ -50,10 +50,16 @@ export function DealWaterfallTable({ results, state }: Props) {
       pe: fmt(results.peRolloverFV),
     },
     {
+      label: "Forhemit Managed fee — paid by the operating company",
+      esop: fmt(results.esopForhemitFee),
+      pe: "N/A",
+      note: "Tiered by EBITDA ($75k / $100k / $125k). Paid by the company — not deducted from the seller's proceeds.",
+    },
+    {
       label: "Seller-paid transaction costs",
-      esop: neg(results.esopSellerCost),
+      esop: "—",
       pe: neg(results.peSellerCosts),
-      note: "ESOP: Forhemit advisory only. PE: broker 10% + QoE + legal + R&W insurance.",
+      note: "ESOP: none — the Forhemit fee is paid by the operating company. PE: broker 10% + QoE + legal + R&W insurance.",
     },
     {
       label: "Total gross proceeds (pre-tax)",
