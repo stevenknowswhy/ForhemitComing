@@ -70,7 +70,7 @@ export function AccountingFirmsClient() {
     <div className="accounting-wrapper">
       <div className="accounting-background"></div>
 
-      <main className="accounting-main">
+      <main id="main" tabIndex={-1} className="accounting-main">
         {/* Hero Section */}
         <section className="accounting-hero">
           <div className="container">

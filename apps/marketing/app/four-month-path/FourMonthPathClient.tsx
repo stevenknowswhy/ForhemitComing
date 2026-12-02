@@ -35,7 +35,7 @@ export function FourMonthPathClient() {
   };
 
   return (
-    <main className="fmp-page">
+    <main id="main" tabIndex={-1} className="fmp-page">
       <div className="fmp-bg" aria-hidden />
 
       <header className="fmp-hero">

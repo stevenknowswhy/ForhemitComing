@@ -140,6 +140,12 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
+        {/* PR A (A11Y-01, WCAG 2.4.1): skip link — the first focusable
+            element on every route. Its target is the page's single
+            <main id="main" tabIndex={-1}> (PR A landmark pass). */}
+        <a className="skip-link" href="#main">
+          Skip to main content
+        </a>
         <ThemeProvider>
           <ErrorBoundary>
             <SentryProvider>

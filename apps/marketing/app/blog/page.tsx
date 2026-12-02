@@ -63,7 +63,7 @@ const ESSAYS: BlogEssay[] = [
 
 export default function BlogPage() {
   return (
-    <main className="pt-20 sm:pt-24 pb-12 sm:pb-16">
+    <main id="main" tabIndex={-1} className="pt-20 sm:pt-24 pb-12 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <header className="mb-8 sm:mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone mb-3">

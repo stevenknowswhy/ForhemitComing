@@ -22,7 +22,7 @@ import { BROKER_CHECKPOINTS, BROKER_REALISM_FAQ } from "./constants";
 
 export function BrokersPathClient() {
   return (
-    <main className="fmp-page brk-page">
+    <main id="main" tabIndex={-1} className="fmp-page brk-page">
       <div className="fmp-bg" aria-hidden />
 
       <BrokersHeroSection />
