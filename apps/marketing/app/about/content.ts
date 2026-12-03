@@ -56,6 +56,9 @@ export const aboutContent: PageDefinition = {
         image: {
           src: "https://618ukecvpc.ufs.sh/f/ZsUJalzMdXfDMAmOxFsP54wZ3MdlKIGHYbcXi6ROrhpmgC1x",
           alt: "Stefano Stokes, founder. San Francisco.",
+          // Portrait photo in a landscape frame: anchor the crop to
+          // the top so the centre crop cannot cut the top of his head.
+          focal: "top",
         },
       },
     },

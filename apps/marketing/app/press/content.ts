@@ -25,7 +25,6 @@ export const pressContent: PageDefinition = {
       id: "about-forhemit",
       type: "prose",
       props: {
-        eyebrow: "About Forhemit",
         heading: "About Forhemit",
         paragraphs: [
           "Forhemit is a San Francisco firm that helps owners of profitable companies sell their business to their employees through a 100% ESOP — a fixed-fee, fully published price, and a 120-day path from documents-ready to close. Founded in 2026. We are new, and we say so. (510) 405-4330 · Stefano.stokes@forhemit.com · forhemit.com",
@@ -102,9 +101,12 @@ export const pressContent: PageDefinition = {
       id: "media-contact",
       type: "prose",
       props: {
-        eyebrow: "Media contact",
         heading: "Media contact",
-        paragraphs: ["Stefano.stokes@forhemit.com · (510) 405-4330 · forhemit.com/about"],
+        paragraphs: ["(510) 405-4330 · forhemit.com/about"],
+        link: {
+          label: "Stefano.stokes@forhemit.com",
+          href: "mailto:Stefano.stokes@forhemit.com",
+        },
       },
     },
   ],
