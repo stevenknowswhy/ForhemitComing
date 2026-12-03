@@ -24,7 +24,7 @@ export const homepageContent: PageDefinition = {
     },
     {
       id: "thoughts",
-      type: "prose",
+      type: "thoughts",
       props: {
         eyebrow: "The owner's view",
         heading: "What owners are thinking",
@@ -32,14 +32,26 @@ export const homepageContent: PageDefinition = {
           {
             lead: "\"I'm not handing it to strangers.\"",
             body: "You spent thirty years building the name on the door. The usual exits end it: a competitor buys the list, a fund buys the cash flow, and the company becomes a line in someone else's portfolio. There is a buyer who already knows what the business is worth — the people inside it.",
+            image: {
+              src: "/images/home/hero.jpg",
+              alt: "Example scene: the owner and machinists examining a part together",
+            },
           },
           {
             lead: "\"My people are not a line item.\"",
             body: "In the usual sale, the crew who built this with you find out late, if at all — and the best of them leave first. Selling to your employees keeps the team, the name, and the culture in the building, and gives the people wages built on something more: ownership alongside them.",
+            image: {
+              src: "/images/home/factory.jpg",
+              alt: "Example scene: inside a working factory",
+            },
           },
           {
             lead: "\"Just show me the whole price.\"",
             body: "Every other path quotes a percentage and a mystery — success fees, hourly meters, costs that surface at closing. Here the fee is fixed, published, and in writing before you pay anything.",
+            image: {
+              src: "/images/home/tab-pe.webp",
+              alt: "Example scene: an empty corporate boardroom",
+            },
           },
         ],
         link: { label: "See the third option", href: "#options" },

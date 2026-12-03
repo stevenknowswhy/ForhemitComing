@@ -8,6 +8,7 @@ import { NamesGrid } from "./NamesGrid";
 import { PhotoTabs } from "./PhotoTabs";
 import { Prose } from "./Prose";
 import { StatsRow } from "./StatsRow";
+import { Thoughts } from "./Thoughts";
 import type { ModuleInstance, PageDefinition } from "./types";
 
 type ModuleComponent = ComponentType<{
@@ -24,6 +25,7 @@ type ModuleComponent = ComponentType<{
 const REGISTRY: Record<ModuleInstance["type"], ModuleComponent> = {
   hero: Hero,
   prose: Prose,
+  thoughts: Thoughts,
   statsRow: StatsRow,
   photoTabs: PhotoTabs,
   namesGrid: NamesGrid,

@@ -2,6 +2,7 @@ export { ModuleRenderer } from "./ModuleRenderer";
 export { ModuleShell, Eyebrow, SectionHeading, ChevronLink } from "./ModuleShell";
 export { Hero } from "./Hero";
 export { Prose } from "./Prose";
+export { Thoughts } from "./Thoughts";
 export { StatsRow } from "./StatsRow";
 export { PhotoTabs } from "./PhotoTabs";
 export { NamesGrid } from "./NamesGrid";
@@ -21,6 +22,8 @@ export type {
   HeroProps,
   ProseProps,
   ThoughtProp,
+  ThoughtRowProp,
+  ThoughtsProps,
   StatProp,
   StatsRowProps,
   PhotoTabProp,

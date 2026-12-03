@@ -46,6 +46,19 @@ export interface ProseProps {
   link?: LinkProp;
 }
 
+export interface ThoughtRowProp extends ThoughtProp {
+  /** Framed photograph opposite the text (Stefano's ruling, 2026-12-03). */
+  image: ImageProp;
+}
+
+export interface ThoughtsProps {
+  eyebrow?: string;
+  heading?: string;
+  /** One row per thought, photo side alternating row by row. */
+  thoughts: ThoughtRowProp[];
+  link?: LinkProp;
+}
+
 export interface StatProp {
   value: string;
   label: string;
@@ -129,6 +142,7 @@ interface ModuleBase {
 export type ModuleInstance =
   | (ModuleBase & { type: "hero"; props: HeroProps })
   | (ModuleBase & { type: "prose"; props: ProseProps })
+  | (ModuleBase & { type: "thoughts"; props: ThoughtsProps })
   | (ModuleBase & { type: "statsRow"; props: StatsRowProps })
   | (ModuleBase & { type: "photoTabs"; props: PhotoTabsProps })
   | (ModuleBase & { type: "namesGrid"; props: NamesGridProps })

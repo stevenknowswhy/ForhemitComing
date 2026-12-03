@@ -57,3 +57,28 @@ html.js [data-reveal].is-revealed {
     background-attachment: scroll;
   }
 }
+
+/* The Thoughts rows' photo parallax (Stefano's ruling, 2026-12-03):
+   the framed photo drifts a few percent against the scroll while its
+   row folds over the previous one. Pure CSS scroll-driven animation —
+   transform only, so it stays on the compositor. Browsers without
+   scroll-timeline support simply show the photo static (the scale
+   keeps the drift from ever exposing an edge). Reduced motion turns
+   it off entirely (D193). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .thought-photo img {
+      animation: thought-photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes thought-photo-drift {
+  from {
+    transform: translateY(-3%) scale(1.08);
+  }
+  to {
+    transform: translateY(3%) scale(1.08);
+  }
+}
