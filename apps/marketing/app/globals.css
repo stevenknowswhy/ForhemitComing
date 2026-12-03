@@ -4,9 +4,130 @@
 @import './styles/buttons.css';
 @import './styles/responsive.css';
 @import './styles/print.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@forhemit/shared/design-system/theme.css";
+@import "@forhemit/shared/modules/modules.css";
+@source "../../../packages/shared/src";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tailwind v4 upgrade (D219): v4 preflight defaults border colour to
+   currentColor; v3 defaulted to gray-200. Keep the v3 default so legacy
+   pages render unchanged while they await their rebuild group. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* Legacy theme, translated from the deleted tailwind.config.js (v3).
+   Runtime variables keep their existing definitions in this file and
+   app/styles/*.css; the design-system theme (imported above) uses its
+   own --ds-* variables, so the two systems never fight (strangler). */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-stone-light: var(--stone-light);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-muted: var(--sage-muted);
+  --color-alert-clay: var(--alert-clay);
+  --color-deep-dive: var(--deep-dive-bg);
+  --color-deep-slate: var(--deep-slate);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-border-medium: var(--border-medium);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@theme {
+  --text-display: clamp(2.5rem, 5vw, 4.5rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 300;
+  --text-h1: clamp(2rem, 4vw, 2.625rem);
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 400;
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-h2--line-height: 1.3;
+  --text-h2--font-weight: 500;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 500;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.4;
+  --text-ui--letter-spacing: 0.02em;
+  --text-ui--font-weight: 500;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+  --text-meta--letter-spacing: 0.01em;
+  --text-pull: 1.5rem;
+  --text-pull--line-height: 1.4;
+  --text-pull--font-weight: 400;
+  --container-content: 45rem;
+  --container-reading: 45rem;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --shadow-subtle: 0 2px 8px rgba(26, 26, 24, 0.04);
+  --shadow-hover: 0 8px 24px rgba(26, 26, 24, 0.08);
+  --shadow-elevated: 0 12px 32px rgba(26, 26, 24, 0.12);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-progress-fill: progress-fill 0.3s ease-out forwards;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes progress-fill {
+  from { height: 0%; }
+  to { height: var(--progress); }
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
 
 /* ── GLOBAL STYLES ── */
 /* Fonts loaded via next/font/google in layout.tsx */
