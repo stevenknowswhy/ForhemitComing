@@ -12,6 +12,12 @@ export type ModuleWidth = "page" | "prose";
 export interface ImageProp {
   src: string;
   alt: string;
+  /**
+   * Focal point for the object-cover crop. Default (centre) suits
+   * landscape scenes; "top" keeps a portrait subject's head in frame
+   * when a portrait image is cropped into a landscape frame.
+   */
+  focal?: "top";
 }
 
 export interface LinkProp {
@@ -196,6 +202,8 @@ export interface PlanProp {
   includes: string[];
   cta: LinkProp;
   footnote?: string;
+  /** Optional in-page link after the notes (the draft's "See all payment rules"). */
+  link?: LinkProp;
 }
 
 export interface PlansProps {
@@ -216,7 +224,8 @@ export interface RuleProp {
 export interface FeeColumnProp {
   title: string;
   intro: string;
-  items: { label: string; tag?: string }[];
+  /** tip: one of the standing jargon tooltips (D196), as in the approved draft. */
+  items: { label: string; tag?: string; tip?: string }[];
 }
 
 export interface PricingTabProp {

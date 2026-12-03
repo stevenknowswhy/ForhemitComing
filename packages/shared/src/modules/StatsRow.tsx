@@ -3,8 +3,11 @@ import type { ModuleBackground, ModuleSpacing, StatsRowProps } from "./types";
 
 /**
  * Statistics row (D109): three across, ruled tops, numbers in sans 600
- * (D38) with tabular figures (D40). Every row carries its dated source
- * note (D201). An optional wide photograph (21/9, D51) sits below.
+ * (D38) with tabular figures (D40). A four-stat row (the pricing
+ * evidence set, carried from the approved draft) goes four across at
+ * the wide breakpoint instead of wrapping 3+1. Every row carries its
+ * dated source note (D201). An optional wide photograph (21/9, D51)
+ * sits below.
  */
 export function StatsRow({
   id,
@@ -19,7 +22,14 @@ export function StatsRow({
 }) {
   return (
     <ModuleShell id={id} background={background} spacing={spacing}>
-      <div className="grid gap-10 sm:grid-cols-3 sm:gap-8" data-reveal>
+      <div
+        className={`grid gap-10 sm:gap-8 ${
+          props.stats.length === 4
+            ? "sm:grid-cols-2 lg:grid-cols-4"
+            : "sm:grid-cols-3"
+        }`}
+        data-reveal
+      >
         {props.stats.map((s, i) => (
           <div key={i} className="border-t-2 border-linestrong pt-6">
             <div className="font-body text-stat font-semibold tabular-nums tracking-headline text-dsink">

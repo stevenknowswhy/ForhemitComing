@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLink, Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
 import type {
   ModuleBackground,
@@ -13,10 +13,11 @@ import type {
 /**
  * The pricing detail tabs (D129): the restyled tab bar holds the
  * no-close failsafe, the full fee picture, and the plan comparison.
- * Tabs work by click and arrow keys (D188, D235), following the
- * PhotoTabs pattern. Panel content is data from the content file —
- * milestones and rules for the failsafe, two fee lists for the fee
- * picture, and a three-column comparison for compare.
+ * Tabs work by click and arrow keys and are hash-linked (D188, D235):
+ * selecting a tab writes its id to the URL hash, and landing on (or
+ * linking to) /pricing#<tab-id> opens that tab and scrolls the module
+ * into view. Every panel renders in the DOM (inactive panels are
+ * `hidden`), so each tab's aria-controls always resolves.
  */
 export function PricingTabs({
   id,
@@ -37,6 +38,9 @@ export function PricingTabs({
   const select = useCallback(
     (tabId: string, focus = false) => {
       setActiveId(tabId);
+      if (typeof window !== "undefined") {
+        window.history.replaceState(null, "", `#${tabId}`);
+      }
       if (focus) {
         const idx = props.tabs.findIndex((t) => t.id === tabId);
         tabRefs.current[idx]?.focus();
@@ -44,6 +48,21 @@ export function PricingTabs({
     },
     [props.tabs]
   );
+
+  // Hash-linking (D188): a #<tab-id> hash — on landing or via an
+  // in-page link such as the Managed column's "See all payment rules"
+  // (#failsafe) — opens that tab and brings the module into view.
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (!props.tabs.some((t) => t.id === hash)) return;
+      setActiveId(hash);
+      document.getElementById(id)?.scrollIntoView();
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, [id, props.tabs]);
 
   const onKeyDown = (e: React.KeyboardEvent, index: number) => {
     let next: number | null = null;
@@ -98,21 +117,25 @@ export function PricingTabs({
         })}
       </div>
 
-      <div
-        role="tabpanel"
-        id={`${id}-panel-${active.id}`}
-        aria-labelledby={`${id}-tab-${active.id}`}
-        className="mt-10"
-      >
-        <Panel tab={active} />
-      </div>
+      {props.tabs.map((tab) => (
+        <div
+          key={tab.id}
+          role="tabpanel"
+          id={`${id}-panel-${tab.id}`}
+          aria-labelledby={`${id}-tab-${tab.id}`}
+          hidden={tab.id !== active.id}
+          className="mt-10"
+        >
+          <Panel tab={tab} />
+        </div>
+      ))}
     </ModuleShell>
   );
 }
 
 function Panel({ tab }: { tab: PricingTabProp }) {
   return (
-    <div data-reveal>
+    <div>
       <h3 className="max-w-prose font-body text-lede font-semibold leading-snug text-dsink">
         {tab.heading}
       </h3>
@@ -123,7 +146,7 @@ function Panel({ tab }: { tab: PricingTabProp }) {
       )}
 
       {tab.milestones && (
-        <ol className="mt-10 grid gap-10 sm:grid-cols-2 makena:grid-cols-4 makena:gap-8">
+        <ol className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 makena:gap-8">
           {tab.milestones.map((m, i) => (
             <li key={i} className="border-t-2 border-linestrong pt-5">
               <p className="font-body text-lede font-semibold tabular-nums text-action">
@@ -175,7 +198,13 @@ function Panel({ tab }: { tab: PricingTabProp }) {
                     key={item.label}
                     className="flex items-baseline justify-between gap-6 border-t border-line py-3 font-body text-copy text-bodytext"
                   >
-                    <span>{item.label}</span>
+                    {item.tip ? (
+                      <span className="fee-tip" tabIndex={0} data-tip={item.tip}>
+                        {item.label}
+                      </span>
+                    ) : (
+                      <span>{item.label}</span>
+                    )}
                     {item.tag && (
                       <span className="shrink-0 text-small font-semibold text-dsmuted">
                         {item.tag}

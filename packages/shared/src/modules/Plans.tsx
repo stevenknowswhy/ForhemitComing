@@ -38,11 +38,11 @@ export function Plans({
           <article
             key={plan.name}
             data-reveal
-            className={
+            className={`flex flex-col ${
               i === 0
                 ? "makena:border-r makena:border-line makena:pr-14"
                 : "border-t border-line pt-12 makena:border-t-0 makena:pl-14 makena:pt-0"
-            }
+            }`}
           >
             <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-action">
               {plan.name}
@@ -87,6 +87,17 @@ export function Plans({
               </p>
             ))}
 
+            {plan.link && (
+              <p className="mt-5 font-body text-copy leading-relaxed text-bodytext">
+                <a
+                  href={plan.link.href}
+                  className="font-semibold text-action underline-offset-4 hover:underline"
+                >
+                  {plan.link.label}
+                </a>
+              </p>
+            )}
+
             <h3 className="mt-9 font-body text-copy font-semibold text-dsink">
               {plan.includesHeading}
             </h3>
@@ -105,7 +116,11 @@ export function Plans({
               })}
             </ul>
 
-            <div className="mt-9">
+            {/* mt-auto on desktop pushes the CTA block to the column
+                foot so the two plan CTAs align across the divider
+                (D128 alignment); the footnote keeps a common minimum
+                height so unequal footnote lengths cannot offset them. */}
+            <div className="mt-9 makena:mt-auto makena:pt-9">
               <a
                 href={plan.cta.href}
                 className="inline-block rounded-token bg-actionbg px-7 py-3.5 font-body text-copy font-semibold text-onaction"
@@ -114,7 +129,7 @@ export function Plans({
               </a>
             </div>
             {plan.footnote && (
-              <p className="mt-5 font-body text-small leading-relaxed text-dsmuted">
+              <p className="mt-5 font-body text-small leading-relaxed text-dsmuted makena:min-h-20">
                 {plan.footnote}
               </p>
             )}

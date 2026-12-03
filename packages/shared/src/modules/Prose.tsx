@@ -68,7 +68,9 @@ export function Prose({
               <img
                 src={props.image.src}
                 alt={props.image.alt}
-                className="aspect-[4/3.4] w-full object-cover"
+                className={`aspect-[4/3.4] w-full object-cover ${
+                  props.image.focal === "top" ? "object-top" : ""
+                }`}
                 loading="lazy"
               />
             </div>
