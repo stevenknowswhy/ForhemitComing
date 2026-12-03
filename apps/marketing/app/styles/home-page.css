@@ -10,10 +10,16 @@
 @import "../components/forms/application/components/progress-bar.css";
 @import "../components/forms/application/components/resume-upload.css";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Layered with the other legacy element rules (order declared in
+   app/globals.css): unlayered, this reset overrode every margin and
+   padding utility site-wide under Tailwind v4 — this file is imported
+   by the root layout's modal provider, so it loads on every route. */
+@layer legacy {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
