@@ -10,6 +10,12 @@ export { LatestWriting } from "./LatestWriting";
 export { ClosingPanel } from "./ClosingPanel";
 export { DisclosureList } from "./DisclosureList";
 export { LinkGroups } from "./LinkGroups";
+export { Steps } from "./Steps";
+export { Columns } from "./Columns";
+export { FaqRows } from "./FaqRows";
+export { DataTable } from "./DataTable";
+export { Plans } from "./Plans";
+export { PricingTabs } from "./PricingTabs";
 export type {
   ModuleInstance,
   ModuleType,
@@ -34,4 +40,17 @@ export type {
   DisclosureListProps,
   LinkGroupProp,
   LinkGroupsProps,
+  StepProp,
+  StepsProps,
+  ColumnProp,
+  ColumnsProps,
+  FaqProp,
+  FaqRowsProps,
+  DataTableProps,
+  PlanProp,
+  PlansProps,
+  RuleProp,
+  FeeColumnProp,
+  PricingTabProp,
+  PricingTabsProps,
 } from "./types";

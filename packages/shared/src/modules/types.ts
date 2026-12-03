@@ -131,6 +131,119 @@ export interface ClosingPanelProps {
   image: ImageProp;
 }
 
+export interface StepProp {
+  /** Display label — a number ("01") or a phase ("Month 1"). */
+  label: string;
+  title: string;
+  body: string;
+}
+
+export interface StepsProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  steps: StepProp[];
+}
+
+export interface ColumnProp {
+  title: string;
+  body: string;
+}
+
+export interface ColumnsProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  columns: ColumnProp[];
+  link?: LinkProp;
+}
+
+export interface FaqProp {
+  question: string;
+  answer: string;
+}
+
+export interface FaqRowsProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  items: FaqProp[];
+}
+
+export interface DataTableProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  columns: string[];
+  rows: string[][];
+  note?: string;
+  /** Paragraphs rendered after the table (e.g. an upgrade-credit line). */
+  paragraphs?: string[];
+}
+
+export interface PlanProp {
+  name: string;
+  tagline: string;
+  /** The price, standing alone (D134 area): "$3,000" / "From $75,000". */
+  price: string;
+  priceNote?: string;
+  /** Tier mini-table rows inside the plan (D133 boundaries). */
+  tiers?: { label: string; price: string }[];
+  /** Labelled notes, e.g. "Money-back guarantee:" + its text. */
+  notes?: { label: string; text: string }[];
+  paragraphs?: string[];
+  includesHeading: string;
+  includes: string[];
+  cta: LinkProp;
+  footnote?: string;
+}
+
+export interface PlansProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  plans: PlanProp[];
+  link?: LinkProp;
+}
+
+/** One labelled rule row inside the pricing failsafe panel. */
+export interface RuleProp {
+  marker: string;
+  title: string;
+  body: string;
+}
+
+export interface FeeColumnProp {
+  title: string;
+  intro: string;
+  items: { label: string; tag?: string }[];
+}
+
+export interface PricingTabProp {
+  id: string;
+  label: string;
+  heading: string;
+  lede?: string;
+  /** Failsafe panel: the four payment milestones, in order. */
+  milestones?: StepProp[];
+  /** Failsafe panel: the stop rules. */
+  rules?: RuleProp[];
+  /** Fee-picture panel: the two fee lists, side by side. */
+  feeColumns?: FeeColumnProp[];
+  /** Compare panel: rows of label / Self Guided / Managed. */
+  compareColumns?: [string, string, string];
+  compareRows?: { label: string; selfGuided: string; managed: string }[];
+  paragraphs?: string[];
+  link?: LinkProp;
+}
+
+export interface PricingTabsProps {
+  eyebrow?: string;
+  heading?: string;
+  tabs: PricingTabProp[];
+  defaultTabId: string;
+}
+
 interface ModuleBase {
   id: string;
   visible?: boolean;
@@ -149,7 +262,13 @@ export type ModuleInstance =
   | (ModuleBase & { type: "latestWriting"; props: LatestWritingProps })
   | (ModuleBase & { type: "closingPanel"; props: ClosingPanelProps })
   | (ModuleBase & { type: "disclosureList"; props: DisclosureListProps })
-  | (ModuleBase & { type: "linkGroups"; props: LinkGroupsProps });
+  | (ModuleBase & { type: "linkGroups"; props: LinkGroupsProps })
+  | (ModuleBase & { type: "steps"; props: StepsProps })
+  | (ModuleBase & { type: "columns"; props: ColumnsProps })
+  | (ModuleBase & { type: "faqRows"; props: FaqRowsProps })
+  | (ModuleBase & { type: "dataTable"; props: DataTableProps })
+  | (ModuleBase & { type: "plans"; props: PlansProps })
+  | (ModuleBase & { type: "pricingTabs"; props: PricingTabsProps });
 
 export type ModuleType = ModuleInstance["type"];
 

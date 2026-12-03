@@ -1,13 +1,19 @@
 import type { ComponentType } from "react";
 import { ClosingPanel } from "./ClosingPanel";
+import { Columns } from "./Columns";
+import { DataTable } from "./DataTable";
 import { DisclosureList } from "./DisclosureList";
+import { FaqRows } from "./FaqRows";
 import { Hero } from "./Hero";
 import { LinkGroups } from "./LinkGroups";
 import { LatestWriting } from "./LatestWriting";
 import { NamesGrid } from "./NamesGrid";
 import { PhotoTabs } from "./PhotoTabs";
+import { Plans } from "./Plans";
+import { PricingTabs } from "./PricingTabs";
 import { Prose } from "./Prose";
 import { StatsRow } from "./StatsRow";
+import { Steps } from "./Steps";
 import { Thoughts } from "./Thoughts";
 import type { ModuleInstance, PageDefinition } from "./types";
 
@@ -33,6 +39,12 @@ const REGISTRY: Record<ModuleInstance["type"], ModuleComponent> = {
   closingPanel: ClosingPanel,
   disclosureList: DisclosureList,
   linkGroups: LinkGroups,
+  steps: Steps,
+  columns: Columns,
+  faqRows: FaqRows,
+  dataTable: DataTable,
+  plans: Plans,
+  pricingTabs: PricingTabs,
 };
 
 /**

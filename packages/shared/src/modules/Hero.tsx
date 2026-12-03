@@ -36,7 +36,7 @@ export function Hero({
       />
       <div className="relative mx-auto flex min-h-hero w-full max-w-page flex-col justify-end px-5 pb-16 pt-40 sm:px-8 lg:px-12">
         <div data-reveal className="max-w-prose">
-          <h1 className="font-body text-hero font-semibold leading-none tracking-headline text-white">
+          <h1 className="hero-headline font-body text-hero font-semibold leading-none tracking-headline text-white">
             {props.headline}
           </h1>
           <p className="mt-6 font-body text-lede leading-relaxed text-white/85">
