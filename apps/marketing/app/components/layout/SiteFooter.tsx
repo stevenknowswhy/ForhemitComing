@@ -40,9 +40,12 @@ const QUICK_LINKS = [
 
 const PORTALS = [
   { href: "/login", label: "Client Login" },
-  { href: "/portal", label: "Employee Login" },
-  { href: "/portal", label: "Student Login" },
-  { href: "/portal", label: "Vendor Login" },
+  // Employee / Student / Vendor portals do not exist yet as distinct
+  // destinations: all four logins use the single sign-in door (/login)
+  // until they do.
+  { href: "/login", label: "Employee Login" },
+  { href: "/login", label: "Student Login" },
+  { href: "/login", label: "Vendor Login" },
 ];
 
 function FooterColumn({
