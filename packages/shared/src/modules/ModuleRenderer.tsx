@@ -1,0 +1,57 @@
+import type { ComponentType } from "react";
+import { ClosingPanel } from "./ClosingPanel";
+import { Hero } from "./Hero";
+import { LatestWriting } from "./LatestWriting";
+import { NamesGrid } from "./NamesGrid";
+import { PhotoTabs } from "./PhotoTabs";
+import { Prose } from "./Prose";
+import { StatsRow } from "./StatsRow";
+import type { ModuleInstance, PageDefinition } from "./types";
+
+type ModuleComponent = ComponentType<{
+  id: string;
+  background?: ModuleInstance["background"];
+  spacing?: ModuleInstance["spacing"];
+  width?: ModuleInstance["width"];
+  // Each module narrows its own props; the registry is the one place a
+  // cast is required, because instances are a discriminated union.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  props: any;
+}>;
+
+const REGISTRY: Record<ModuleInstance["type"], ModuleComponent> = {
+  hero: Hero,
+  prose: Prose,
+  statsRow: StatsRow,
+  photoTabs: PhotoTabs,
+  namesGrid: NamesGrid,
+  latestWriting: LatestWriting,
+  closingPanel: ClosingPanel,
+};
+
+/**
+ * Renders a page from its content file (D96, D223): instances render in
+ * order; `visible: false` hides an instance without touching anything
+ * else on the page (D97, gate G3).
+ */
+export function ModuleRenderer({ modules }: PageDefinition) {
+  return (
+    <>
+      {modules
+        .filter((m) => m.visible !== false)
+        .map((m) => {
+          const Component = REGISTRY[m.type];
+          return (
+            <Component
+              key={m.id}
+              id={m.id}
+              background={m.background}
+              spacing={m.spacing}
+              width={m.width}
+              props={m.props}
+            />
+          );
+        })}
+    </>
+  );
+}

@@ -1,0 +1,34 @@
+/* Module system styles (D183–D193). Values come from the design-system
+   tokens (--reveal-rise, --reveal-duration) — no literals here. */
+
+/* Smooth anchor scrolling (D186), reduced-motion safe (D193). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The fade-rise reveal (D183): elements start pale and low, then rise
+   into full colour, staggered by the ModuleShell observer. The hidden
+   state applies only under html.js, so no-JS, print, and crawler
+   contexts never lose content (D191 pattern). */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-rise));
+  transition:
+    opacity var(--reveal-duration) ease,
+    transform var(--reveal-duration) ease;
+}
+
+html.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
