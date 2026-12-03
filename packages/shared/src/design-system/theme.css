@@ -66,12 +66,12 @@
   --ds-body: #141414;
   --ds-error: #8a241c;
   --ds-faint: #333333;
-  --ds-gold: #7a5f00;
+  --ds-gold: #665100;
   --ds-ground: #ffffff;
-  --ds-header-tint: rgba(0, 0, 0, 0.38);
+  --ds-header-tint: rgba(0, 0, 0, 0.55);
   --ds-ink: #000000;
-  --ds-line: rgba(0, 0, 0, 0.55);
-  --ds-line-light: rgba(0, 0, 0, 0.30);
+  --ds-line: rgba(0, 0, 0, 0.62);
+  --ds-line-light: rgba(0, 0, 0, 0.45);
   --ds-line-strong: rgba(0, 0, 0, 0.80);
   --ds-muted: #333333;
   --ds-on-action: #ffffff;
@@ -118,6 +118,12 @@
 ::selection {
   background: var(--ds-selection);
   color: var(--ds-selection-ink);
+}
+
+[data-theme="contrast"] :focus-visible {
+  outline: 3px solid var(--ds-action);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--ds-ground), 0 0 0 8px var(--ds-action);
 }
 
 .theme-transition,
@@ -168,6 +174,7 @@
   --spacing-hero: 94svh;
   --container-page: 1390px;
   --container-prose: 860px;
+  --container-panel: 620px;
   --container-names: 960px;
   --container-mid: 920px;
   --container-text: 680px;

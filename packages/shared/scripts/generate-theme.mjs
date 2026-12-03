@@ -69,6 +69,18 @@ out.push("  background: var(--ds-selection);");
 out.push("  color: var(--ds-selection-ink);");
 out.push("}");
 out.push("");
+// D11: the contrast preset gets a heavier, haloed focus ring — the
+// action outline carries on light surfaces, the ground halo + outer
+// action ring carry on deep ones — so keyboard focus stays unmistakable
+// in the high-contrast theme. Token-driven; no literals.
+out.push('[data-theme="contrast"] :focus-visible {');
+out.push("  outline: 3px solid var(--ds-action);");
+out.push("  outline-offset: 2px;");
+out.push(
+  "  box-shadow: 0 0 0 5px var(--ds-ground), 0 0 0 8px var(--ds-action);"
+);
+out.push("}");
+out.push("");
 // D13: a soft ~300ms cross-fade of colours while the mode switches. The
 // ThemeProvider adds .theme-transition to <html> only during a switch.
 out.push(".theme-transition,");
@@ -97,6 +109,7 @@ for (const [name, value] of Object.entries(tokens.spacing)) {
 }
 out.push(`  --container-page: ${tokens.widthsPx.page}px;`);
 out.push(`  --container-prose: ${tokens.widthsPx.prose}px;`);
+out.push(`  --container-panel: ${tokens.widthsPx.panel}px;`);
 out.push(`  --container-names: ${tokens.widthsPx.names}px;`);
 out.push(`  --container-mid: ${tokens.widthsPx.mid}px;`);
 out.push(`  --container-text: ${tokens.widthsPx.text}px;`);
