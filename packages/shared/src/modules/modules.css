@@ -32,3 +32,28 @@ html.js [data-reveal].is-revealed {
     transition: none;
   }
 }
+
+/* The closing panel's fixed photograph (D185): the hero photo returns
+   as a fixed background on the section element itself — the v8 .para
+   technique, and the site's one parallax. background-attachment: fixed
+   is unreliable on touch devices and is motion under reduced-motion
+   rules (D193), so both fall back to a scrolling background. The
+   breakpoint is the ruled literal (D49 — CSS variables are invalid
+   inside @media conditions). */
+.closing-fixed-bg {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+@media (hover: none), (max-width: 820px) {
+  .closing-fixed-bg {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-fixed-bg {
+    background-attachment: scroll;
+  }
+}

@@ -5,11 +5,15 @@ import { useRevealObserver } from "./ModuleShell";
 import type { ClosingPanelProps, ModuleBackground, ModuleSpacing } from "./types";
 
 /**
- * The closing panel (D123): a deep-green panel over the page's hero
- * photograph, which returns as a fixed background — the site's one
- * parallax (D185). Eyebrow, headline, the one call to action as an
- * outline button, and the microcopy with the phone (D167). The
- * photograph itself is not filtered by dark mode (D8).
+ * The closing panel (D123): a full-bleed section carrying the page's
+ * hero photograph as a FIXED background — the photograph returns
+ * behind the closing, the site's one parallax (D185) — with the
+ * deep-green panel over it. This is the v8 preview's .para technique:
+ * the background lives on the <section> element itself (the
+ * .closing-fixed-bg class in modules.css), not on an inner layer.
+ * Eyebrow, headline, the one call to action as an outline button, and
+ * the microcopy with the phone (D167). The photograph itself is not
+ * filtered by dark mode (D8).
  */
 export function ClosingPanel({
   id,
@@ -23,14 +27,18 @@ export function ClosingPanel({
   const ref = useRef<HTMLElement | null>(null);
   useRevealObserver(ref);
   return (
-    <section ref={ref} id={id} data-module={id} className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: `url(${props.image.src})` }}
-      />
+    <section
+      ref={ref}
+      id={id}
+      data-module={id}
+      className="closing-fixed-bg relative bg-deep"
+      style={{ backgroundImage: `url(${props.image.src})` }}
+    >
       <div className="relative mx-auto w-full max-w-page px-5 py-band sm:px-8 lg:px-12">
-        <div className="max-w-prose bg-deep/95 px-7 py-12 sm:px-12" data-reveal>
+        <div
+          className="max-w-panel rounded-token bg-deep/95 px-7 py-12 sm:px-12"
+          data-reveal
+        >
           <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-ondeep/70">
             {props.eyebrow}
           </p>
