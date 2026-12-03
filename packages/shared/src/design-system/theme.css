@@ -153,7 +153,7 @@
 }
 
 @theme {
-  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-body: var(--font-source-sans, "Source Sans 3"), system-ui, sans-serif;
   --text-copy: 18px;
   --text-caption: 14px;
   --text-eyebrow: 13px;

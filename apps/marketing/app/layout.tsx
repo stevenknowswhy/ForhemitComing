@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/react'
-import { Cormorant_Garamond, DM_Mono, Inter } from 'next/font/google'
+import { Cormorant_Garamond, DM_Mono, Inter, Source_Sans_3 } from 'next/font/google'
 import './globals.css'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { SiteFooter } from './components/layout/SiteFooter'
 import { MaintenanceBanner } from './components/layout/MaintenanceBanner'
 import { ConvexClientProvider } from './components/providers/ConvexProvider'
 import { HomeModalProvider } from './home/components/HomeModalProvider'
-import { ThemeProvider } from './components/providers/ThemeProvider'
+import { ThemeProvider, themeInitScript } from '@forhemit/shared/design-system'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SentryProvider } from './components/providers/SentryProvider'
 import { env } from '@/lib/env'
@@ -30,6 +30,16 @@ const dmMono = DM_Mono({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+/* The rebuild's display/body face (D30): Source Sans 3, self-hosted by
+   next/font (D42). The design-system --font-body token reads this
+   variable; legacy pages keep Inter/Cormorant until their group. */
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-source-sans',
   display: 'swap',
 })
 
@@ -108,7 +118,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-theme="light" className={`${cormorant.variable} ${dmMono.variable} ${inter.variable}`} suppressHydrationWarning data-scroll-behavior="smooth" style={{ colorScheme: "light" }}>
+    <html lang="en" data-theme="light" className={`${cormorant.variable} ${dmMono.variable} ${inter.variable} ${sourceSans.variable}`} suppressHydrationWarning data-scroll-behavior="smooth" style={{ colorScheme: "light" }}>
       <head>
         {/* Marks JS availability before first paint: reveal-hidden styles in
             app/home/styles/home-persuasion.css apply only under html.js, so
@@ -118,24 +128,13 @@ export default function RootLayout({
             __html: `document.documentElement.classList.add("js");`,
           }}
         />
+        {/* Theme init (D1–D4): applies the session's stored mode before
+            first paint — light on a first visit, sessionStorage only,
+            never localStorage. Shared verbatim with the admin app (D12)
+            via @forhemit/shared/design-system. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  localStorage.setItem('forhemit-theme', 'light');
-                  document.documentElement.setAttribute('data-theme', 'light');
-                  document.documentElement.style.colorScheme = 'light';
-                  
-                  // Handle blog theme (if on blog page)
-                  if (window.location.pathname.startsWith('/blog')) {
-                    localStorage.setItem('forhemit-blog-theme', 'light');
-                    document.documentElement.classList.add('blog-light');
-                    document.documentElement.classList.remove('blog-dark');
-                  }
-                } catch (e) {}
-              })();
-            `,
+            __html: themeInitScript,
           }}
         />
       </head>
@@ -156,8 +155,10 @@ export default function RootLayout({
                     the homepage in app/page.tsx. */}
                 <HomeModalProvider>
                   <MaintenanceBanner />
-                  {/* Ink Phase 1: the pill nav + unified SiteFooter replace
-                      the GlobalHeader / Navigation / GlobalFooter chrome. */}
+                  {/* The one chrome (D225, gate G4): SiteHeader/SiteFooter
+                      render on every marketing route, the homepage
+                      included; app routes (/admin, /portal, /login) and
+                      the printable one-pager keep their own patterns. */}
                   <SiteHeader />
                   {children}
                   <SiteFooter />
