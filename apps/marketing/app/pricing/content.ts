@@ -134,6 +134,7 @@ export const pricingContent: PageDefinition = {
             cta: { label: "Schedule an introductory call", href: "/contact" },
             footnote:
               "Discuss your company's ESOP suitability. Partner fees are separate — paid by you directly, only after a written estimate you approve.",
+            link: { label: "See all payment rules", href: "#failsafe" },
           },
         ],
       },
@@ -219,6 +220,7 @@ export const pricingContent: PageDefinition = {
               "The split for your tier is fixed in the written fee schedule at signing. The 120 days run from Documents-Ready — the point at which your document set is complete.",
               "Independent professional fees are separate, and remain governed by your agreements with those professionals.",
               "How traditional advisory bills: hourly consultants bill whether a deal closes or not. M&A brokers commonly charge a success fee — a percentage of your sale price at closing. Our structure gives you both protections: a fixed fee capped in writing, with an engagement retainer at signing, subsequent gate payments tied to verified third-party milestones, and the success balance payable only at closing.",
+              "Paid as each gate clears. No milestone is due before its gate has cleared. The largest payment — the success balance — happens only at an actual closing. If the process stops, the payments stop with it.",
               "You can keep a traditional sale open, too. You don't have to choose today. You can run the employee-ownership path with us while still pursuing a traditional sale. Your quality-of-earnings report, financial cleanup, lender package and organised documents largely transfer to a traditional sale. The ESOP trustee's valuation does not transfer — it is a statutory deliverable prepared for the trustee. If you pivot, the retainer is kept — what you keep is the work.",
             ],
           },
@@ -234,14 +236,24 @@ export const pricingContent: PageDefinition = {
                 items: [
                   { label: "Investment banker / broker success fee", tag: "% of price" },
                   { label: "Banker retainer & expenses" },
-                  { label: "Sell-side M&A attorney" },
-                  { label: "Quality of Earnings", tag: "Common to both" },
+                  { label: "Sell-side M&A attorney", tag: "Common to both" },
+                  {
+                    label: "Sell-side Quality of Earnings",
+                    tag: "Common to both",
+                    tip: "Quality of Earnings (QoE): an independent accountant’s report verifying that your reported earnings are real and repeatable.",
+                  },
                   { label: "Accounting & tax structuring", tag: "Common to both" },
                   { label: "Valuation / fairness opinion", tag: "Common to both" },
                   { label: "Buyer due diligence & data room costs", tag: "Common to both" },
                   { label: "Escrow agent" },
-                  { label: "Representations & warranties insurance" },
-                  { label: "D&O tail insurance" },
+                  {
+                    label: "Representations & warranties insurance",
+                    tip: "Insurance that covers the seller’s promises about the business if a claim arises after the sale.",
+                  },
+                  {
+                    label: "D&O tail insurance",
+                    tip: "Directors and officers insurance that keeps covering past leadership for a period after the sale closes.",
+                  },
                   { label: "Post-sale wealth & estate planning", tag: "Common to both" },
                 ],
               },
@@ -252,10 +264,17 @@ export const pricingContent: PageDefinition = {
                 items: [
                   { label: "Forhemit Managed fee", tag: "Fixed, by tier" },
                   { label: "ESOP feasibility study" },
-                  { label: "ESOP / ERISA counsel" },
+                  {
+                    label: "ESOP / ERISA counsel",
+                    tip: "Lawyers who specialise in ESOPs and ERISA, the federal law that governs employee benefit plans.",
+                  },
                   { label: "Independent trustee (and the trustee's counsel)" },
                   { label: "Independent valuation — the appraiser", tag: "Common to both" },
-                  { label: "Quality of Earnings", tag: "Common to both" },
+                  {
+                    label: "Quality of Earnings",
+                    tag: "Common to both",
+                    tip: "Quality of Earnings (QoE): an independent accountant’s report verifying that your reported earnings are real and repeatable.",
+                  },
                   { label: "Your own attorney & tax advisor", tag: "Common to both" },
                   { label: "Lender / SBA financing fees" },
                   {
