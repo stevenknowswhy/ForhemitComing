@@ -89,6 +89,26 @@ export interface LatestWritingProps {
   items: { title: string; href: string; meta?: string }[];
 }
 
+export interface DisclosureListProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  /** The numbered notes, in order, carried verbatim from their source. */
+  notes: string[];
+}
+
+export interface LinkGroupProp {
+  heading: string;
+  links: LinkProp[];
+}
+
+export interface LinkGroupsProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  groups: LinkGroupProp[];
+}
+
 export interface ClosingPanelProps {
   eyebrow: string;
   heading: string;
@@ -113,7 +133,9 @@ export type ModuleInstance =
   | (ModuleBase & { type: "photoTabs"; props: PhotoTabsProps })
   | (ModuleBase & { type: "namesGrid"; props: NamesGridProps })
   | (ModuleBase & { type: "latestWriting"; props: LatestWritingProps })
-  | (ModuleBase & { type: "closingPanel"; props: ClosingPanelProps });
+  | (ModuleBase & { type: "closingPanel"; props: ClosingPanelProps })
+  | (ModuleBase & { type: "disclosureList"; props: DisclosureListProps })
+  | (ModuleBase & { type: "linkGroups"; props: LinkGroupsProps });
 
 export type ModuleType = ModuleInstance["type"];
 

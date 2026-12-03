@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import { ClosingPanel } from "./ClosingPanel";
+import { DisclosureList } from "./DisclosureList";
 import { Hero } from "./Hero";
+import { LinkGroups } from "./LinkGroups";
 import { LatestWriting } from "./LatestWriting";
 import { NamesGrid } from "./NamesGrid";
 import { PhotoTabs } from "./PhotoTabs";
@@ -27,6 +29,8 @@ const REGISTRY: Record<ModuleInstance["type"], ModuleComponent> = {
   namesGrid: NamesGrid,
   latestWriting: LatestWriting,
   closingPanel: ClosingPanel,
+  disclosureList: DisclosureList,
+  linkGroups: LinkGroups,
 };
 
 /**

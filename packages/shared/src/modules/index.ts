@@ -7,6 +7,8 @@ export { PhotoTabs } from "./PhotoTabs";
 export { NamesGrid } from "./NamesGrid";
 export { LatestWriting } from "./LatestWriting";
 export { ClosingPanel } from "./ClosingPanel";
+export { DisclosureList } from "./DisclosureList";
+export { LinkGroups } from "./LinkGroups";
 export type {
   ModuleInstance,
   ModuleType,
@@ -26,4 +28,7 @@ export type {
   NamesGridProps,
   LatestWritingProps,
   ClosingPanelProps,
+  DisclosureListProps,
+  LinkGroupProp,
+  LinkGroupsProps,
 } from "./types";
