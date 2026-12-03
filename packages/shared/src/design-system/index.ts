@@ -2,7 +2,7 @@ export {
   ThemeProvider,
   useTheme,
   THEME_MODES,
-  THEME_SESSION_KEY,
+  THEME_STORAGE_KEY,
   isThemeMode,
   themeInitScript,
   type ThemeMode,

@@ -128,9 +128,10 @@ export default function RootLayout({
             __html: `document.documentElement.classList.add("js");`,
           }}
         />
-        {/* Theme init (D1–D4): applies the session's stored mode before
-            first paint — light on a first visit, sessionStorage only,
-            never localStorage. Shared verbatim with the admin app (D12)
+        {/* Theme init (D1–D4): applies the stored mode before first
+            paint — light on a first-ever visit; a stored choice lives in
+            localStorage and is respected on every return visit (D4).
+            Shared verbatim with the admin app (D12)
             via @forhemit/shared/design-system. */}
         <script
           dangerouslySetInnerHTML={{

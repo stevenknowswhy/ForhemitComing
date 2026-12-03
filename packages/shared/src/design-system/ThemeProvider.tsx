@@ -18,8 +18,9 @@ import {
  *
  * Ruled behaviour (D1–D15):
  * - First visit is always LIGHT (D1) — no system-preference guessing.
- * - The visitor's choice persists for the SESSION only, in sessionStorage
- *   (never localStorage), so a new session starts light again.
+ * - The visitor's choice is stored in localStorage and respected on
+ *   every return visit (D4), so a stored choice survives new browser
+ *   sessions; only a first-ever visit (nothing stored) starts light.
  * - Switching animates a soft ~300ms cross-fade of colours (D13) via the
  *   .theme-transition class defined in theme.css.
  * - A third 'contrast' preset exists for accessibility (D11).
@@ -30,7 +31,7 @@ import {
 export const THEME_MODES = ["light", "dark", "contrast"] as const;
 export type ThemeMode = (typeof THEME_MODES)[number];
 
-export const THEME_SESSION_KEY = "forhemit-theme-mode";
+export const THEME_STORAGE_KEY = "forhemit-theme-mode";
 
 export function isThemeMode(value: unknown): value is ThemeMode {
   return value === "light" || value === "dark" || value === "contrast";
@@ -57,11 +58,11 @@ function applyToDocument(mode: ThemeMode, animate: boolean) {
 }
 
 /**
- * Blocking init script for the app <head>: applies the session's stored
- * mode before first paint (default light). Exported as a string so every
- * app (marketing, admin — D12) inlines the identical logic.
+ * Blocking init script for the app <head>: applies the stored mode
+ * (localStorage, D4) before first paint (default light). Exported as a
+ * string so every app (marketing, admin — D12) inlines the identical logic.
  */
-export const themeInitScript = `(function(){try{var m=sessionStorage.getItem("${THEME_SESSION_KEY}");if(m!=="dark"&&m!=="contrast"){m="light";}var d=document.documentElement;d.setAttribute("data-theme",m);d.style.colorScheme=m==="dark"?"dark":"light";if(window.location.pathname.indexOf("/blog")===0){d.classList.add(m==="dark"?"blog-dark":"blog-light");d.classList.remove(m==="dark"?"blog-light":"blog-dark");}}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var m=localStorage.getItem("${THEME_STORAGE_KEY}");if(m!=="dark"&&m!=="contrast"){m="light";}var d=document.documentElement;d.setAttribute("data-theme",m);d.style.colorScheme=m==="dark"?"dark":"light";if(window.location.pathname.indexOf("/blog")===0){d.classList.add(m==="dark"?"blog-dark":"blog-light");d.classList.remove(m==="dark"?"blog-light":"blog-dark");}}catch(e){}})();`;
 
 interface ThemeContextValue {
   mode: ThemeMode;
@@ -74,12 +75,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>("light");
   const hydrated = useRef(false);
 
-  // Hydrate from sessionStorage after mount (the init script has already
+  // Hydrate from localStorage after mount (the init script has already
   // painted the right mode; this only syncs React state — no animation).
   useEffect(() => {
     let stored: string | null = null;
     try {
-      stored = sessionStorage.getItem(THEME_SESSION_KEY);
+      stored = localStorage.getItem(THEME_STORAGE_KEY);
     } catch {
       stored = null;
     }
@@ -93,7 +94,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);
     try {
-      sessionStorage.setItem(THEME_SESSION_KEY, next);
+      localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
       // Storage unavailable (private mode): the mode still applies
       // for this page view.
