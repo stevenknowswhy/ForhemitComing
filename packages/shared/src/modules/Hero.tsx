@@ -1,4 +1,7 @@
-import { ModuleShell } from "./ModuleShell";
+"use client";
+
+import { useRef } from "react";
+import { useRevealObserver } from "./ModuleShell";
 import type { HeroProps, ModuleBackground, ModuleSpacing } from "./types";
 
 /**
@@ -17,8 +20,10 @@ export function Hero({
   spacing?: ModuleSpacing;
   props: HeroProps;
 }) {
+  const ref = useRef<HTMLElement | null>(null);
+  useRevealObserver(ref);
   return (
-    <section id={id} data-module={id} className="relative bg-deep">
+    <section ref={ref} id={id} data-module={id} className="relative bg-deep">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={props.image.src}

@@ -27,25 +27,12 @@ const SPACING_CLASS: Record<ModuleSpacing, string> = {
   none: "",
 };
 
-export interface ModuleShellProps {
-  id: string;
-  background?: ModuleBackground;
-  spacing?: ModuleSpacing;
-  width?: ModuleWidth;
-  children: ReactNode;
-}
-
-export function ModuleShell({
-  id,
-  background = "ground",
-  spacing,
-  width = "page",
-  children,
-}: ModuleShellProps) {
-  const ref = useRef<HTMLElement | null>(null);
-  const resolvedSpacing: ModuleSpacing =
-    spacing ?? (background === "band" || background === "deep" ? "band" : "section");
-
+/**
+ * The reveal observer, shared by ModuleShell and the full-bleed modules
+ * (Hero, ClosingPanel) that render their own section element: every
+ * [data-reveal] descendant rises in when it enters the reveal zone.
+ */
+export function useRevealObserver(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
@@ -69,10 +56,41 @@ export function ModuleShell({
     targets.forEach((t, i) => {
       // Stagger within the module group (D183).
       t.style.transitionDelay = `${Math.min(i, 6) * 90}ms`;
-      observer.observe(t);
+      // Belt and braces: a target already inside the reveal zone at
+      // mount is revealed immediately rather than waiting on the
+      // observer's first frame — above-the-fold content (the hero)
+      // must never sit invisible behind a throttled frame.
+      const r = t.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+        t.classList.add("is-revealed");
+      } else {
+        observer.observe(t);
+      }
     });
     return () => observer.disconnect();
-  }, []);
+  }, [ref]);
+}
+
+export interface ModuleShellProps {
+  id: string;
+  background?: ModuleBackground;
+  spacing?: ModuleSpacing;
+  width?: ModuleWidth;
+  children: ReactNode;
+}
+
+export function ModuleShell({
+  id,
+  background = "ground",
+  spacing,
+  width = "page",
+  children,
+}: ModuleShellProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const resolvedSpacing: ModuleSpacing =
+    spacing ?? (background === "band" || background === "deep" ? "band" : "section");
+
+  useRevealObserver(ref);
 
   return (
     <section

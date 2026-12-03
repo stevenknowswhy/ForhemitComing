@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { useRevealObserver } from "./ModuleShell";
 import type { ClosingPanelProps, ModuleBackground, ModuleSpacing } from "./types";
 
 /**
@@ -16,8 +20,10 @@ export function ClosingPanel({
   spacing?: ModuleSpacing;
   props: ClosingPanelProps;
 }) {
+  const ref = useRef<HTMLElement | null>(null);
+  useRevealObserver(ref);
   return (
-    <section id={id} data-module={id} className="relative overflow-hidden">
+    <section ref={ref} id={id} data-module={id} className="relative overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center bg-fixed"
@@ -25,7 +31,7 @@ export function ClosingPanel({
       />
       <div className="relative mx-auto w-full max-w-page px-5 py-band sm:px-8 lg:px-12">
         <div className="max-w-prose bg-deep/95 px-7 py-12 sm:px-12" data-reveal>
-          <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-band">
+          <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-ondeep/70">
             {props.eyebrow}
           </p>
           <h2 className="mt-4 font-body text-section font-semibold leading-tight tracking-headline text-ondeep">
