@@ -1,4 +1,4 @@
-/* GENERATED from tokens.json v3.1.0 — do not edit by hand.
+/* GENERATED from tokens.json v3.2.0 — do not edit by hand.
    Regenerate: pnpm --filter @forhemit/shared generate:theme */
 
 :root, [data-theme="light"] {
@@ -6,13 +6,13 @@
   --ds-action: #274434;
   --ds-action-bg: #274434;
   --ds-action-deep: #1a2f24;
-  --ds-band: #e3ebd8;
+  --ds-band: #edf2e3;
   --ds-body: #55645a;
   --ds-error: #8a241c;
   --ds-faint: #62685e;
   --ds-gold: #a07d10;
   --ds-ground: #ffffff;
-  --ds-header-tint: rgba(26, 47, 36, 0.38);
+  --ds-header-tint: rgba(237, 242, 227, 0.88);
   --ds-ink: #22302a;
   --ds-line: rgba(34, 48, 42, 0.18);
   --ds-line-light: rgba(34, 48, 42, 0.10);
@@ -22,7 +22,7 @@
   --ds-on-deep: #e9f0dd;
   --ds-on-deep-muted: #b9c8a6;
   --ds-paper: #faf9f5;
-  --ds-selection: #e3ebd8;
+  --ds-selection: #edf2e3;
   --ds-selection-ink: #22302a;
   --ds-surface: #ffffff;
   --ds-tab-fill: #eef3e4;
@@ -91,13 +91,13 @@
     --ds-action: #274434;
     --ds-action-bg: #274434;
     --ds-action-deep: #1a2f24;
-    --ds-band: #e3ebd8;
+    --ds-band: #edf2e3;
     --ds-body: #55645a;
     --ds-error: #8a241c;
     --ds-faint: #62685e;
     --ds-gold: #a07d10;
     --ds-ground: #ffffff;
-    --ds-header-tint: rgba(26, 47, 36, 0.38);
+    --ds-header-tint: rgba(237, 242, 227, 0.88);
     --ds-ink: #22302a;
     --ds-line: rgba(34, 48, 42, 0.18);
     --ds-line-light: rgba(34, 48, 42, 0.10);
@@ -107,7 +107,7 @@
     --ds-on-deep: #e9f0dd;
     --ds-on-deep-muted: #b9c8a6;
     --ds-paper: #faf9f5;
-    --ds-selection: #e3ebd8;
+    --ds-selection: #edf2e3;
     --ds-selection-ink: #22302a;
     --ds-surface: #ffffff;
     --ds-tab-fill: #eef3e4;
@@ -179,12 +179,6 @@
   --container-names: 960px;
   --container-mid: 920px;
   --container-text: 680px;
-  /* Breakpoint order is load-bearing: Tailwind v4 emits responsive
-     variants in the order the --breakpoint-* keys are declared here,
-     and a custom breakpoint declared alone landed BEFORE sm/md in the
-     compiled cascade, so makena: rules could never override sm: rules
-     on the same property (Group A second-pass finding). Declaring the
-     full scale in ascending order keeps the cascade ascending. */
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-makena: 820px;

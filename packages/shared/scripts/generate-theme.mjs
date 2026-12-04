@@ -113,7 +113,18 @@ out.push(`  --container-panel: ${tokens.widthsPx.panel}px;`);
 out.push(`  --container-names: ${tokens.widthsPx.names}px;`);
 out.push(`  --container-mid: ${tokens.widthsPx.mid}px;`);
 out.push(`  --container-text: ${tokens.widthsPx.text}px;`);
+// Breakpoint order is load-bearing: Tailwind v4 emits responsive
+// variants in the order the --breakpoint-* keys are declared, and a
+// lone custom breakpoint landed BEFORE sm/md in the compiled cascade,
+// so makena: could never override sm: on the same property (Group A
+// second-pass finding; root fix in Group B). Emit the full scale in
+// ascending order around the ruled makena breakpoint.
+out.push(`  --breakpoint-sm: ${tokens.breakpointsPx.sm}px;`);
+out.push(`  --breakpoint-md: 768px;`);
 out.push(`  --breakpoint-makena: ${tokens.breakpointsPx.md}px;`);
+out.push(`  --breakpoint-lg: 1024px;`);
+out.push(`  --breakpoint-xl: 1280px;`);
+out.push(`  --breakpoint-2xl: 1536px;`);
 out.push(`  --radius-token: ${tokens.radius};`);
 for (const [name, value] of Object.entries(tokens.tracking)) {
   out.push(`  --tracking-${name}: ${value};`);
