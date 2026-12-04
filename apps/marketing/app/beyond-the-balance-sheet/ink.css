@@ -14,21 +14,21 @@
 .bbs-wrapper {
   --bbs-bg: var(--ink-light-bg);
   --bbs-bg-secondary: var(--ink-paper);
-  --bbs-bg-tertiary: #fbf9f3;
+  --bbs-bg-tertiary: var(--ds-paper);
   --bbs-bg-dark: var(--ink-bg);
   --bbs-text-primary: var(--ink-text);
   --bbs-text-secondary: var(--ink-text-dim);
   --bbs-text-muted: var(--ink-text-dim);
   --bbs-accent: var(--ink-accent-deep);
   --bbs-accent-light: var(--ink-accent);
-  --bbs-accent-glow: rgba(46, 125, 82, 0.35);
-  --bbs-border: rgba(15, 81, 50, 0.35);
-  --bbs-card-bg: #fbf9f3;
+  --bbs-accent-glow: color-mix(in srgb, var(--ds-action) 35%, transparent);
+  --bbs-border: var(--ds-line-strong);
+  --bbs-card-bg: var(--ds-surface);
 
   /* Mesh tints this page consumes, retinted inside the page only */
-  --mesh-color-1: rgba(46, 125, 82, 0.07);
-  --mesh-color-2: rgba(46, 125, 82, 0.045);
-  --mesh-color-3: rgba(46, 125, 82, 0.03);
+  --mesh-color-1: color-mix(in srgb, var(--ds-action) calc(0.07 * 100%), transparent);
+  --mesh-color-2: color-mix(in srgb, var(--ds-action) calc(0.045 * 100%), transparent);
+  --mesh-color-3: color-mix(in srgb, var(--ds-action) calc(0.03 * 100%), transparent);
 
   background: var(--ink-light-bg);
 }
@@ -49,12 +49,12 @@
 /* ── 3 · Hero — dark ink panel (plain text hero, no photo) ───────────────── */
 .bbs-wrapper .bbs-hero {
   background:
-    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(46, 125, 82, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 0%, color-mix(in srgb, var(--ds-action) calc(0.18 * 100%), transparent) 0%, transparent 55%),
     var(--ink-bg);
 }
 
 .bbs-wrapper .bbs-eyebrow {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
 }
 
 .bbs-wrapper .bbs-title {
@@ -70,7 +70,7 @@
    hard-coded brand-orange background; its text already rides
    --bbs-accent, which the remap above greens. */
 .bbs-wrapper .tag-good {
-  background: rgba(46, 125, 82, 0.18);
+  background: color-mix(in srgb, var(--ds-action) calc(0.18 * 100%), transparent);
 }
 
 /* ── 5 · Closing — dark band, raised box ─────────────────────────────────── */
@@ -92,7 +92,7 @@
 }
 
 .bbs-wrapper .closer-sub a {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
 }
 
 .bbs-wrapper .bbs-cta-btn {
@@ -100,5 +100,5 @@
 }
 
 .bbs-wrapper .bbs-cta-btn:hover {
-  background: #359e66;
+  background: var(--ink-accent);
 }

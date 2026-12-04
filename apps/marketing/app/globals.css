@@ -1,12 +1,140 @@
+/* Cascade order (Tailwind v4 migration, D219): the legacy global
+   element rules live in the `legacy` layer — above preflight, which
+   they governed under v3, and below utilities, so design-system
+   utilities always win on rebuilt surfaces while unrebuilt pages keep
+   their rendering. Declared first so the order holds. */
+@layer theme, base, legacy, components, utilities;
+
 @import './styles/tokens.css';
 @import './styles/theme.css';
 @import './styles/site-ink.css';
 @import './styles/buttons.css';
 @import './styles/responsive.css';
 @import './styles/print.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@forhemit/shared/design-system/theme.css";
+@import "@forhemit/shared/modules/modules.css";
+@source "../../../packages/shared/src";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tailwind v4 upgrade (D219): v4 preflight defaults border colour to
+   currentColor; v3 defaulted to gray-200. Keep the v3 default so legacy
+   pages render unchanged while they await their rebuild group. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* Legacy theme, translated from the deleted tailwind.config.js (v3).
+   Runtime variables keep their existing definitions in this file and
+   app/styles/*.css; the design-system theme (imported above) uses its
+   own --ds-* variables, so the two systems never fight (strangler). */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-stone-light: var(--stone-light);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-muted: var(--sage-muted);
+  --color-alert-clay: var(--alert-clay);
+  --color-deep-dive: var(--deep-dive-bg);
+  --color-deep-slate: var(--deep-slate);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-border-medium: var(--border-medium);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@theme {
+  --text-display: clamp(2.5rem, 5vw, 4.5rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 300;
+  --text-h1: clamp(2rem, 4vw, 2.625rem);
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 400;
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-h2--line-height: 1.3;
+  --text-h2--font-weight: 500;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 500;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.4;
+  --text-ui--letter-spacing: 0.02em;
+  --text-ui--font-weight: 500;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+  --text-meta--letter-spacing: 0.01em;
+  --text-pull: 1.5rem;
+  --text-pull--line-height: 1.4;
+  --text-pull--font-weight: 400;
+  --container-content: 45rem;
+  --container-reading: 45rem;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --shadow-subtle: 0 2px 8px rgba(26, 26, 24, 0.04);
+  --shadow-hover: 0 8px 24px rgba(26, 26, 24, 0.08);
+  --shadow-elevated: 0 12px 32px rgba(26, 26, 24, 0.12);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-progress-fill: progress-fill 0.3s ease-out forwards;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes progress-fill {
+  from { height: 0%; }
+  to { height: var(--progress); }
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
 
 /* ── GLOBAL STYLES ── */
 /* Fonts loaded via next/font/google in layout.tsx */
@@ -142,13 +270,18 @@ html[data-theme="light"],
 }
 
 /* ── RESET & BASE STYLES ── */
-
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Layered (see the order note at the top of this file): unlayered, this
+   reset silently overrode every margin/padding utility in Tailwind v4
+   (layer order beats specificity). In the legacy layer it keeps its
+   v3 behaviour — preflight-equivalent, below utilities. */
+@layer legacy {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
@@ -171,48 +304,73 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+/* Legacy global element rules — layered (see the order note at the top
+   of this file) so Tailwind utilities outrank them on rebuilt surfaces. */
+@layer legacy {
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  /* ── TYPOGRAPHY ── */
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cormorant);
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  p {
+    max-width: 45rem;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Design-system surfaces set their own face (the legacy body font is
+   Inter; the system face is Source Sans 3, D30). */
+[data-module],
+[data-chrome] {
+  font-family: var(--font-body);
 }
 
-::selection {
-  background: var(--selection-bg);
-  color: var(--selection-text);
+/* Inside design-system surfaces, the legacy global defaults for
+   paragraphs and buttons do not apply — modules and chrome size and
+   measure their own elements (D98); containers carry the measure. */
+[data-module] p,
+[data-chrome] p {
+  max-width: none;
 }
 
-/* ── TYPOGRAPHY ── */
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-cormorant);
-  color: var(--ink);
-  font-weight: 400;
-}
-
-h1 {
-  font-size: clamp(2rem, 4vw, 2.625rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 1.3;
-}
-
-h3 {
-  font-size: 1.5rem;
-  line-height: 1.4;
-}
-
-p {
-  max-width: 45rem;
+[data-module] button,
+[data-chrome] button {
+  min-height: 0;
+  min-width: 0;
 }
 
 /* ── COMPONENT STYLES ── */
@@ -571,4 +729,129 @@ p {
   .not-found-button {
     justify-content: center;
   }
+}
+
+/* ── GROUP B THEME BRIDGE (v3 reskin, 2026-12-03) ─────────────────────
+   The Group B pages (Education, professions, argument pages, /faq,
+   /blog) still render through the legacy CSS families, which are
+   almost entirely variable-driven. This bridge is the reskin: it
+   re-points every legacy token family — the manuscript tokens
+   (--canvas, --ink, --stone, --sage), the template tokens (--bg,
+   --text, --color-brand, formerly an orange palette), and the ink
+   tokens (--ink) — at the design-system tokens (--ds), the single theme
+   source (D221). Legacy pages therefore follow Light / Dark /
+   Contrast like the rebuilt pages, in Source Sans (D31), with the
+   deep companion carrying the brand role. It sits at the end of this
+   file so it wins over the legacy definitions above on equal
+   specificity; the [data-theme] selectors outrank them outright.
+   When a legacy family is fully retired (Groups C/D), its bridge
+   lines go with it. */
+:root,
+html[data-theme="light"],
+:root[data-theme="dark"],
+:root[data-theme="contrast"] {
+  --canvas: var(--ds-paper);
+  --parchment: var(--ds-band);
+  --deep-dive-bg: var(--ds-action-deep);
+  --ink: var(--ds-ink);
+  --stone: var(--ds-body);
+  --stone-light: var(--ds-muted);
+  --sage: var(--ds-action);
+  --sage-light: var(--ds-on-deep-muted);
+  --sage-muted: var(--ds-band);
+  --alert-clay: var(--ds-error);
+  --border-light: var(--ds-line-light);
+  --border-medium: var(--ds-line);
+  --selection-bg: var(--ds-selection);
+  --selection-text: var(--ds-selection-ink);
+  --font-cormorant: var(--font-body);
+  --font-inter: var(--font-body);
+  --font-dm-mono: var(--font-body);
+  --bg-primary: var(--ds-ground);
+  --bg-secondary: var(--ds-paper);
+  --bg-tertiary: var(--ds-band);
+  --bg-card: var(--ds-tab-fill);
+  --bg-glass: var(--ds-tab-fill);
+  --bg-dropdown: var(--ds-surface);
+  --bg-input: var(--ds-tab-fill);
+  --bg-hover: var(--ds-tab-fill);
+  --text-primary: var(--ds-ink);
+  --text-secondary: var(--ds-body);
+  --text-muted: var(--ds-muted);
+  --text-inverse: var(--ds-on-action);
+  --border-subtle: var(--ds-line);
+  --border-accent: var(--ds-line-strong);
+  --border-hover: var(--ds-action);
+  --color-brand: var(--ds-action);
+  --color-brand-hover: var(--ds-action-deep);
+  --color-brand-subtle: var(--ds-tab-fill);
+  --color-brand-border: var(--ds-line-strong);
+  --color-accent: var(--ds-action);
+  --color-success: var(--ds-action);
+  --color-success-bg: var(--ds-tab-fill);
+  --color-success-border: var(--ds-line-strong);
+  --color-success-subtle: var(--ds-tab-fill);
+  --color-error: var(--ds-error);
+  --color-error-bg: color-mix(in srgb, var(--ds-error) 12%, transparent);
+  --color-error-border: color-mix(in srgb, var(--ds-error) 35%, transparent);
+  --color-warning: var(--ds-gold);
+  --color-warning-bg: color-mix(in srgb, var(--ds-gold) 12%, transparent);
+  --color-warning-border: color-mix(in srgb, var(--ds-gold) 35%, transparent);
+  --color-info: var(--ds-action);
+  --color-info-bg: var(--ds-tab-fill);
+  --color-info-border: var(--ds-line-strong);
+  --shadow-color: var(--ds-line-light);
+  --glow-brand: 0 0 12px var(--ds-line);
+  --glow-subtle: 0 0 20px var(--ds-line-light);
+  --mesh-color-1: color-mix(in srgb, var(--ds-action) 8%, transparent);
+  --mesh-color-2: color-mix(in srgb, var(--ds-action) 5%, transparent);
+  --mesh-color-3: color-mix(in srgb, var(--ds-action) 3%, transparent);
+  --metallic-gradient: linear-gradient(135deg, var(--ds-action), var(--ds-action-deep));
+  --overlay-heavy: var(--ds-ground);
+  --overlay-medium: color-mix(in srgb, var(--ds-ground) 82%, transparent);
+  --overlay-light: var(--ds-line-light);
+  --progress-bar-bg: var(--ds-line-light);
+  --badge-bg: var(--ds-tab-fill);
+  --badge-border: var(--ds-line);
+  --cta-primary-bg: var(--ds-action-bg);
+  --cta-primary-fg: var(--ds-on-action);
+  --cta-primary-hover-bg: var(--ds-action-deep);
+  --ink-bg: var(--ds-action-deep);
+  --ink-bg-raised: color-mix(in srgb, var(--ds-action-deep) 82%, var(--ds-on-deep) 18%);
+  --ink-line: color-mix(in srgb, var(--ds-on-deep) 18%, transparent);
+  --ink-paper: var(--ds-on-deep);
+  --ink-paper-dim: color-mix(in srgb, var(--ds-on-deep) 72%, transparent);
+  --ink-paper-faint: color-mix(in srgb, var(--ds-on-deep) 42%, transparent);
+  --ink-light-bg: var(--ds-band);
+  --ink-text: var(--ds-ink);
+  --ink-text-dim: color-mix(in srgb, var(--ds-ink) 66%, transparent);
+  --ink-text-line: var(--ds-line);
+  --ink-accent: var(--ds-action);
+  --ink-accent-deep: var(--ds-action-deep);
+  --ink-accent-soft: var(--ds-tab-fill);
+  --ink-ink: var(--ds-ink);
+  --ink-maxw: var(--container-page);
+}
+
+/* The legacy body face was Inter with Cormorant headings; Group B is
+   the legacy pages' group, so the base face flips to the system face
+   (Source Sans 3, D30–D31) and the Tailwind family tokens follow. */
+html body {
+  font-family: var(--font-body);
+}
+:root {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-body);
+  --font-mono: var(--font-body);
+}
+
+/* Dark: the token references above flip with the --ds-* scale; only
+   the roles that change meaning on a dark ground are re-pointed —
+   the ink family's "light" sections become the dark ground, raised
+   cards become the dark surface, and the deep accent (near-black in
+   the dark scale) yields to the light action green for text duty. */
+:root[data-theme="dark"] {
+  --ink-light-bg: var(--ds-ground);
+  --ink-bg-raised: var(--ds-surface);
+  --ink-accent-deep: var(--ds-action);
 }

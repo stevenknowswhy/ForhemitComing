@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ogMetadata } from "@/lib/og";
-import { AboutPageClient } from "./AboutPageClient";
+import { ModuleRenderer } from "@forhemit/shared/modules";
+import { aboutContent } from "./content";
 
 const title = "About Forhemit | Employee Ownership Succession";
 const description =
@@ -46,7 +47,13 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
       />
-      <AboutPageClient />
+      {/* Group A rebuild (D149–D158): the page is an ordered list of
+          shared modules rendered from ./content.ts — the legacy
+          AboutPageClient and its section components are retired.
+          URL, metadata, and structured data are unchanged (D245). */}
+      <main id="main" tabIndex={-1}>
+        <ModuleRenderer modules={aboutContent.modules} />
+      </main>
     </>
   );
 }

@@ -10,15 +10,28 @@
 @import "../components/forms/application/components/progress-bar.css";
 @import "../components/forms/application/components/resume-upload.css";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Layered with the other legacy element rules (order declared in
+   app/globals.css): unlayered, this reset overrode every margin and
+   padding utility site-wide under Tailwind v4 — this file is imported
+   by the root layout's modal provider, so it loads on every route. */
+@layer legacy {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
+/* The height: 100% declarations that used to sit on html and body
+   here are REMOVED (2026-12-03, sticky-header ruling): this file is
+   imported by the root layout's modal provider, so it loads on every
+   route, and capping html/body at the viewport height confined the
+   sticky site header (a direct child of body) to the first viewport
+   of the document — it scrolled away with its containing block.
+   min-height: 100vh (here and in globals.css) still guarantees the
+   full-viewport minimum the legacy layouts relied on. */
 html {
   scroll-behavior: smooth;
-  height: 100%;
 }
 
 body {
@@ -26,7 +39,6 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
-  height: 100%;
   overflow-x: hidden;
 }
 

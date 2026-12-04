@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PricingPageClient } from "./PricingPageClient";
+import { ModuleRenderer } from "@forhemit/shared/modules";
+import { pricingContent } from "./content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
@@ -11,7 +12,11 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <main id="main" tabIndex={-1}>
-      <PricingPageClient />
+      {/* Group A port (D126): the page is an ordered list of shared
+          modules rendered from ./content.ts — the legacy
+          PricingPageClient and its page CSS are retired. URL and
+          metadata are unchanged (D245). */}
+      <ModuleRenderer modules={pricingContent.modules} />
     </main>
   );
 }

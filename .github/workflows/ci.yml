@@ -58,7 +58,9 @@ jobs:
         run: npx @sentry/cli upload-sourcemaps apps/admin/.next --release ${{ github.sha }}
 
   e2e-overflow-guard:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.59.1 has no Chromium build for ubuntu-26.04
+    # (ubuntu-latest). 24.04 is the newest runner it supports.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       NEXT_PUBLIC_CONVEX_URL: "https://placeholder.convex.cloud"

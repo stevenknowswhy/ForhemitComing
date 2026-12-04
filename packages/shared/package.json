@@ -21,7 +21,11 @@
     "./features/esop-partners": "./src/features/esop-partners/index.ts",
     "./features/esop-partners/*": "./src/features/esop-partners/*.ts",
     "./pages/*": "./src/pages/*.tsx",
-    "./styles/*": "./src/styles/*.css"
+    "./styles/*": "./src/styles/*.css",
+    "./design-system": "./src/design-system/index.ts",
+    "./design-system/*": "./src/design-system/*",
+    "./modules": "./src/modules/index.ts",
+    "./modules/*": "./src/modules/*"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -36,5 +40,8 @@
     "@types/react": "^19.0.0",
     "next": "^16.0.0",
     "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "generate:theme": "node scripts/generate-theme.mjs"
   }
 }

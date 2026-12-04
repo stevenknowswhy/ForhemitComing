@@ -1,0 +1,97 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   LEGACY "ABOUT" INK LAYER (Phase 4) — relocated in Group B (2026-12-03); now imported by /the-exit-crisis only
+   Imported by AboutPageClient immediately AFTER about-page.css. Remaps the
+   page's --about-* variables onto the shared --ink-* tokens
+   (app/styles/site-ink.css), deepens the photo hero toward ink, and flips
+   the closing CTA dark. No legacy stylesheet is edited; removing this
+   import reverts the page.
+   SHARED-STYLESHEET NOTE: about-page.css is also /the-exit-crisis's
+   stylesheet. This layer is scoped to .about-wrapper and loaded ONLY by
+   AboutPageClient, so /the-exit-crisis keeps the old design until its own
+   ride-along PR imports this file.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1 · Token remap ─────────────────────────────────────────────────────── */
+.about-wrapper {
+  --about-bg: var(--ink-light-bg);
+  --about-bg-secondary: var(--ink-paper);
+  --about-bg-dark: var(--ds-band);
+  --about-text-primary: var(--ink-text);
+  --about-text-secondary: var(--ink-text-dim);
+  --about-muted: var(--ink-text-dim);
+  --about-accent: var(--ink-accent-deep);
+  --about-accent-light: var(--ink-accent);
+  --about-border: var(--ds-line-strong);
+
+  /* Hero overlay vars, deepened toward ink (consumed by .about-hero::before) */
+  --about-overlay-dark: rgba(12, 18, 16, 0.82);
+  --about-overlay-medium: rgba(12, 18, 16, 0.74);
+  --about-overlay-heavy: rgba(12, 18, 16, 0.92);
+
+  /* Theme variables this page consumes, retinted inside the page only */
+  --color-brand-subtle: color-mix(in srgb, var(--ds-action) calc(0.08 * 100%), transparent);
+  --color-brand-border: var(--ds-line-strong);
+  --mesh-color-1: color-mix(in srgb, var(--ds-action) calc(0.07 * 100%), transparent);
+  --mesh-color-2: color-mix(in srgb, var(--ds-action) calc(0.045 * 100%), transparent);
+  --mesh-color-3: color-mix(in srgb, var(--ds-action) calc(0.03 * 100%), transparent);
+  --glow-subtle: 0 0 20px color-mix(in srgb, var(--ds-action) calc(0.18 * 100%), transparent);
+
+  background: var(--ink-light-bg);
+}
+
+/* Warm-paper page background with green-soft glows (replaces the mesh). */
+.about-wrapper .about-background {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, color-mix(in srgb, var(--ds-action) calc(0.07 * 100%), transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, color-mix(in srgb, var(--ds-action) calc(0.05 * 100%), transparent) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 50% 50%, color-mix(in srgb, var(--ds-action) calc(0.03 * 100%), transparent) 0%, transparent 60%),
+    linear-gradient(180deg,
+      var(--ink-light-bg) 0%,
+      var(--ink-paper) 30%,
+      var(--ink-light-bg) 70%,
+      var(--ink-paper) 100%);
+}
+
+/* ── 2 · Hero — photo stays, under the deepened ink overlay ─────────────── */
+/* Overlay gradient itself rides the --about-overlay-* remap in §1.
+   Title/subtitle are already forced white by the legacy hero rules. */
+.about-wrapper .about-hero {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+/* The page's one hard-coded orange literal, retinted to light green
+   for legibility on the darkened photo. */
+.about-wrapper .about-hero .about-eyebrow {
+  color: var(--ds-on-deep-muted);
+}
+
+/* ── 3 · Closing CTA — dark ink panel ────────────────────────────────────── */
+.about-wrapper .about-cta {
+  background: var(--ink-bg);
+  border-top: 1px solid var(--ink-line);
+}
+
+.about-wrapper .about-cta h2 {
+  color: var(--ink-paper);
+}
+
+.about-wrapper .about-cta p {
+  color: var(--ink-paper-dim);
+}
+
+.about-wrapper .about-cta .cta-button {
+  background: var(--ink-accent);
+  color: var(--ink-paper);
+}
+
+.about-wrapper .about-cta .cta-button:hover {
+  background: var(--ink-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--ds-action) calc(0.35 * 100%), transparent);
+}
+
+/* ── 4 · What rides the remap (no rules needed) ──────────────────────────── */
+/* Section eyebrows, the Evolution timeline rail + dots + period labels,
+   problem-stat numbers, FAQ accents, team-card hover borders and the
+   .about-section-dark band (now #e7e2d4 paper) all consume --about-accent /
+   --about-accent-light / --about-border / --color-brand-subtle, so §1
+   retints them. Content, section order and markup are untouched. */
