@@ -18,6 +18,11 @@ import {
  *
  * Ruled behaviour (D1–D15):
  * - First visit is always LIGHT (D1) — no system-preference guessing.
+ *   Reaffirmed explicitly by Stefano 2026-12-03 ("make light mode
+ *   the default"): nothing in this provider or in the pre-paint init
+ *   script below consults `prefers-color-scheme`; a first-ever visit
+ *   renders light even on a dark-OS device. Only a visitor's own
+ *   stored choice (D4) ever changes the starting mode.
  * - The visitor's choice is stored in localStorage and respected on
  *   every return visit (D4), so a stored choice survives new browser
  *   sessions; only a first-ever visit (nothing stored) starts light.
@@ -59,8 +64,11 @@ function applyToDocument(mode: ThemeMode, animate: boolean) {
 
 /**
  * Blocking init script for the app <head>: applies the stored mode
- * (localStorage, D4) before first paint (default light). Exported as a
- * string so every app (marketing, admin — D12) inlines the identical logic.
+ * (localStorage, D4) before first paint. The fallback when nothing
+ * (or nothing valid) is stored is hard-coded "light" — the ruled
+ * default (D1, reaffirmed 2026-12-03), deliberately NOT derived
+ * from the OS colour scheme. Exported as a string so every app
+ * (marketing, admin — D12) inlines the identical logic.
  */
 export const themeInitScript = `(function(){try{var m=localStorage.getItem("${THEME_STORAGE_KEY}");if(m!=="dark"&&m!=="contrast"){m="light";}var d=document.documentElement;d.setAttribute("data-theme",m);d.style.colorScheme=m==="dark"?"dark":"light";if(window.location.pathname.indexOf("/blog")===0){d.classList.add(m==="dark"?"blog-dark":"blog-light");d.classList.remove(m==="dark"?"blog-light":"blog-dark");}}catch(e){}})();`;
 
