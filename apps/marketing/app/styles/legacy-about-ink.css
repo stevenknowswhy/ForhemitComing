@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ABOUT — INK THEME LAYER (Phase 4, editorial pages)
+   LEGACY "ABOUT" INK LAYER (Phase 4) — relocated in Group B (2026-12-03); now imported by /the-exit-crisis only
    Imported by AboutPageClient immediately AFTER about-page.css. Remaps the
    page's --about-* variables onto the shared --ink-* tokens
    (app/styles/site-ink.css), deepens the photo hero toward ink, and flips
@@ -15,13 +15,13 @@
 .about-wrapper {
   --about-bg: var(--ink-light-bg);
   --about-bg-secondary: var(--ink-paper);
-  --about-bg-dark: #e7e2d4;
+  --about-bg-dark: var(--ds-band);
   --about-text-primary: var(--ink-text);
   --about-text-secondary: var(--ink-text-dim);
   --about-muted: var(--ink-text-dim);
   --about-accent: var(--ink-accent-deep);
   --about-accent-light: var(--ink-accent);
-  --about-border: rgba(15, 81, 50, 0.35);
+  --about-border: var(--ds-line-strong);
 
   /* Hero overlay vars, deepened toward ink (consumed by .about-hero::before) */
   --about-overlay-dark: rgba(12, 18, 16, 0.82);
@@ -29,12 +29,12 @@
   --about-overlay-heavy: rgba(12, 18, 16, 0.92);
 
   /* Theme variables this page consumes, retinted inside the page only */
-  --color-brand-subtle: rgba(46, 125, 82, 0.08);
-  --color-brand-border: rgba(15, 81, 50, 0.3);
-  --mesh-color-1: rgba(46, 125, 82, 0.07);
-  --mesh-color-2: rgba(46, 125, 82, 0.045);
-  --mesh-color-3: rgba(46, 125, 82, 0.03);
-  --glow-subtle: 0 0 20px rgba(46, 125, 82, 0.18);
+  --color-brand-subtle: color-mix(in srgb, var(--ds-action) calc(0.08 * 100%), transparent);
+  --color-brand-border: var(--ds-line-strong);
+  --mesh-color-1: color-mix(in srgb, var(--ds-action) calc(0.07 * 100%), transparent);
+  --mesh-color-2: color-mix(in srgb, var(--ds-action) calc(0.045 * 100%), transparent);
+  --mesh-color-3: color-mix(in srgb, var(--ds-action) calc(0.03 * 100%), transparent);
+  --glow-subtle: 0 0 20px color-mix(in srgb, var(--ds-action) calc(0.18 * 100%), transparent);
 
   background: var(--ink-light-bg);
 }
@@ -42,9 +42,9 @@
 /* Warm-paper page background with green-soft glows (replaces the mesh). */
 .about-wrapper .about-background {
   background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(46, 125, 82, 0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(46, 125, 82, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 30% at 50% 50%, rgba(46, 125, 82, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 10% 0%, color-mix(in srgb, var(--ds-action) calc(0.07 * 100%), transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, color-mix(in srgb, var(--ds-action) calc(0.05 * 100%), transparent) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 50% 50%, color-mix(in srgb, var(--ds-action) calc(0.03 * 100%), transparent) 0%, transparent 60%),
     linear-gradient(180deg,
       var(--ink-light-bg) 0%,
       var(--ink-paper) 30%,
@@ -62,7 +62,7 @@
 /* The page's one hard-coded orange literal, retinted to light green
    for legibility on the darkened photo. */
 .about-wrapper .about-hero .about-eyebrow {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
 }
 
 /* ── 3 · Closing CTA — dark ink panel ────────────────────────────────────── */
@@ -85,8 +85,8 @@
 }
 
 .about-wrapper .about-cta .cta-button:hover {
-  background: #359e66;
-  box-shadow: 0 0 20px rgba(46, 125, 82, 0.35);
+  background: var(--ink-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--ds-action) calc(0.35 * 100%), transparent);
 }
 
 /* ── 4 · What rides the remap (no rules needed) ──────────────────────────── */

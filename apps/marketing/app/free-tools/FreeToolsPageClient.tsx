@@ -1,7 +1,7 @@
 "use client";
 
 import { useGlobalScrollReveal } from "@forhemit/shared/hooks/useIntersectionObserver";
-import "../about/about-page.css";
+import "../styles/legacy-about.css";
 import "./free-tools.css";
 
 import {

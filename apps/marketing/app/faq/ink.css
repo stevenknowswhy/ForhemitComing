@@ -38,7 +38,7 @@
 /* …and the light green the /about layer (PR #131) uses for the badge
    over the dark photo hero, same selector stack. */
 .about-wrapper .about-hero .about-eyebrow {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
 }
 
 /* 3 — The one orange literal inside faq-page.css (faq-page.css:100, in

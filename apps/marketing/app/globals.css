@@ -730,3 +730,128 @@ body {
     justify-content: center;
   }
 }
+
+/* ── GROUP B THEME BRIDGE (v3 reskin, 2026-12-03) ─────────────────────
+   The Group B pages (Education, professions, argument pages, /faq,
+   /blog) still render through the legacy CSS families, which are
+   almost entirely variable-driven. This bridge is the reskin: it
+   re-points every legacy token family — the manuscript tokens
+   (--canvas, --ink, --stone, --sage), the template tokens (--bg,
+   --text, --color-brand, formerly an orange palette), and the ink
+   tokens (--ink) — at the design-system tokens (--ds), the single theme
+   source (D221). Legacy pages therefore follow Light / Dark /
+   Contrast like the rebuilt pages, in Source Sans (D31), with the
+   deep companion carrying the brand role. It sits at the end of this
+   file so it wins over the legacy definitions above on equal
+   specificity; the [data-theme] selectors outrank them outright.
+   When a legacy family is fully retired (Groups C/D), its bridge
+   lines go with it. */
+:root,
+html[data-theme="light"],
+:root[data-theme="dark"],
+:root[data-theme="contrast"] {
+  --canvas: var(--ds-paper);
+  --parchment: var(--ds-band);
+  --deep-dive-bg: var(--ds-action-deep);
+  --ink: var(--ds-ink);
+  --stone: var(--ds-body);
+  --stone-light: var(--ds-muted);
+  --sage: var(--ds-action);
+  --sage-light: var(--ds-on-deep-muted);
+  --sage-muted: var(--ds-band);
+  --alert-clay: var(--ds-error);
+  --border-light: var(--ds-line-light);
+  --border-medium: var(--ds-line);
+  --selection-bg: var(--ds-selection);
+  --selection-text: var(--ds-selection-ink);
+  --font-cormorant: var(--font-body);
+  --font-inter: var(--font-body);
+  --font-dm-mono: var(--font-body);
+  --bg-primary: var(--ds-ground);
+  --bg-secondary: var(--ds-paper);
+  --bg-tertiary: var(--ds-band);
+  --bg-card: var(--ds-tab-fill);
+  --bg-glass: var(--ds-tab-fill);
+  --bg-dropdown: var(--ds-surface);
+  --bg-input: var(--ds-tab-fill);
+  --bg-hover: var(--ds-tab-fill);
+  --text-primary: var(--ds-ink);
+  --text-secondary: var(--ds-body);
+  --text-muted: var(--ds-muted);
+  --text-inverse: var(--ds-on-action);
+  --border-subtle: var(--ds-line);
+  --border-accent: var(--ds-line-strong);
+  --border-hover: var(--ds-action);
+  --color-brand: var(--ds-action);
+  --color-brand-hover: var(--ds-action-deep);
+  --color-brand-subtle: var(--ds-tab-fill);
+  --color-brand-border: var(--ds-line-strong);
+  --color-accent: var(--ds-action);
+  --color-success: var(--ds-action);
+  --color-success-bg: var(--ds-tab-fill);
+  --color-success-border: var(--ds-line-strong);
+  --color-success-subtle: var(--ds-tab-fill);
+  --color-error: var(--ds-error);
+  --color-error-bg: color-mix(in srgb, var(--ds-error) 12%, transparent);
+  --color-error-border: color-mix(in srgb, var(--ds-error) 35%, transparent);
+  --color-warning: var(--ds-gold);
+  --color-warning-bg: color-mix(in srgb, var(--ds-gold) 12%, transparent);
+  --color-warning-border: color-mix(in srgb, var(--ds-gold) 35%, transparent);
+  --color-info: var(--ds-action);
+  --color-info-bg: var(--ds-tab-fill);
+  --color-info-border: var(--ds-line-strong);
+  --shadow-color: var(--ds-line-light);
+  --glow-brand: 0 0 12px var(--ds-line);
+  --glow-subtle: 0 0 20px var(--ds-line-light);
+  --mesh-color-1: color-mix(in srgb, var(--ds-action) 8%, transparent);
+  --mesh-color-2: color-mix(in srgb, var(--ds-action) 5%, transparent);
+  --mesh-color-3: color-mix(in srgb, var(--ds-action) 3%, transparent);
+  --metallic-gradient: linear-gradient(135deg, var(--ds-action), var(--ds-action-deep));
+  --overlay-heavy: var(--ds-ground);
+  --overlay-medium: color-mix(in srgb, var(--ds-ground) 82%, transparent);
+  --overlay-light: var(--ds-line-light);
+  --progress-bar-bg: var(--ds-line-light);
+  --badge-bg: var(--ds-tab-fill);
+  --badge-border: var(--ds-line);
+  --cta-primary-bg: var(--ds-action-bg);
+  --cta-primary-fg: var(--ds-on-action);
+  --cta-primary-hover-bg: var(--ds-action-deep);
+  --ink-bg: var(--ds-action-deep);
+  --ink-bg-raised: color-mix(in srgb, var(--ds-action-deep) 82%, var(--ds-on-deep) 18%);
+  --ink-line: color-mix(in srgb, var(--ds-on-deep) 18%, transparent);
+  --ink-paper: var(--ds-on-deep);
+  --ink-paper-dim: color-mix(in srgb, var(--ds-on-deep) 72%, transparent);
+  --ink-paper-faint: color-mix(in srgb, var(--ds-on-deep) 42%, transparent);
+  --ink-light-bg: var(--ds-band);
+  --ink-text: var(--ds-ink);
+  --ink-text-dim: color-mix(in srgb, var(--ds-ink) 66%, transparent);
+  --ink-text-line: var(--ds-line);
+  --ink-accent: var(--ds-action);
+  --ink-accent-deep: var(--ds-action-deep);
+  --ink-accent-soft: var(--ds-tab-fill);
+  --ink-ink: var(--ds-ink);
+  --ink-maxw: var(--container-page);
+}
+
+/* The legacy body face was Inter with Cormorant headings; Group B is
+   the legacy pages' group, so the base face flips to the system face
+   (Source Sans 3, D30–D31) and the Tailwind family tokens follow. */
+html body {
+  font-family: var(--font-body);
+}
+:root {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-body);
+  --font-mono: var(--font-body);
+}
+
+/* Dark: the token references above flip with the --ds-* scale; only
+   the roles that change meaning on a dark ground are re-pointed —
+   the ink family's "light" sections become the dark ground, raised
+   cards become the dark surface, and the deep accent (near-black in
+   the dark scale) yields to the light action green for text duty. */
+:root[data-theme="dark"] {
+  --ink-light-bg: var(--ds-ground);
+  --ink-bg-raised: var(--ds-surface);
+  --ink-accent-deep: var(--ds-action);
+}

@@ -1,9 +1,14 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ABOUT PAGE STYLES
+   LEGACY "ABOUT" STYLESHEET — relocated in Group B (2026-12-03).
+   /about itself was rebuilt from modules in Group A and no longer
+   imports this file. The about-* classes remain the stylesheet for
+   /faq and /the-exit-crisis (Group B, reskinned via the theme bridge
+   in globals.css) and the page shell for /free-tools (Group C).
+   Retire this file only when those three pages are module-rebuilt.
    ───────────────────────────────────────────────────────────────────────────── */
 
 /* Import theme system */
-@import "../styles/theme.css";
+@import "./theme.css";
 
 /* ── CSS Variables ── */
 :root {

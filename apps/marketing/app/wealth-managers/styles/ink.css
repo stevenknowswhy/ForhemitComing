@@ -14,8 +14,8 @@
 .wealth-wrapper {
   --wealth-bg: var(--ink-light-bg);
   --wealth-bg-secondary: var(--ink-paper);
-  --wealth-bg-card: #fbf9f3;
-  --wealth-bg-elevated: #fbf9f3;
+  --wealth-bg-card: var(--ds-surface);
+  --wealth-bg-elevated: var(--ds-surface);
   --wealth-text-primary: var(--ink-text);
   --wealth-text-secondary: var(--ink-text-dim);
   --wealth-text-muted: var(--ink-text-dim);
@@ -26,16 +26,16 @@
   --wealth-accent-dark: var(--ink-accent-deep);
   /* The shared sheet sets this from a shadow value (--glow-brand) yet
      spends it as a gradient color stop; a true color, in palette. */
-  --wealth-accent-glow: rgba(46, 125, 82, 0.35);
+  --wealth-accent-glow: color-mix(in srgb, var(--ds-action) 35%, transparent);
   --wealth-border: var(--ink-text-line);
-  --wealth-border-accent: rgba(15, 81, 50, 0.35);
+  --wealth-border-accent: var(--ds-line-strong);
 
   /* Theme variables this page consumes, retinted inside the page only */
-  --color-brand-subtle: rgba(46, 125, 82, 0.08);
-  --color-brand-border: rgba(15, 81, 50, 0.3);
-  --mesh-color-1: rgba(46, 125, 82, 0.07);
-  --mesh-color-2: rgba(46, 125, 82, 0.045);
-  --mesh-color-3: rgba(46, 125, 82, 0.03);
+  --color-brand-subtle: var(--ds-tab-fill);
+  --color-brand-border: var(--ds-line-strong);
+  --mesh-color-1: color-mix(in srgb, var(--ds-action) calc(0.07 * 100%), transparent);
+  --mesh-color-2: color-mix(in srgb, var(--ds-action) calc(0.045 * 100%), transparent);
+  --mesh-color-3: color-mix(in srgb, var(--ds-action) calc(0.03 * 100%), transparent);
 
   background: var(--ink-light-bg);
 }
@@ -46,12 +46,12 @@
 /* ── 2 · Hero — dark ink panel ───────────────────────────────────────────── */
 .wealth-wrapper .wealth-hero {
   background:
-    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(46, 125, 82, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 0%, color-mix(in srgb, var(--ds-action) calc(0.18 * 100%), transparent) 0%, transparent 55%),
     var(--ink-bg);
 }
 
 .wealth-wrapper .wealth-eyebrow {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
 }
 
 .wealth-wrapper .wealth-title {
@@ -67,7 +67,7 @@
 }
 
 .wealth-wrapper .wealth-hero .cta-button:hover {
-  background: #359e66;
+  background: var(--ink-accent);
 }
 
 .wealth-wrapper .scroll-mouse {
@@ -75,7 +75,7 @@
 }
 
 .wealth-wrapper .scroll-wheel {
-  background: #a7dcbc;
+  background: var(--ds-on-deep-muted);
 }
 
 .wealth-wrapper .scroll-indicator span {
@@ -88,7 +88,7 @@
 }
 
 .wealth-wrapper .cta-eyebrow {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
 }
 
 .wealth-wrapper .cta-content h2 {
@@ -106,7 +106,7 @@
 
 .wealth-wrapper .cta-option.primary {
   border-color: rgba(167, 220, 188, 0.3);
-  background: linear-gradient(135deg, var(--ink-bg-raised) 0%, rgba(46, 125, 82, 0.16) 100%);
+  background: linear-gradient(135deg, var(--ink-bg-raised) 0%, color-mix(in srgb, var(--ds-action) calc(0.16 * 100%), transparent) 100%);
 }
 
 .wealth-wrapper .cta-option h3 {
@@ -127,7 +127,7 @@
 }
 
 .wealth-wrapper .cta-section .cta-button:hover {
-  background: #359e66;
+  background: var(--ink-accent);
 }
 
 .wealth-wrapper .cta-contact p {
@@ -135,7 +135,7 @@
 }
 
 .wealth-wrapper .cta-contact a {
-  color: #a7dcbc;
+  color: var(--ds-on-deep-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -150,7 +150,7 @@
    the same dual-tone ring INSIDE the button, where clipping cannot reach
    it, using the global ring's exact two colors. */
 .wealth-wrapper .faq-question:focus-visible {
-  outline: 3px solid #14201a;
+  outline: 3px solid var(--ds-action-deep);
   outline-offset: -3px;
-  box-shadow: inset 0 0 0 6px #f4f2ec;
+  box-shadow: inset 0 0 0 6px var(--ds-on-deep);
 }
