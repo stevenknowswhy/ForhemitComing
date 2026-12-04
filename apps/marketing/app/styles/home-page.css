@@ -22,9 +22,16 @@
   }
 }
 
+/* The height: 100% declarations that used to sit on html and body
+   here are REMOVED (2026-12-03, sticky-header ruling): this file is
+   imported by the root layout's modal provider, so it loads on every
+   route, and capping html/body at the viewport height confined the
+   sticky site header (a direct child of body) to the first viewport
+   of the document — it scrolled away with its containing block.
+   min-height: 100vh (here and in globals.css) still guarantees the
+   full-viewport minimum the legacy layouts relied on. */
 html {
   scroll-behavior: smooth;
-  height: 100%;
 }
 
 body {
@@ -32,7 +39,6 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
-  height: 100%;
   overflow-x: hidden;
 }
 

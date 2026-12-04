@@ -11,11 +11,29 @@ import { Wordmark } from "./Wordmark";
  * monogram + wordmark (D63); Home · Plans ▾ · Education ▾ · About
  * (D56) with the ruled dropdown contents (D57–D58); the phone as plain
  * text beside the pills (D60); Client Login + Contact pills (D59); the
- * Light/Dark toggle pill beside them (D2–D3). Over the homepage hero it
- * sits on the green tint (D61); on other pages it is a solid deep-green
- * bar (D62). It is never sticky (D55). Mobile gets the deep-green panel
- * with accordion groups (D64). App surfaces keep their own chrome
- * (D69, D216) and chrome-free routes keep their patterns.
+ * Light/Dark toggle pill beside them (D2–D3). On the homepage it
+ * carries the green tint (D61); on other pages it is a solid deep-green
+ * bar (D62).
+ *
+ * STICKY (Stefano's ruling, 2026-12-03 — OVERRIDES D55, which said
+ * "it is never sticky"): the bar is sticky at the top of the viewport
+ * on every chrome-bearing page, in flow, so on the homepage it sits
+ * above the hero rather than absolutely overlaid on it (the D61
+ * overlay is superseded by the same ruling). The tint token is
+ * translucent — it was designed to composite over the dark hero
+ * photograph — so in flow it is composited over the deep bar instead,
+ * preserving the tinted appearance and the white wordmark's legibility
+ * both at rest and while page content scrolls beneath the bar. The
+ * bar's height is the --spacing-header token (py-4 above and below
+ * the tallest cluster — the login/contact pills — = 72px, measured;
+ * the header's buttons carry p-0 so the legacy layered button
+ * padding cannot inflate the bar or wrap the dropdown labels onto
+ * two lines); anchored sections offset by that token
+ * (modules.css) and the Thoughts rows pin beneath it (top-header).
+ * Mobile gets the deep-green panel with accordion groups (D64); the
+ * open panel lives inside the sticky header and scrolls internally
+ * if it would exceed the viewport. App surfaces keep their own
+ * chrome (D69, D216) and chrome-free routes keep their patterns.
  */
 const CHROME_FREE_ROUTES = new Set([
   "/coming-soon",
@@ -93,7 +111,7 @@ function NavDropdown({
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         onFocus={() => setOpen(true)}
-        className={LINK_CLASS}
+        className={`${LINK_CLASS} whitespace-nowrap p-0`}
       >
         {label} <span aria-hidden="true">▾</span>
       </button>
@@ -136,7 +154,7 @@ function MobileGroup({
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className="flex w-full items-center justify-between py-4 font-body text-copy font-semibold text-white"
+        className="flex w-full items-center justify-between px-0 py-4 font-body text-copy font-semibold text-white"
       >
         {label} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
       </button>
@@ -173,17 +191,17 @@ export function SiteHeader() {
   const overHero = pathname === "/";
 
   return (
-    <header
-      data-chrome="site-header"
-      className={overHero ? "absolute inset-x-0 top-0 z-50" : "relative z-50"}
-    >
-      <div className={overHero ? "bg-headertint backdrop-blur-sm" : "bg-deep"}>
-        <div className="mx-auto flex w-full max-w-page items-center gap-8 px-5 py-4 sm:px-8 lg:px-12">
+    <header data-chrome="site-header" className="sticky top-0 z-50">
+      <div className="relative bg-deep">
+        {overHero && (
+          <div aria-hidden="true" className="absolute inset-0 bg-headertint" />
+        )}
+        <div className="relative mx-auto flex w-full max-w-page items-center gap-8 px-5 py-4 sm:px-8 lg:gap-6 lg:px-8 xl:gap-8 xl:px-12">
           <Link href="/" aria-label="Forhemit — home" className="text-white">
             <Wordmark />
           </Link>
 
-          <nav aria-label="Main" className="ml-auto hidden items-center gap-8 lg:flex">
+          <nav aria-label="Main" className="ml-auto hidden items-center gap-8 lg:flex lg:gap-6 xl:gap-8">
             <NavLink href="/" pathname={pathname}>
               Home
             </NavLink>
@@ -194,22 +212,22 @@ export function SiteHeader() {
             </NavLink>
           </nav>
 
-          <div className="ml-auto hidden items-center gap-5 lg:flex lg:ml-0">
+          <div className="ml-auto hidden items-center gap-5 lg:flex lg:ml-0 lg:gap-4 xl:gap-5">
             <a
               href="tel:+15104054330"
-              className="font-body text-copy font-semibold text-white/85 hover:text-white"
+              className="hidden whitespace-nowrap font-body text-copy font-semibold text-white/85 hover:text-white xl:block"
             >
               (510) 405-4330
             </a>
             <Link
               href="/login"
-              className="rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white transition-colors hover:bg-white hover:text-deep"
+              className="whitespace-nowrap rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white transition-colors hover:bg-white hover:text-deep"
             >
               Client Login
             </Link>
             <Link
               href="/contact"
-              className="rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white transition-colors hover:bg-white hover:text-deep"
+              className="whitespace-nowrap rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white transition-colors hover:bg-white hover:text-deep"
             >
               Contact
             </Link>
@@ -221,7 +239,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-label="Menu"
             onClick={() => setMobileOpen((o) => !o)}
-            className="ml-auto font-body text-copy font-semibold text-white lg:hidden"
+            className="ml-auto p-0 font-body text-copy font-semibold text-white lg:hidden"
           >
             {mobileOpen ? "Close" : "Menu"}
           </button>
@@ -229,7 +247,7 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen && (
-        <div className="bg-deep px-5 pb-8 pt-2 sm:px-8 lg:hidden">
+        <div className="max-h-[calc(100svh-var(--spacing-header))] overflow-y-auto bg-deep px-5 pb-8 pt-2 sm:px-8 lg:hidden">
           <nav aria-label="Mobile">
             <Link
               href="/"

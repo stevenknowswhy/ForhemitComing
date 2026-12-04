@@ -8,6 +8,29 @@
   }
 }
 
+/* Sticky-header anchor offset (Stefano's ruling, 2026-12-03 — the
+   header is sticky, overriding D55): an in-page anchor target, and the
+   skip link's <main id="main">, must land below the bar, not under it.
+   The offset is the header-height token (--spacing-header: the bar's
+   py-4 top and bottom plus its tallest cluster, the login/contact
+   pills — 72px, measured). Module sections carry their own ruled
+   padding, which supplies the breathing gap below the bar, so the
+   margin is the bar height. On small phones the global 44px
+   touch-target rule (globals.css) stretches the wordmark link and
+   the bar grows by 4px (76px, measured), so the margin grows with
+   it — the +4px is that measured delta, not a design value. */
+[data-module],
+main[id="main"] {
+  scroll-margin-top: var(--spacing-header);
+}
+
+@media (max-width: 640px) {
+  [data-module],
+  main[id="main"] {
+    scroll-margin-top: calc(var(--spacing-header) + 4px);
+  }
+}
+
 /* The fade-rise reveal (D183): elements start pale and low, then rise
    into full colour, staggered by the ModuleShell observer. The hidden
    state applies only under html.js, so no-JS, print, and crawler

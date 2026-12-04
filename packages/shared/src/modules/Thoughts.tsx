@@ -12,7 +12,11 @@ import type { ModuleBackground, ModuleSpacing, ModuleWidth, ThoughtsProps } from
  * Motion: rows fade-rise in through the shared [data-reveal] system
  * (ModuleShell's observer, D183), and on wide screens each row is
  * sticky — as you scroll, the next row folds in over the previous
- * one, which stays pinned beneath it (the fold-over). The photo
+ * one, which stays pinned beneath it (the fold-over). The pin offset
+ * is the header-height token (top-header): since the site header
+ * became sticky (Stefano's ruling, 2026-12-03, overriding D55), a
+ * pinned row parks directly beneath the bar instead of sliding
+ * under it. The photo
  * carries a subtle scroll-driven parallax shift (.thought-photo in
  * modules.css). Both honour prefers-reduced-motion (D193).
  *
@@ -49,7 +53,7 @@ export function Thoughts({
             <article
               key={i}
               data-reveal
-              className="border-t border-line bg-ground py-10 shadow-md makena:sticky makena:top-6 makena:py-12"
+              className="border-t border-line bg-ground py-10 shadow-md makena:sticky makena:top-header makena:py-12"
             >
               <div className="grid items-start gap-10 makena:grid-cols-5 makena:gap-14">
                 <div className={flipped ? "order-2 makena:col-span-3" : "makena:col-span-3"}>
