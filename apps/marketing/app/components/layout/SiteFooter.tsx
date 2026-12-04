@@ -9,9 +9,14 @@ import { Wordmark } from "./Wordmark";
  * (D71–D82): a hairline rule above the wordmark row; four columns —
  * Visit / Quick Links / Portals / Connect; Legal as its own row at the
  * very bottom, © left and Terms · Notes & Disclosures · Privacy ·
- * Sitemap right, with the quiet back-to-top link (D82). In light mode
- * it is the deep-green gradient; in dark mode it follows the page mode
- * (D79). Hidden in print (D80). No newsletter field: D81 adds one only
+ * Sitemap right, with the quiet back-to-top link (D82). Hidden in
+ * print (D80).
+ *
+ * FULLY LIGHT (Stefano's ruling, 2026-12-03 — overrides the light-mode
+ * deep-green gradient): the footer ground is the paper token (soft
+ * off-white) with ink text and deep-green accents only. It still
+ * follows the page mode (D79): the same token classes flip in the
+ * dark theme, where paper is the dark ground and ink is pale. No newsletter field: D81 adds one only
  * when a newsletter exists. App surfaces keep their own chrome
  * (D69, D216).
  */
@@ -57,7 +62,7 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={heading}>
-      <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-ondeep/60">
+      <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-action">
         {heading}
       </p>
       <div className="mt-5 flex flex-col items-start gap-3">{children}</div>
@@ -66,7 +71,7 @@ function FooterColumn({
 }
 
 const LINK_CLASS =
-  "font-body text-copy text-ondeep/85 transition-colors hover:text-ondeep";
+  "font-body text-copy text-bodytext transition-colors hover:text-dsink";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -86,18 +91,18 @@ export function SiteFooter() {
   return (
     <footer
       data-chrome="site-footer"
-      className="bg-gradient-to-b from-actionbg to-deep text-ondeep print:hidden dark:from-ground dark:to-deep"
+      className="bg-paper text-dsink print:hidden"
     >
       <div className="mx-auto w-full max-w-page px-5 pb-10 pt-16 sm:px-8 lg:px-12">
-        <div className="border-t border-ondeep/25 pt-10">
-          <Link href="/" aria-label="Forhemit — home" className="text-ondeep">
+        <div className="border-t border-line pt-10">
+          <Link href="/" aria-label="Forhemit — home" className="text-dsink">
             <Wordmark />
           </Link>
         </div>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <FooterColumn heading="Visit">
-            <p className="font-body text-copy font-semibold text-ondeep">
+            <p className="font-body text-copy font-semibold text-dsink">
               Forhemit PBC
             </p>
             <p className={LINK_CLASS}>San Francisco, California</p>
@@ -138,8 +143,8 @@ export function SiteFooter() {
           </FooterColumn>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ondeep/25 pt-6">
-          <span className="font-body text-small text-ondeep/75">
+        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6">
+          <span className="font-body text-small text-bodytext">
             © {currentYear} Forhemit PBC. All rights reserved.
           </span>
           <span className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-2">

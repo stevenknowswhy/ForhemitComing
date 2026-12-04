@@ -1,8 +1,9 @@
 /**
  * The Forhemit wordmark (D63, D180): FORHEMIT set in the font — no logo
  * file — plus the monogram mark in a thin square, Makena-style. Colour
- * is inherited from the parent (white on the deep header bar, on-deep
- * in the footer).
+ * is inherited from the parent (ink on the light header bar and
+ * footer in the light theme; pale on dark surfaces in the dark theme
+ * — the fully-light ruling, 2026-12-03).
  */
 export function Wordmark() {
   return (

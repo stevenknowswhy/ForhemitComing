@@ -23,7 +23,7 @@ export function Hero({
   const ref = useRef<HTMLElement | null>(null);
   useRevealObserver(ref);
   return (
-    <section ref={ref} id={id} data-module={id} className="relative bg-deep">
+    <section ref={ref} id={id} data-module={id} className="relative bg-band">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={props.image.src}

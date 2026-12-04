@@ -15,22 +15,30 @@ import { Wordmark } from "./Wordmark";
  * carries the green tint (D61); on other pages it is a solid deep-green
  * bar (D62).
  *
+ * FULLY LIGHT (Stefano's ruling, 2026-12-03 — OVERRIDES D61/D62):
+ * the bar is light in the light theme — the ground token (white) with
+ * a hairline under it, ink text, and deep-green only as accent (pill
+ * outlines, hover fills, the monogram via currentColor). Every colour
+ * class here is a flipping token (ground/dsink/action), so the dark
+ * theme keeps its dark bar with pale text from the same classes, and
+ * Contrast keeps black on white. The D61 tint overlay is gone: the
+ * bar is in flow (sticky ruling), so there is no hero to composite
+ * over. Mobile gets the light panel with accordion groups (D64, as
+ * re-treated by the same ruling).
+ *
  * STICKY (Stefano's ruling, 2026-12-03 — OVERRIDES D55, which said
  * "it is never sticky"): the bar is sticky at the top of the viewport
  * on every chrome-bearing page, in flow, so on the homepage it sits
  * above the hero rather than absolutely overlaid on it (the D61
- * overlay is superseded by the same ruling). The tint token is
- * translucent — it was designed to composite over the dark hero
- * photograph — so in flow it is composited over the deep bar instead,
- * preserving the tinted appearance and the white wordmark's legibility
- * both at rest and while page content scrolls beneath the bar. The
+ * overlay is superseded by the same ruling; the fully-light ruling
+ * above then retired the tint composite altogether). The
  * bar's height is the --spacing-header token (py-4 above and below
  * the tallest cluster — the login/contact pills — = 72px, measured;
  * the header's buttons carry p-0 so the legacy layered button
  * padding cannot inflate the bar or wrap the dropdown labels onto
  * two lines); anchored sections offset by that token
  * (modules.css) and the Thoughts rows pin beneath it (top-header).
- * Mobile gets the deep-green panel with accordion groups (D64); the
+ * Mobile gets the panel with accordion groups (D64); the
  * open panel lives inside the sticky header and scrolls internally
  * if it would exceed the viewport. App surfaces keep their own
  * chrome (D69, D216) and chrome-free routes keep their patterns.
@@ -63,7 +71,7 @@ const EDUCATION_LINKS = [
 ];
 
 const LINK_CLASS =
-  "font-body text-copy font-semibold text-white/85 transition-colors hover:text-white";
+  "font-body text-copy font-semibold text-dsink/80 transition-colors hover:text-dsink";
 
 function NavLink({
   href,
@@ -117,13 +125,13 @@ function NavDropdown({
       </button>
       {open && (
         <div className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3">
-          <div className="divide-y divide-ondeep/10 border border-linestrong bg-deep py-2 shadow-xl">
+          <div className="divide-y divide-line border border-linestrong bg-surface py-2 shadow-xl">
             {links.map((l) => (
               <Link
                 key={l.label}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block px-5 py-3 text-center font-body text-copy text-white/85 transition-colors hover:text-white"
+                className="block px-5 py-3 text-center font-body text-copy text-dsink/80 transition-colors hover:text-dsink"
               >
                 {l.label}
               </Link>
@@ -149,12 +157,12 @@ function MobileGroup({
   onNavigate: () => void;
 }) {
   return (
-    <div className="border-t border-ondeep/15">
+    <div className="border-t border-line">
       <button
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className="flex w-full items-center justify-between px-0 py-4 font-body text-copy font-semibold text-white"
+        className="flex w-full items-center justify-between px-0 py-4 font-body text-copy font-semibold text-dsink"
       >
         {label} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
       </button>
@@ -164,7 +172,7 @@ function MobileGroup({
             key={l.label}
             href={l.href}
             onClick={onNavigate}
-            className="block py-2.5 pl-4 font-body text-copy text-white/80"
+            className="block py-2.5 pl-4 font-body text-copy text-dsink/75"
           >
             {l.label}
           </Link>
@@ -188,16 +196,11 @@ export function SiteHeader() {
     return null;
   }
 
-  const overHero = pathname === "/";
-
   return (
     <header data-chrome="site-header" className="sticky top-0 z-50">
-      <div className="relative bg-deep">
-        {overHero && (
-          <div aria-hidden="true" className="absolute inset-0 bg-headertint" />
-        )}
+      <div className="relative border-b border-line bg-ground">
         <div className="relative mx-auto flex w-full max-w-page items-center gap-8 px-5 py-4 sm:px-8 lg:gap-6 lg:px-8 xl:gap-8 xl:px-12">
-          <Link href="/" aria-label="Forhemit — home" className="text-white">
+          <Link href="/" aria-label="Forhemit — home" className="text-dsink">
             <Wordmark />
           </Link>
 
@@ -215,19 +218,19 @@ export function SiteHeader() {
           <div className="ml-auto hidden items-center gap-5 lg:flex lg:ml-0 lg:gap-4 xl:gap-5">
             <a
               href="tel:+15104054330"
-              className="hidden whitespace-nowrap font-body text-copy font-semibold text-white/85 hover:text-white xl:block"
+              className="hidden whitespace-nowrap font-body text-copy font-semibold text-dsink/80 hover:text-dsink xl:block"
             >
               (510) 405-4330
             </a>
             <Link
               href="/login"
-              className="whitespace-nowrap rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white transition-colors hover:bg-white hover:text-deep"
+              className="whitespace-nowrap rounded-full border border-action px-4 py-1.5 font-body text-small font-semibold text-action transition-colors hover:bg-actionbg hover:text-onaction"
             >
               Client Login
             </Link>
             <Link
               href="/contact"
-              className="whitespace-nowrap rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white transition-colors hover:bg-white hover:text-deep"
+              className="whitespace-nowrap rounded-full border border-action px-4 py-1.5 font-body text-small font-semibold text-action transition-colors hover:bg-actionbg hover:text-onaction"
             >
               Contact
             </Link>
@@ -239,7 +242,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-label="Menu"
             onClick={() => setMobileOpen((o) => !o)}
-            className="ml-auto p-0 font-body text-copy font-semibold text-white lg:hidden"
+            className="ml-auto p-0 font-body text-copy font-semibold text-dsink lg:hidden"
           >
             {mobileOpen ? "Close" : "Menu"}
           </button>
@@ -247,12 +250,12 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen && (
-        <div className="max-h-[calc(100svh-var(--spacing-header))] overflow-y-auto bg-deep px-5 pb-8 pt-2 sm:px-8 lg:hidden">
+        <div className="max-h-[calc(100svh-var(--spacing-header))] overflow-y-auto border-b border-line bg-ground px-5 pb-8 pt-2 sm:px-8 lg:hidden">
           <nav aria-label="Mobile">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="block py-4 font-body text-copy font-semibold text-white"
+              className="block py-4 font-body text-copy font-semibold text-dsink"
             >
               Home
             </Link>
@@ -275,7 +278,7 @@ export function SiteHeader() {
             <Link
               href="/about"
               onClick={() => setMobileOpen(false)}
-              className="block border-t border-ondeep/15 py-4 font-body text-copy font-semibold text-white"
+              className="block border-t border-line py-4 font-body text-copy font-semibold text-dsink"
             >
               About
             </Link>
@@ -283,19 +286,19 @@ export function SiteHeader() {
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link
               href="/login"
-              className="rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white"
+              className="rounded-full border border-action px-4 py-1.5 font-body text-small font-semibold text-action"
             >
               Client Login
             </Link>
             <Link
               href="/contact"
-              className="rounded-full border border-white/60 px-4 py-1.5 font-body text-small font-semibold text-white"
+              className="rounded-full border border-action px-4 py-1.5 font-body text-small font-semibold text-action"
             >
               Contact
             </Link>
             <a
               href="tel:+15104054330"
-              className="font-body text-copy font-semibold text-white"
+              className="font-body text-copy font-semibold text-dsink"
             >
               (510) 405-4330
             </a>
