@@ -105,34 +105,43 @@ export function PhotoTabs({
         })}
       </div>
 
-      <div
-        role="tabpanel"
-        id={`${id}-panel-${active.id}`}
-        aria-labelledby={`${id}-tab-${active.id}`}
-        className="mt-10 grid items-start gap-10 makena:grid-cols-2 makena:gap-14"
-      >
-        <figure data-reveal>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={active.image.src}
-            alt={active.image.alt}
-            className="aspect-[4/3] w-full object-cover"
-            loading="lazy"
-          />
-        </figure>
-        <div data-reveal>
-          {active.rows.map((row) => (
-            <div key={row.term} className="border-t border-line py-5 first:border-t-0 first:pt-0">
-              <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-action">
-                {row.term}
-              </p>
-              <p className="mt-2 font-body text-copy leading-relaxed text-bodytext">
-                {row.text}
-              </p>
-            </div>
-          ))}
+      {/* Every panel renders (inactive ones `hidden`), so each tab's
+          aria-controls always resolves — the PricingTabs fix, applied
+          here in Group B. */}
+      {props.tabs.map((tab) => (
+        <div
+          key={tab.id}
+          role="tabpanel"
+          id={`${id}-panel-${tab.id}`}
+          aria-labelledby={`${id}-tab-${tab.id}`}
+          hidden={tab.id !== active.id}
+          className={`mt-10 items-start gap-10 makena:grid-cols-2 makena:gap-14 ${
+            tab.id === active.id ? "grid" : ""
+          }`}
+        >
+          <figure data-reveal>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={tab.image.src}
+              alt={tab.image.alt}
+              className="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+          <div data-reveal>
+            {tab.rows.map((row) => (
+              <div key={row.term} className="border-t border-line py-5 first:border-t-0 first:pt-0">
+                <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-action">
+                  {row.term}
+                </p>
+                <p className="mt-2 font-body text-copy leading-relaxed text-bodytext">
+                  {row.text}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ))}
 
       {props.plansLine && (
         <p className="mt-14 max-w-prose font-body text-lede leading-relaxed text-dsink" data-reveal>

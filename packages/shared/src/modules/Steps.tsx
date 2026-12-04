@@ -31,11 +31,10 @@ export function Steps({
           </p>
         )}
       </div>
-      {/* Wide tier is lg, not makena: in the compiled cascade the
-          makena media block is emitted before the sm block, so a
-          makena: rule can never override an sm: rule on the same
-          property (verified in the built CSS, 2026-12-03 review). */}
-      <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 makena:gap-8">
+      {/* Wide tier is makena (820px, D44ff): the breakpoint scale is
+          declared in ascending order in theme.css, so makena: correctly
+          overrides sm: in the compiled cascade (root fix, Group B). */}
+      <div className="mt-12 grid gap-10 sm:grid-cols-2 makena:grid-cols-4 makena:gap-8">
         {props.steps.map((s, i) => (
           <div key={i} data-reveal className="border-t-2 border-linestrong pt-6">
             <p className="font-body text-stat font-semibold tabular-nums tracking-headline text-action">

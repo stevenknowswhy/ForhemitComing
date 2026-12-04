@@ -179,7 +179,18 @@
   --container-names: 960px;
   --container-mid: 920px;
   --container-text: 680px;
+  /* Breakpoint order is load-bearing: Tailwind v4 emits responsive
+     variants in the order the --breakpoint-* keys are declared here,
+     and a custom breakpoint declared alone landed BEFORE sm/md in the
+     compiled cascade, so makena: rules could never override sm: rules
+     on the same property (Group A second-pass finding). Declaring the
+     full scale in ascending order keeps the cascade ascending. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
   --breakpoint-makena: 820px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
   --radius-token: 4px;
   --tracking-headline: -0.02em;
   --tracking-eyebrow: 0.15em;

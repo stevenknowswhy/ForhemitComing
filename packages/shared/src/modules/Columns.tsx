@@ -32,8 +32,8 @@ export function Columns({
           </p>
         )}
       </div>
-      {/* Wide tier is lg, not makena — see the cascade note in Steps. */}
-      <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 makena:gap-8">
+      {/* Wide tier is makena — see the cascade note in Steps. */}
+      <div className="mt-12 grid gap-10 sm:grid-cols-2 makena:grid-cols-3 makena:gap-8">
         {props.columns.map((c, i) => (
           <div key={i} data-reveal className="border-t border-line pt-6">
             <h3 className="font-body text-lede font-semibold leading-snug text-dsink">

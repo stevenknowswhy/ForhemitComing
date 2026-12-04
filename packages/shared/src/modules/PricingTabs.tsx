@@ -146,7 +146,7 @@ function Panel({ tab }: { tab: PricingTabProp }) {
       )}
 
       {tab.milestones && (
-        <ol className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 makena:gap-8">
+        <ol className="mt-10 grid gap-10 sm:grid-cols-2 makena:grid-cols-4 makena:gap-8">
           {tab.milestones.map((m, i) => (
             <li key={i} className="border-t-2 border-linestrong pt-5">
               <p className="font-body text-lede font-semibold tabular-nums text-action">
