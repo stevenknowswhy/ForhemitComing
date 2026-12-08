@@ -107,59 +107,25 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
   const contactsRef = useRef<PartnerContact[]>(contacts);
   contactsRef.current = contacts;
   const tempIdSeqRef = useRef(-1);
+  // Tracks edits or deletes made to an optimistically created contact while its
+  // initial POST is still in flight, so nothing is dropped or overwritten.
+  const pendingCreatesRef = useRef<
+    Map<number, { pendingPatch: boolean; pendingDelete: boolean }>
+  >(new Map());
 
   const showToast = useCallback((message: string) => {
     setToast({ message, visible: true });
     setTimeout(() => setToast({ message: '', visible: false }), 3000);
   }, []);
 
-  const persistCreate = useCallback(
-    async (tempId: number, draft: PartnerContact) => {
-      if (!apiBasePath || !dbReady) return;
-      setSaving(true);
-      try {
-        const { id: _discard, ...payload } = draft;
-        const res = await fetch(apiBasePath, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
-          setContacts((prev) => {
-            const next = prev.filter((c) => c.id !== tempId);
-            contactsRef.current = next;
-            return next;
-          });
-          showToast(data.error || 'Could not create partner in database');
-          return;
-        }
-        const created = (await res.json()) as PartnerContact;
-        setContacts((prev) => {
-          const next = prev.map((c) => (c.id === tempId ? created : c));
-          contactsRef.current = next;
-          return next;
-        });
-        setSelectedContactId((cur) => (cur === tempId ? created.id : cur));
-        setEditingContactId((cur) => (cur === tempId ? created.id : cur));
-      } catch {
-        setContacts((prev) => {
-          const next = prev.filter((c) => c.id !== tempId);
-          contactsRef.current = next;
-          return next;
-        });
-        showToast('Network error creating partner');
-      } finally {
-        setSaving(false);
-      }
-    },
-    [apiBasePath, dbReady, showToast]
-  );
-
   const persistUpdate = useCallback(
     async (contact: PartnerContact) => {
       if (!apiBasePath || !dbReady) return;
-      if (contact.id < 1) return;
+      if (contact.id < 1) {
+        const entry = pendingCreatesRef.current.get(contact.id);
+        if (entry) entry.pendingPatch = true;
+        return;
+      }
       setSaving(true);
       try {
         const res = await fetch(`${apiBasePath}/${contact.id}`, {
@@ -178,6 +144,101 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       }
     },
     [apiBasePath, dbReady, showToast]
+  );
+
+  const persistDelete = useCallback(
+    async (id: number) => {
+      if (!apiBasePath || !dbReady) return;
+      if (id < 1) {
+        const entry = pendingCreatesRef.current.get(id);
+        if (entry) entry.pendingDelete = true;
+        return;
+      }
+      setSaving(true);
+      try {
+        const res = await fetch(`${apiBasePath}/${id}`, { method: 'DELETE' });
+        if (!res.ok && res.status !== 204) {
+          const data = await res.json().catch(() => ({}));
+          showToast(data.error || 'Could not delete partner from database');
+        }
+      } catch {
+        showToast('Network error deleting partner');
+      } finally {
+        setSaving(false);
+      }
+    },
+    [apiBasePath, dbReady, showToast]
+  );
+
+  const persistCreate = useCallback(
+    async (tempId: number, draft: PartnerContact) => {
+      if (!apiBasePath || !dbReady) return;
+      pendingCreatesRef.current.set(tempId, {
+        pendingPatch: false,
+        pendingDelete: false,
+      });
+      setSaving(true);
+      try {
+        const { id: _discard, ...payload } = draft;
+        const res = await fetch(apiBasePath, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const pending = pendingCreatesRef.current.get(tempId);
+        pendingCreatesRef.current.delete(tempId);
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          setContacts((prev) => {
+            const next = prev.filter((c) => c.id !== tempId);
+            contactsRef.current = next;
+            return next;
+          });
+          showToast(data.error || 'Could not create partner in database');
+          return;
+        }
+
+        const created = (await res.json()) as PartnerContact;
+
+        // If the user deleted the contact while POST was in flight, delete on server too.
+        if (pending?.pendingDelete) {
+          void persistDelete(created.id);
+          return;
+        }
+
+        // Preserve any local edits made while POST was in flight instead of overwriting them.
+        const latestLocal = contactsRef.current.find((c) => c.id === tempId);
+        const reconciled: PartnerContact =
+          pending?.pendingPatch && latestLocal
+            ? { ...latestLocal, id: created.id }
+            : created;
+
+        setContacts((prev) => {
+          const next = prev.map((c) => (c.id === tempId ? reconciled : c));
+          contactsRef.current = next;
+          return next;
+        });
+        setSelectedContactId((cur) => (cur === tempId ? created.id : cur));
+        setEditingContactId((cur) => (cur === tempId ? created.id : cur));
+
+        // Flush deferred edits now that the server-allocated ID is known.
+        if (pending?.pendingPatch) {
+          void persistUpdate(reconciled);
+        }
+      } catch {
+        pendingCreatesRef.current.delete(tempId);
+        setContacts((prev) => {
+          const next = prev.filter((c) => c.id !== tempId);
+          contactsRef.current = next;
+          return next;
+        });
+        showToast('Network error creating partner');
+      } finally {
+        setSaving(false);
+      }
+    },
+    [apiBasePath, dbReady, persistDelete, persistUpdate, showToast]
   );
 
   const persistBulk = useCallback(
@@ -199,26 +260,6 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       } catch {
         showToast('Network error saving partners');
         return false;
-      } finally {
-        setSaving(false);
-      }
-    },
-    [apiBasePath, dbReady, showToast]
-  );
-
-  const persistDelete = useCallback(
-    async (id: number) => {
-      if (!apiBasePath || !dbReady) return;
-      if (id < 1) return;
-      setSaving(true);
-      try {
-        const res = await fetch(`${apiBasePath}/${id}`, { method: 'DELETE' });
-        if (!res.ok && res.status !== 204) {
-          const data = await res.json().catch(() => ({}));
-          showToast(data.error || 'Could not delete partner from database');
-        }
-      } catch {
-        showToast('Network error deleting partner');
       } finally {
         setSaving(false);
       }

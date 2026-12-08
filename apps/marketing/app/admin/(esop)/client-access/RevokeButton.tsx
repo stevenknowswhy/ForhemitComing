@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { revokeClientAccessAction } from "./actions";
 
 export default function RevokeButton({
@@ -12,7 +13,9 @@ export default function RevokeButton({
   caseId: string;
   email: string;
 }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
+  const [revoked, setRevoked] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -24,11 +27,22 @@ export default function RevokeButton({
     fd.set("email", email);
     startTransition(async () => {
       const res = await revokeClientAccessAction(fd);
-      if (!res.ok) {
+      setConfirming(false);
+      if (res.ok) {
+        setRevoked(true);
+        router.refresh();
+      } else {
         setError(res.error);
-        setConfirming(false);
       }
     });
+  }
+
+  if (revoked) {
+    return (
+      <span className="text-xs text-slate-500" role="status">
+        Revoked
+      </span>
+    );
   }
 
   if (confirming) {
