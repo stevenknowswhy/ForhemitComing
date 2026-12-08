@@ -1,8 +1,9 @@
 import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
-import { internalAction, mutation } from "./_generated/server";
+import { internalAction, mutation, query } from "./_generated/server";
 import { NOTIFICATION_RECIPIENTS, sendAndLogEmail } from "./emailCore";
+import { requireAdmin } from "./lib/requireAdmin";
 
 /**
  * Communication preferences behind the /opt-in page (A3 fix, 2026-11-21).
@@ -309,5 +310,21 @@ Date: ${new Date().toISOString()}
 			},
 			{ templateId: "communication-preferences" },
 		);
+	},
+});
+
+/** Admin-guarded list of opt-in / opt-out communication preference records. */
+export const adminList = query({
+	args: {
+		limit: v.optional(v.number()),
+		adminToken: v.optional(v.string()),
+	},
+	handler: async (ctx, args) => {
+		await requireAdmin(ctx, args.adminToken);
+		return await ctx.db
+			.query("communicationPreferences")
+			.withIndex("by_createdAt")
+			.order("desc")
+			.take(args.limit ?? 200);
 	},
 });

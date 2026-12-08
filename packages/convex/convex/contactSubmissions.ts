@@ -273,8 +273,10 @@ export const appendAdminNote = mutation({
   args: {
     id: v.id("contactSubmissions"),
     text: v.string(),
+    adminToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     const existing = await ctx.db.get(args.id);
     if (!existing) {
       throw new Error("Submission not found");
@@ -305,8 +307,10 @@ export const removeAdminNote = mutation({
   args: {
     id: v.id("contactSubmissions"),
     noteId: v.string(),
+    adminToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     const existing = await ctx.db.get(args.id);
     if (!existing) {
       throw new Error("Submission not found");

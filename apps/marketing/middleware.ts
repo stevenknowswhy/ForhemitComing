@@ -77,7 +77,8 @@ const ADMIN_LOGIN = "/admin/login";
 const ADMIN_LOGOUT = "/admin/logout";
 
 async function adminAuthResponse(
-  request: NextRequest
+  request: NextRequest,
+  supabaseUser: { app_metadata?: Record<string, unknown> } | null
 ): Promise<NextResponse | null> {
   const { pathname } = request.nextUrl;
   if (!pathname.startsWith("/admin")) return null;
@@ -85,12 +86,19 @@ async function adminAuthResponse(
     return null;
   }
 
-  const secret = process.env.ADMIN_TOKEN;
-  if (!secret?.length) return null;
+  // Dual-accept (B3 Option A): allow either a verified Supabase Auth admin
+  // session (app_metadata.role === "admin") OR the existing ADMIN_TOKEN cookie.
+  // Fail-closed: if neither is valid (including when ADMIN_TOKEN is unset),
+  // redirect to /admin/login.
+  const sbRole = supabaseUser?.app_metadata?.role;
+  if (sbRole === "admin") return null;
 
-  const cookie = request.cookies.get(COOKIE_NAME)?.value;
-  const ok = await verifyAdminSession(cookie, secret);
-  if (ok) return null;
+  const secret = process.env.ADMIN_TOKEN;
+  if (secret?.length) {
+    const cookie = request.cookies.get(COOKIE_NAME)?.value;
+    const ok = await verifyAdminSession(cookie, secret);
+    if (ok) return null;
+  }
 
   const url = request.nextUrl.clone();
   url.pathname = ADMIN_LOGIN;
@@ -180,9 +188,8 @@ export async function middleware(request: NextRequest) {
   const { response: supabaseResponse, user: supabaseUser } =
     await updateSession(request);
 
-  // /portal/* requires a Supabase session; /admin/* keeps its existing
-  // ADMIN_TOKEN gating in this step (Supabase admin acceptance arrives
-  // with Steps 6/10).
+  // /portal/* requires a Supabase session; /admin/* dual-accepts either a
+  // Supabase admin session or the existing ADMIN_TOKEN cookie (B3 Option A).
   if (
     (pathname === "/portal" || pathname.startsWith("/portal/")) &&
     !supabaseUser
@@ -193,7 +200,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  const adminRes = await adminAuthResponse(request);
+  const adminRes = await adminAuthResponse(request, supabaseUser);
   if (adminRes) return adminRes;
 
   const blogRes = await blogSlugGuard(request);

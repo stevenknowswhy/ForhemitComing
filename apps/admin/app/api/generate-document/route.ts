@@ -191,9 +191,15 @@ export async function POST(request: Request) {
 				const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
 				if (convexUrl) {
 					const siteUrl = convexUrl.replace(".convex.cloud", ".convex.site");
+					const headers: Record<string, string> = {
+						"Content-Type": "application/json",
+					};
+					if (process.env.ADMIN_TOKEN) {
+						headers.Authorization = `Bearer ${process.env.ADMIN_TOKEN}`;
+					}
 					await fetch(`${siteUrl}/log-journal-entry`, {
 						method: "POST",
-						headers: { "Content-Type": "application/json" },
+						headers,
 						body: JSON.stringify({
 							companyId: body.companyId,
 							entryType: "document",

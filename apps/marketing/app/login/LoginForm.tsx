@@ -44,7 +44,7 @@ export function LoginForm() {
 
   if (status === "sent") {
     return (
-      <p style={{ fontSize: 14, lineHeight: 1.5 }} role="status">
+      <p className="text-sm leading-relaxed text-dsink" role="status">
         Check your email — we&rsquo;ve sent a sign-in link to{" "}
         <strong>{email.trim()}</strong>. The link expires in 60 minutes.
       </p>
@@ -52,9 +52,9 @@ export function LoginForm() {
   }
 
   return (
-    <form style={{ display: "grid", gap: 14 }} onSubmit={onSubmit}>
-      <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <span style={{ fontSize: 14 }}>Email</span>
+    <form className="grid gap-4" onSubmit={onSubmit}>
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold text-dsink">Email</span>
         <input
           type="email"
           name="email"
@@ -63,32 +63,21 @@ export function LoginForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           disabled={status === "sending"}
-          style={{
-            padding: 10,
-            borderRadius: 6,
-            border: "1px solid rgba(127,127,127,0.45)",
-            background: "transparent",
-            color: "inherit",
-          }}
+          className="min-h-11 rounded-lg border border-linestrong bg-ground px-3 py-2 text-base text-dsink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
         />
       </label>
-      {error && (
-        <div style={{ fontSize: 14, lineHeight: 1.5 }} role="alert">
+      {error ? (
+        <div
+          className="text-sm leading-relaxed text-error"
+          role="alert"
+        >
           {error}
         </div>
-      )}
+      ) : null}
       <button
         type="submit"
         disabled={status === "sending"}
-        style={{
-          padding: "10px 14px",
-          borderRadius: 6,
-          border: "1px solid rgba(127,127,127,0.5)",
-          background: "transparent",
-          color: "inherit",
-          cursor: status === "sending" ? "wait" : "pointer",
-          marginTop: 4,
-        }}
+        className="mt-1 min-h-11 cursor-pointer rounded-full bg-actionbg px-5 py-2.5 text-sm font-semibold text-onaction transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-wait disabled:opacity-55"
       >
         {status === "sending" ? "Sending…" : "Email me a sign-in link"}
       </button>

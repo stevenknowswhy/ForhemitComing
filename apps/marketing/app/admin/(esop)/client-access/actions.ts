@@ -1,24 +1,15 @@
 "use server";
 
-// Step 8 — client invite action (Phase 2). One invite = one person + one
-// case (RULED D2 A: repeat the action per viewer; each viewer gets their
-// own login and their own case_access row, revocable individually).
+// Step 8 + B5 — client invite & revoke actions (Phase 2).
+// One invite = one person + one case (RULED D2 A: repeat per viewer; each
+// viewer gets their own login and case_access row, revocable individually).
 //
-// Guard: the existing ADMIN_TOKEN admin session (the /admin middleware
-// already gates the page; the action re-verifies the cookie itself so it
-// cannot be invoked outside that session). Supabase-admin-session
-// acceptance for /admin arrives later in Phase 2 and does not change this
-// action's internals.
-//
-// Effects, in order: invite (or reuse) the auth user with
-// app_metadata.role = 'client' → insert the case_access row → write the
-// manual_log entry. The service-role key is used server-side only, via
-// app/admin/lib/supabase.ts and ./lib/auth-admin.
+// Guard: unified dual-accept admin session (B3 Option A — accepts either
+// Supabase Auth role='admin' OR ADMIN_TOKEN cookie).
 
-import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
-import { sbGet, sbPost } from "../../lib/supabase";
+import { getAdminServerSession } from "@/lib/admin-server-auth";
+import { sbDelete, sbGet, sbPost } from "../../lib/supabase";
 import {
   findAuthUserByEmail,
   inviteAuthUser,
@@ -29,21 +20,23 @@ export type InviteClientResult =
   | { ok: true; message: string }
   | { ok: false; error: string };
 
+export type RevokeClientResult =
+  | { ok: true; message: string }
+  | { ok: false; error: string };
+
 interface CaseLite {
   id: string;
   client_name: string;
 }
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function inviteClientAction(
   formData: FormData
 ): Promise<InviteClientResult> {
-  const secret = process.env.ADMIN_TOKEN;
-  const jar = await cookies();
-  const authed = await verifyAdminSession(
-    jar.get(COOKIE_NAME)?.value,
-    secret
-  );
-  if (!authed) {
+  const session = await getAdminServerSession();
+  if (!session.ok) {
     return { ok: false, error: "Not authorized. Sign in to /admin first." };
   }
 
@@ -94,17 +87,20 @@ export async function inviteClientAction(
       };
     }
 
+    const grantedBy =
+      session.method === "supabase" ? session.email ?? session.userId : "admin";
+
     await sbPost("case_access", {
       user_id: user.id,
       case_id: caseId,
       access: "client",
-      granted_by: "admin",
+      granted_by: grantedBy,
     });
 
     await sbPost("manual_log", {
       kind: "client_invite",
       subject: email,
-      detail: `${invitedNow ? "Invited" : "Granted access to"} ${email} as client viewer for case ${caseId} (${targetCase.client_name}); user ${user.id}; granted via /admin/client-access (ADMIN_TOKEN session).`,
+      detail: `${invitedNow ? "Invited" : "Granted access to"} ${email} as client viewer for case ${caseId} (${targetCase.client_name}); user ${user.id}; granted via /admin/client-access (${session.method} session).`,
       done: true,
     });
 
@@ -119,6 +115,47 @@ export async function inviteClientAction(
     return {
       ok: false,
       error: e instanceof Error ? e.message : "Invite failed.",
+    };
+  }
+}
+
+export async function revokeClientAccessAction(
+  formData: FormData
+): Promise<RevokeClientResult> {
+  const session = await getAdminServerSession();
+  if (!session.ok) {
+    return { ok: false, error: "Not authorized. Sign in to /admin first." };
+  }
+
+  const userId = String(formData.get("user_id") ?? "").trim();
+  const caseId = String(formData.get("case_id") ?? "").trim();
+  const viewerEmail = String(formData.get("email") ?? "").trim();
+  if (!UUID_RE.test(userId) || !caseId) {
+    return { ok: false, error: "Invalid viewer or case identifier." };
+  }
+
+  try {
+    await sbDelete("case_access", {
+      user_id: `eq.${userId}`,
+      case_id: `eq.${caseId}`,
+    });
+
+    await sbPost("manual_log", {
+      kind: "client_revoke",
+      subject: viewerEmail || userId,
+      detail: `Revoked portal access for ${viewerEmail || userId} on case ${caseId} via /admin/client-access (${session.method} session).`,
+      done: true,
+    });
+
+    revalidatePath("/admin/client-access");
+    return {
+      ok: true,
+      message: `Revoked access for ${viewerEmail || userId} on ${caseId}.`,
+    };
+  } catch (e) {
+    return {
+      ok: false,
+      error: e instanceof Error ? e.message : "Revoke failed.",
     };
   }
 }

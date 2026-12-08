@@ -129,11 +129,19 @@ export interface DoneSummary {
   latest: AuditEventRow[];
 }
 
+export interface PortalMessageAwaitingReply {
+  caseId: string;
+  clientName: string;
+  at: string;
+}
+
 export interface DailyViewData {
   syncHealth: SyncHealthRow | null;
   awaitingReview: AwaitingReviewItem[];
   gateFailures: GateFailure[];
   manualOpen: ManualLogRow[];
+  /** Client portal threads whose latest message is from a client (B5). */
+  portalMessagesAwaitingReply?: PortalMessageAwaitingReply[];
   outreach: {
     totalSlots: number;
     researched: OutreachContactView[];
