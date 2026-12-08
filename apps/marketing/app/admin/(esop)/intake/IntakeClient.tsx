@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import {
   addContactNoteAction,
   createSelfGuidedPaymentAction,
+  sendSelfGuidedPaymentLinkAction,
   updateContactStatusAction,
   updateJobApplicationStatusAction,
 } from "./actions";
@@ -34,6 +35,7 @@ export default function IntakeClient({
   const [tab, setTab] = useState<TabKey>("contacts");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [createdPayUrl, setCreatedPayUrl] = useState<string | null>(null);
+  const [createdEmailed, setCreatedEmailed] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const tabs: Array<{ key: TabKey; label: string; count: number }> = [
@@ -81,14 +83,25 @@ export default function IntakeClient({
   function handleCreatePayment(formData: FormData, resetForm: () => void) {
     setFeedback(null);
     setCreatedPayUrl(null);
+    setCreatedEmailed(false);
     startTransition(async () => {
       const res = await createSelfGuidedPaymentAction(formData);
       if (res.ok && res.data) {
         setCreatedPayUrl(res.data.payUrl);
+        setCreatedEmailed(res.data.emailed);
         resetForm();
       } else if (!res.ok) {
         setFeedback(res.error);
       }
+    });
+  }
+
+  function handleSendPaymentEmail(paymentId: string, onSent: () => void) {
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await sendSelfGuidedPaymentLinkAction(paymentId);
+      if (res.ok) onSent();
+      else setFeedback(res.error);
     });
   }
 
@@ -157,7 +170,9 @@ export default function IntakeClient({
           payments={payments}
           isPending={isPending}
           createdPayUrl={createdPayUrl}
+          createdEmailed={createdEmailed}
           onCreatePayment={handleCreatePayment}
+          onSendPaymentEmail={handleSendPaymentEmail}
         />
       ) : null}
       {tab === "check" ? <CheckTab summary={checkSummary} /> : null}

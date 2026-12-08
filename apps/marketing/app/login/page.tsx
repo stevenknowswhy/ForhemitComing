@@ -23,43 +23,50 @@ export default async function LoginPage({ searchParams }: PageProps) {
   const noticeText = notice ? NOTICES[notice] : undefined;
 
   return (
-    <main style={{ padding: 24, maxWidth: 420, margin: "48px auto" }}>
-      <h1 style={{ fontSize: 24, fontWeight: 600, marginBottom: 8 }}>
-        Sign in to Forhemit
-      </h1>
-      <p
-        style={{
-          opacity: 0.85,
-          marginBottom: 20,
-          fontSize: 14,
-          lineHeight: 1.5,
-        }}
-      >
-        Enter the email address your invitation was sent to, and we&rsquo;ll
-        email you a sign-in link. No password needed. Access is by invitation
-        only.
-      </p>
-      {noticeText && (
-        <p
-          role="alert"
-          style={{
-            fontSize: 14,
-            lineHeight: 1.5,
-            marginBottom: 20,
-            padding: "10px 12px",
-            borderRadius: 6,
-            border: "1px solid rgba(127,127,127,0.4)",
-          }}
-        >
-          {noticeText}
+    <div className="min-h-screen bg-paper font-body text-dsink">
+      <main className="mx-auto max-w-[460px] px-5 py-16">
+        <div className="mb-8 border-b border-line pb-4">
+          <Link
+            href="/"
+            className="text-sm font-semibold tracking-[0.14em] text-dsink"
+          >
+            FORHEMIT
+          </Link>
+        </div>
+
+        <div className="rounded-xl border border-line bg-surface p-6">
+          <h1 className="text-2xl font-semibold tracking-tight text-dsink">
+            Sign in to Forhemit
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-bodytext">
+            Enter the email address your invitation was sent to, and we&rsquo;ll
+            email you a sign-in link. No password needed. Access is by
+            invitation only.
+          </p>
+
+          {noticeText ? (
+            <p
+              role="alert"
+              className="mt-4 rounded-lg border border-line bg-paper p-3 text-sm leading-relaxed text-dsink"
+            >
+              {noticeText}
+            </p>
+          ) : null}
+
+          <div className="mt-5">
+            <LoginForm />
+          </div>
+        </div>
+
+        <p className="mt-6 text-sm">
+          <Link
+            href="/"
+            className="font-medium text-action underline underline-offset-4"
+          >
+            ← Return to Forhemit.com
+          </Link>
         </p>
-      )}
-      <LoginForm />
-      <p style={{ marginTop: 24, fontSize: 14 }}>
-        <Link href="/" style={{ textDecoration: "underline" }}>
-          ← Home
-        </Link>
-      </p>
-    </main>
+      </main>
+    </div>
   );
 }

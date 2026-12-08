@@ -4,7 +4,7 @@
 // Guards every mutation with the unified dual-accept admin session (B3)
 // before calling Convex with the server-only ADMIN_TOKEN.
 
-import { fetchMutation } from "convex/nextjs";
+import { fetchAction, fetchMutation } from "convex/nextjs";
 import { revalidatePath } from "next/cache";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -93,11 +93,12 @@ export async function updateJobApplicationStatusAction(
 
 export async function createSelfGuidedPaymentAction(
   formData: FormData
-): Promise<ActionResult<{ paymentId: string; payUrl: string }>> {
+): Promise<ActionResult<{ paymentId: string; payUrl: string; emailed: boolean }>> {
   const companyName = String(formData.get("companyName") ?? "").trim();
   const applicantEmail = String(formData.get("applicantEmail") ?? "")
     .trim()
     .toLowerCase();
+  const sendNow = formData.get("sendEmail") === "on";
   if (!companyName) {
     return { ok: false, error: "Company name is required." };
   }
@@ -114,18 +115,54 @@ export async function createSelfGuidedPaymentAction(
         adminToken,
       }
     );
+    let emailed = false;
+    if (sendNow) {
+      const emailRes = await fetchAction(
+        api.stripeCheckout.adminSendPaymentLinkEmail,
+        {
+          paymentId,
+          adminToken,
+        }
+      );
+      emailed = Boolean(emailRes.ok);
+    }
     revalidatePath("/admin/intake");
     return {
       ok: true,
       data: {
         paymentId: String(paymentId),
         payUrl: `https://www.forhemit.com/pay/${paymentId}`,
+        emailed,
       },
     };
   } catch (e) {
     return {
       ok: false,
       error: e instanceof Error ? e.message : "Failed to create payment link",
+    };
+  }
+}
+
+export async function sendSelfGuidedPaymentLinkAction(
+  paymentId: string
+): Promise<ActionResult> {
+  try {
+    const adminToken = await requireAdminConvexToken();
+    const res = await fetchAction(
+      api.stripeCheckout.adminSendPaymentLinkEmail,
+      {
+        paymentId: paymentId as Id<"selfServicePayments">,
+        adminToken,
+      }
+    );
+    if (!res.ok) {
+      return { ok: false, error: res.error ?? "Email send failed" };
+    }
+    return { ok: true };
+  } catch (e) {
+    return {
+      ok: false,
+      error: e instanceof Error ? e.message : "Email send failed",
     };
   }
 }

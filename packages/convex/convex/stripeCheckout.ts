@@ -86,6 +86,84 @@ export const adminCreatePaymentRecord = mutation({
   },
 });
 
+/**
+ * Admin-guarded action to email a Self Guided ($3,000) approval & payment link
+ * to an approved applicant via Resend (sendAndLogEmail).
+ */
+export const adminSendPaymentLinkEmail = action({
+  args: {
+    paymentId: v.id("selfServicePayments"),
+    adminToken: v.optional(v.string()),
+  },
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{ ok: boolean; error?: string }> => {
+    await requireAdmin(ctx, args.adminToken);
+    const record = await ctx.runQuery(
+      internal.stripeCheckout.getPaymentRecord,
+      { paymentId: args.paymentId },
+    );
+    if (!record) return { ok: false, error: "Payment record not found." };
+    if (record.status === "paid") {
+      return { ok: false, error: "This record is already marked paid." };
+    }
+
+    const payUrl = `${SITE_URL}/pay/${record._id}`;
+    const subject = `Your ${SERVICE_NAME} payment link — ${record.companyName}`;
+    const text = [
+      `Your ${SERVICE_NAME} application for ${record.companyName} has been approved.`,
+      "",
+      "Complete your one-time $3,000 fixed-fee payment here:",
+      payUrl,
+      "",
+      "What this covers: 120-Day Roadmap, partner referrals, financing help, document organization, and closing checklist.",
+      "Terms: Full refund before roadmap delivery and for 14 days after; the full $3,000 credits toward Managed if started within 12 months.",
+      "",
+      "Questions? Reply to this email or call (510) 405-4330.",
+      "",
+      "Forhemit PBC",
+    ].join("\n");
+
+    const html = `
+      <div style="font-family: 'Source Sans 3', Arial, sans-serif; color: #22302a; max-width: 560px; line-height: 1.6;">
+        <p style="font-weight: 600; letter-spacing: 0.14em; font-size: 13px; color: #274434;">FORHEMIT</p>
+        <p>Your <strong>${SERVICE_NAME}</strong> application for <strong>${record.companyName}</strong> has been approved.</p>
+        <p>Complete your one-time <strong>$3,000</strong> fixed-fee payment using your company&rsquo;s dedicated link:</p>
+        <p style="margin: 24px 0;">
+          <a href="${payUrl}" style="display: inline-block; background: #274434; color: #ffffff; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            Complete payment ($3,000)
+          </a>
+        </p>
+        <p style="font-size: 14px; color: #55645a;">
+          Includes the 120-Day Roadmap, partner referrals, financing help, document organization, and closing checklist.
+          Full refund before roadmap delivery and for 14 days after; the full $3,000 credits toward Managed if started within 12 months.
+        </p>
+        <p style="font-size: 14px; color: #55645a;">
+          Questions? Reply to this email or call (510) 405-4330.
+        </p>
+      </div>
+    `.trim();
+
+    const result = await sendAndLogEmail(
+      ctx,
+      {
+        to: record.applicantEmail,
+        subject,
+        html,
+        text,
+        replyTo: ADMIN_EMAIL,
+      },
+      { templateId: "self-service-payment-link" },
+    );
+
+    if (!result.success) {
+      return { ok: false, error: result.error || "Email delivery failed." };
+    }
+    return { ok: true };
+  },
+});
+
 /** Create the payment record for an approved application. Internal only. */
 export const createPaymentRecord = internalMutation({
   args: {

@@ -1,86 +1,90 @@
-/* Client portal (Phase 2 Step 7) — page-local styles, scoped under
-   .portal-shell. Summary-first, phone-width friendly (single column,
-   44px+ tap targets). Colors ride the site ink tokens with literal
-   fallbacks so the portal renders correctly even outside .site-ink. */
+/* Client portal (Phase 2 Step 7) — token-driven styling via v3 design system
+   (--ds-* variables from packages/shared/src/design-system/theme.css).
+   Supports Light, Dark, and AAA Contrast themes automatically with zero
+   color literals. Summary-first, single column, 44px+ tap targets. */
 
 .portal-shell {
-  --portal-ink: var(--ink-text, #14201a);
-  --portal-dim: var(--ink-text-dim, rgba(20, 32, 26, 0.66));
-  --portal-line: var(--ink-text-line, rgba(20, 32, 26, 0.14));
-  --portal-bg: var(--ink-light-bg, #efebe2);
-  --portal-card: var(--ink-paper, #f4f2ec);
-  --portal-accent: var(--ink-accent, #2e7d52);
-  --portal-accent-deep: var(--ink-accent-deep, #0f5132);
-  background: var(--portal-bg);
-  color: var(--portal-ink);
+  background: var(--ds-paper);
+  color: var(--ds-ink);
   min-height: 100vh;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font-source-sans), var(--font-inter), system-ui, sans-serif;
 }
 
 .portal-wrap {
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: 24px 20px 56px;
 }
 
 .portal-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 0 20px;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--ds-line-light);
+  margin-bottom: 24px;
 }
 
 .portal-wordmark {
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   font-size: 15px;
+  color: var(--ds-ink);
 }
 
 .portal-signout {
-  color: var(--portal-accent-deep);
+  color: var(--ds-action);
   font-size: 14px;
+  font-weight: 600;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .portal-h1 {
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--ds-ink);
 }
 
 .portal-sub {
-  color: var(--portal-dim);
-  font-size: 15px;
-  margin: 0 0 20px;
+  color: var(--ds-body);
+  font-size: 16px;
+  margin: 0 0 24px;
 }
 
 .portal-card {
-  background: var(--portal-card);
-  border: 1px solid var(--portal-line);
-  border-radius: 16px;
-  padding: 18px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: 12px;
+  padding: 20px;
   margin-bottom: 16px;
 }
 
 .portal-card h2 {
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--portal-dim);
+  letter-spacing: 0.12em;
+  color: var(--ds-action);
   margin: 0 0 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .portal-phase {
   font-size: 20px;
   font-weight: 600;
-  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+  color: var(--ds-ink);
 }
 
 .portal-next-step {
-  color: var(--portal-dim);
+  color: var(--ds-body);
   font-size: 15px;
   margin: 0;
 }
@@ -105,28 +109,29 @@
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  border: 2px solid var(--portal-line);
+  border: 2px solid var(--ds-line-strong);
   margin-top: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  color: #fff;
+  color: var(--ds-on-action);
 }
 
 .portal-gate.is-cleared .portal-gate-dot {
-  background: var(--portal-accent);
-  border-color: var(--portal-accent);
+  background: var(--ds-action-bg);
+  border-color: var(--ds-action-bg);
 }
 
 .portal-gate-name {
   font-size: 16px;
   font-weight: 600;
   margin: 0;
+  color: var(--ds-ink);
 }
 
 .portal-gate-meta {
-  color: var(--portal-dim);
+  color: var(--ds-muted);
   font-size: 13px;
   margin: 2px 0 0;
 }
@@ -138,7 +143,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 15px;
+  font-size: 16px;
+  color: var(--ds-ink);
 }
 
 .portal-docs li {
@@ -154,25 +160,14 @@
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: var(--portal-accent);
+  background: var(--ds-action);
 }
 
 .portal-empty {
-  color: var(--portal-dim);
+  color: var(--ds-body);
   font-size: 15px;
   margin: 0;
-}
-
-.portal-call-when {
-  font-size: 17px;
-  font-weight: 600;
-  margin: 0 0 4px;
-}
-
-.portal-call-label {
-  color: var(--portal-dim);
-  font-size: 14px;
-  margin: 0;
+  display: block;
 }
 
 .portal-thread {
@@ -185,73 +180,87 @@
 }
 
 .portal-msg {
-  border: 1px solid var(--portal-line);
-  border-radius: 12px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--ds-paper);
 }
 
 .portal-msg.is-mine {
-  border-color: rgba(46, 125, 82, 0.4);
+  border-color: var(--ds-action);
+  background: var(--ds-band);
 }
 
 .portal-msg-meta {
   font-size: 12px;
-  color: var(--portal-dim);
+  color: var(--ds-muted);
   margin: 0 0 4px;
 }
 
 .portal-msg-body {
   font-size: 15px;
   margin: 0;
+  color: var(--ds-ink);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.portal-composer label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--ds-ink);
 }
 
 .portal-composer textarea {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid var(--portal-line);
-  border-radius: 12px;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 10px;
   padding: 12px;
   font: inherit;
   font-size: 15px;
-  background: #fff;
-  color: var(--portal-ink);
+  background: var(--ds-ground);
+  color: var(--ds-ink);
   resize: vertical;
 }
 
-.portal-composer textarea:focus {
-  outline: 2px solid var(--portal-accent);
-  outline-offset: 1px;
+.portal-composer textarea:focus-visible {
+  outline: 2px solid var(--ds-action);
+  outline-offset: 2px;
 }
 
 .portal-composer button {
-  margin-top: 10px;
+  margin-top: 12px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 22px;
   border: 0;
   border-radius: 999px;
-  background: var(--portal-accent-deep);
-  color: #fff;
+  background: var(--ds-action-bg);
+  color: var(--ds-on-action);
   font: inherit;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
+.portal-composer button:focus-visible {
+  outline: 2px solid var(--ds-action);
+  outline-offset: 2px;
+}
+
 .portal-composer button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: default;
 }
 
 .portal-composer-error {
-  color: #b3261e;
+  color: var(--ds-error);
   font-size: 14px;
   margin: 8px 0 0;
 }
 
 .portal-reply-standard {
-  color: var(--portal-dim);
+  color: var(--ds-muted);
   font-size: 13px;
   margin: 12px 0 0;
 }
@@ -269,15 +278,15 @@
   align-items: center;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--portal-line);
-  color: var(--portal-ink);
+  border: 1px solid var(--ds-line);
+  color: var(--ds-ink);
   text-decoration: none;
   font-size: 14px;
-  background: var(--portal-card);
+  background: var(--ds-surface);
 }
 
 .portal-picker a[aria-current="true"] {
-  background: var(--portal-accent-deep);
-  border-color: var(--portal-accent-deep);
-  color: #fff;
+  background: var(--ds-action-bg);
+  border-color: var(--ds-action-bg);
+  color: var(--ds-on-action);
 }
