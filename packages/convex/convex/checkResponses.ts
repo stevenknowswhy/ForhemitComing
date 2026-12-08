@@ -1,5 +1,6 @@
 import { v } from "convex/values";
-import { mutation } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
+import { requireAdmin } from "./lib/requireAdmin";
 
 // Anonymous metadata from the homepage 2-Minute Check (spec 2026-11-18).
 //
@@ -54,5 +55,50 @@ export const record = mutation({
       ...args,
       createdAt: Date.now(),
     });
+  },
+});
+
+/** Admin-guarded summary + recent anonymous 2-Minute Check responses. */
+export const adminSummary = query({
+  args: {
+    limit: v.optional(v.number()),
+    adminToken: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
+    const all = await ctx.db
+      .query("checkResponses")
+      .withIndex("by_createdAt")
+      .order("desc")
+      .take(args.limit ?? 500);
+
+    let passCount = 0;
+    let failCount = 0;
+    const byRole: Record<string, number> = {};
+    const byIndustry: Record<string, number> = {};
+    const byFailReason: Record<string, number> = {};
+
+    for (const row of all) {
+      byRole[row.role] = (byRole[row.role] ?? 0) + 1;
+      byIndustry[row.industry] = (byIndustry[row.industry] ?? 0) + 1;
+      if (row.result === "pass") {
+        passCount += 1;
+      } else {
+        failCount += 1;
+        for (const reason of row.result) {
+          byFailReason[reason] = (byFailReason[reason] ?? 0) + 1;
+        }
+      }
+    }
+
+    return {
+      total: all.length,
+      passCount,
+      failCount,
+      byRole,
+      byIndustry,
+      byFailReason,
+      recent: all.slice(0, 50),
+    };
   },
 });

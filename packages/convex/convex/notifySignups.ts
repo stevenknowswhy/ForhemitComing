@@ -1,7 +1,8 @@
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
-import { internalAction, mutation } from "./_generated/server";
+import { internalAction, mutation, query } from "./_generated/server";
 import { sendAndLogEmail } from "./emailCore";
+import { requireAdmin } from "./lib/requireAdmin";
 
 // The canonical public inbox surfaced on /contact (mailto:contact@forhemit.com).
 // Per the P1-8 decision, notify emails for new signups land here.
@@ -52,6 +53,22 @@ export const submit = mutation({
 		});
 
 		return { success: true, id, isDuplicate: false };
+	},
+});
+
+/** Admin-guarded list of coming-soon "Get notified" signups. */
+export const adminList = query({
+	args: {
+		limit: v.optional(v.number()),
+		adminToken: v.optional(v.string()),
+	},
+	handler: async (ctx, args) => {
+		await requireAdmin(ctx, args.adminToken);
+		return await ctx.db
+			.query("notifySignups")
+			.withIndex("by_createdAt")
+			.order("desc")
+			.take(args.limit ?? 200);
 	},
 });
 

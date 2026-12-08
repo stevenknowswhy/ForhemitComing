@@ -77,7 +77,7 @@ export const submit = mutation({
   },
 });
 
-// Get all job applications
+// Get all job applications (admin-guarded)
 export const list = query({
   args: {
     status: v.optional(v.union(
@@ -89,8 +89,10 @@ export const list = query({
     )),
     position: v.optional(v.string()),
     limit: v.optional(v.number()),
+    adminToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     if (args.status) {
       return await ctx.db
         .query("jobApplications")
@@ -244,18 +246,26 @@ export const remove = mutation({
   },
 });
 
-// Get application by ID
+// Get application by ID (admin-guarded)
 export const getById = query({
-  args: { id: v.id("jobApplications") },
+  args: {
+    id: v.id("jobApplications"),
+    adminToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     return await ctx.db.get(args.id);
   },
 });
 
-// Get applications by email
+// Get applications by email (admin-guarded)
 export const getByEmail = query({
-  args: { email: v.string() },
+  args: {
+    email: v.string(),
+    adminToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     const normalizedEmail = args.email.toLowerCase().trim();
     const applications = await ctx.db
       .query("jobApplications")
@@ -266,10 +276,13 @@ export const getByEmail = query({
   },
 });
 
-// Get application statistics
+// Get application statistics (admin-guarded)
 export const getStats = query({
-  args: {},
-  handler: async (ctx) => {
+  args: {
+    adminToken: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     const allApplications = await ctx.db.query("jobApplications").collect();
     
     const stats = {

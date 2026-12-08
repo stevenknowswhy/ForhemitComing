@@ -32,14 +32,59 @@ import {
   internalAction,
   internalMutation,
   internalQuery,
+  mutation,
+  query,
 } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { ADMIN_EMAIL, sendAndLogEmail } from "./emailCore";
+import { requireAdmin } from "./lib/requireAdmin";
 
 // Success/cancel land on the production site (the pay flow is exercised on
 // production; the merge-time proof runs there end-to-end).
 const SITE_URL = "https://www.forhemit.com";
 const SERVICE_NAME = "Self Guided Transition Service";
+
+/** Admin-guarded list of all Self Guided payment records (newest first). */
+export const adminList = query({
+  args: {
+    limit: v.optional(v.number()),
+    adminToken: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
+    return await ctx.db
+      .query("selfServicePayments")
+      .order("desc")
+      .take(args.limit ?? 200);
+  },
+});
+
+/** Admin-guarded creation of a Self Guided payment record for an approved applicant. */
+export const adminCreatePaymentRecord = mutation({
+  args: {
+    companyName: v.string(),
+    applicantEmail: v.string(),
+    adminToken: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
+    const companyName = args.companyName.trim();
+    const applicantEmail = args.applicantEmail.trim().toLowerCase();
+    if (!companyName || !applicantEmail) {
+      throw new Error("Company name and applicant email are required");
+    }
+    const now = Date.now();
+    const id = await ctx.db.insert("selfServicePayments", {
+      companyName,
+      applicantEmail,
+      status: "awaiting_payment",
+      createdAt: now,
+      updatedAt: now,
+    });
+    console.log("stripeCheckout: admin payment record created", id);
+    return id;
+  },
+});
 
 /** Create the payment record for an approved application. Internal only. */
 export const createPaymentRecord = internalMutation({

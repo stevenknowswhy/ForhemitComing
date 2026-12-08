@@ -45,11 +45,23 @@ const VIEW_TITLES: Record<ViewMode, string> = {
 	onboarding: "Onboarding tracker",
 };
 
-export function ESOPPartnerCRM() {
+export interface ESOPPartnerCRMProps {
+	initialContacts?: PartnerContact[];
+	dbReady?: boolean;
+	notice?: string | null;
+}
+
+export function ESOPPartnerCRM({
+	initialContacts = [],
+	dbReady = true,
+	notice = null,
+}: ESOPPartnerCRMProps = {}) {
 	const {
 		contacts,
 		filteredContacts,
 		isLoaded,
+		saving,
+		legacyLocalCount,
 		currentView,
 		currentType,
 		searchQuery,
@@ -63,6 +75,7 @@ export function ESOPPartnerCRM() {
 		setCardView,
 		setSelectedContactId,
 		setEditingContactId,
+		migrateFromLocalStorage,
 		addContact,
 		updateContact,
 		deleteContact,
@@ -79,7 +92,11 @@ export function ESOPPartnerCRM() {
 		resetData,
 		toggleSort,
 		setFilter,
-	} = usePartnerCRM();
+	} = usePartnerCRM({
+		apiBasePath: "/api/admin/esop-partners",
+		initialContacts,
+		dbReady,
+	});
 
 	const [isDetailOpen, setIsDetailOpen] = useState(false);
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -204,11 +221,40 @@ export function ESOPPartnerCRM() {
 	return (
 		<div className="flex flex-1 flex-col min-w-0">
 			<div className="flex-1 flex flex-col min-w-0">
+				{notice ? (
+					<div
+						role="alert"
+						className="border-b border-amber-300 bg-amber-50 px-6 py-2.5 text-xs text-amber-900"
+					>
+						{notice}
+					</div>
+				) : null}
+				{dbReady && contacts.length === 0 && legacyLocalCount > 0 ? (
+					<div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 bg-blue-50 px-6 py-2.5 text-xs text-blue-900">
+						<span>
+							Found {legacyLocalCount} partner record
+							{legacyLocalCount === 1 ? "" : "s"} saved in this browser&apos;s
+							previous local storage.
+						</span>
+						<button
+							type="button"
+							onClick={() => void migrateFromLocalStorage()}
+							className="rounded bg-[#0E1C2F] px-3 py-1 text-xs font-medium text-white hover:bg-[#192f4d]"
+						>
+							Import to database
+						</button>
+					</div>
+				) : null}
 				{/* Topbar */}
 				<div className="bg-white border-b border-[#E8EDF5] px-4 md:px-6 py-2 flex flex-col gap-2 sticky top-0 z-30">
 					<div className="flex items-center gap-3 flex-wrap">
 					<h1 className="font-serif text-base text-[#0E1C2F] flex-1">
 						{currentType ? `${currentType}s` : VIEW_TITLES[currentView]}
+						{saving ? (
+							<span className="ml-2 font-sans text-[11px] font-normal text-[#8298AE]">
+								Saving…
+							</span>
+						) : null}
 					</h1>
 
 					{/* Search */}

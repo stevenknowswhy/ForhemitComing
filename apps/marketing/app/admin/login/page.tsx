@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LoginForm } from "./LoginForm";
+
+export const metadata: Metadata = {
+  title: "Admin sign-in",
+  robots: { index: false, follow: false },
+};
 
 interface PageProps {
   searchParams: Promise<{ next?: string }>;
@@ -24,6 +30,12 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
         in Convex). This sets an httpOnly session cookie for one week.
       </p>
       <LoginForm nextPath={nextPath} />
+      <p style={{ marginTop: 18, fontSize: 14, opacity: 0.85 }}>
+        Have an invited Supabase admin account?{" "}
+        <Link href="/login" style={{ textDecoration: "underline" }}>
+          Sign in with email link →
+        </Link>
+      </p>
       <p style={{ marginTop: 24, fontSize: 14 }}>
         <Link href="/" style={{ textDecoration: "underline" }}>
           ← Home

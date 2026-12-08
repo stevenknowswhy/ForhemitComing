@@ -17,10 +17,12 @@ interface NavItem {
 const ADMIN_NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Daily view", exact: true },
   { href: "/admin/pipeline", label: "Deal Pipeline" },
+  { href: "/admin/intake", label: "Intake & payments" },
   { href: "/admin/crm", label: "CRM" },
   { href: "/admin/esop-partners", label: "ESOP Partners" },
   { href: "/admin/blog", label: "Blog Posts" },
   { href: "/admin/client-access", label: "Client access" },
+  { href: "/admin/messages", label: "Portal messages" },
 ];
 
 function isActive(pathname: string, href: string, exact?: boolean) {
