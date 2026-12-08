@@ -9,9 +9,9 @@
 /* ── 1 · Token remap ─────────────────────────────────────────────────────── */
 .accounting-wrapper {
   --af-bg: var(--ink-light-bg);
-  --af-bg-secondary: var(--ink-paper);
+  --af-bg-secondary: var(--ds-surface);
   --af-bg-tertiary: var(--ink-light-bg);
-  --af-bg-card: #fbf9f3;
+  --af-bg-card: var(--ds-surface);
   --af-text-primary: var(--ink-text);
   --af-text-secondary: var(--ink-text-dim);
   --af-text-muted: var(--ink-text-dim);
@@ -35,8 +35,8 @@
      the sections currently fall back to transparent. Defined here in
      ink tones, restoring the intended banding. */
   --accounting-bg: var(--ink-light-bg);
-  --accounting-bg-alt: var(--ink-paper);
-  --accounting-card-bg: #fbf9f3;
+  --accounting-bg-alt: var(--ds-surface);
+  --accounting-card-bg: var(--ds-surface);
 
   background: var(--ink-light-bg);
 }
@@ -51,9 +51,9 @@
     radial-gradient(ellipse 50% 30% at 50% 50%, rgba(46, 125, 82, 0.03) 0%, transparent 60%),
     linear-gradient(180deg,
       var(--ink-light-bg) 0%,
-      var(--ink-paper) 30%,
+      var(--ds-surface) 30%,
       var(--ink-light-bg) 70%,
-      var(--ink-paper) 100%);
+      var(--ds-surface) 100%);
 }
 
 /* ── 2 · Hero — dark, the photo stays as texture under an ink overlay ───── */

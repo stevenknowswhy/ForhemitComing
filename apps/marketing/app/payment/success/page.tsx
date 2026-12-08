@@ -3,7 +3,7 @@ import "../payment.css";
 import { TrackPaymentCompleted } from "../TrackPaymentCompleted";
 
 export const metadata: Metadata = {
-  title: "Payment received | Forhemit",
+  title: "Payment received",
   description: "Your Self Guided Transition Service payment is confirmed.",
   robots: { index: false, follow: false },
 };

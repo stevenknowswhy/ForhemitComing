@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 
+const title = "For Professionals";
+const description =
+  "The professional's path through Forhemit's ESOP education — six lessons in the order your clients' questions actually arrive, a small kit you can forward, and how Forhemit works with referring professionals today. Free and ungated.";
+
 export const metadata: Metadata = {
-  title: "For Professionals",
-  alternates: { canonical: "/education/for-professionals" },
-  description:
-    "The professional's path through Forhemit's ESOP education — six lessons in the order your clients' questions actually arrive, a small kit you can forward, and how Forhemit works with referring professionals today. Free and ungated.",
-  openGraph: {
-    title: "For Professionals",
-    description:
-      "The professional's path through Forhemit's ESOP education — six lessons in the order your clients' questions actually arrive, a small kit you can forward, and how Forhemit works with referring professionals today. Free and ungated.",
-  },
+  title,
+  description,
+  ...ogMetadata({
+    file: "og-image.png",
+    title,
+    description,
+    path: "/education/for-professionals",
+  }),
 };
 
 /**
@@ -43,7 +47,7 @@ export default function ForProfessionalsPage() {
           </p>
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>This track is</h3>
+              <h2>This track is</h2>
               <ul>
                 <li>
                   A reading path sequenced for the questions clients ask their
@@ -58,7 +62,7 @@ export default function ForProfessionalsPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>This track is not</h3>
+              <h2>This track is not</h2>
               <ul>
                 <li>
                   A partnership pitch — that conversation lives on your

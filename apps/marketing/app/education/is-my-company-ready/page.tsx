@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 
+const title = "Is My Company Ready?";
+const description =
+  "An ESOP is not for every company, and readiness is not a feeling. Lesson 1.4 gives you the screen \u2014 profitable, $3M+ revenue, 20+ verifiable U.S. employees, leadership beyond the owner, clean financials, a timeline you can name \u2014 shows two companies against it, and lets you test your own.";
+
+const og = ogMetadata({
+  file: "og-image.png",
+  title,
+  description,
+  path: "/education/is-my-company-ready",
+});
+
 export const metadata: Metadata = {
-  title: "Is My Company Ready?",
-  alternates: { canonical: "/education/is-my-company-ready" },
-  description:
-    "An ESOP is not for every company, and readiness is not a feeling. Lesson 1.4 gives you the screen \u2014 profitable, $3M+ revenue, 20+ verifiable U.S. employees, leadership beyond the owner, clean financials, a timeline you can name \u2014 shows two companies against it, and lets you test your own.",
+  title,
+  description,
+  ...og,
   openGraph: {
-    title: "Is My Company Ready?",
-    description:
-      "An ESOP is not for every company, and readiness is not a feeling. Lesson 1.4 gives you the screen \u2014 profitable, $3M+ revenue, 20+ verifiable U.S. employees, leadership beyond the owner, clean financials, a timeline you can name \u2014 shows two companies against it, and lets you test your own.",
-    url: "/education/is-my-company-ready",
+    ...og.openGraph,
     type: "article",
   },
 };
@@ -35,7 +43,7 @@ export default function IsMyCompanyReadyPage() {
           </p>
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>An ESOP-Ready Company Is</h3>
+              <h2>An ESOP-Ready Company Is</h2>
               <ul>
                 <li>
                   Profitable, big enough for the costs and the financing to
@@ -44,7 +52,7 @@ export default function IsMyCompanyReadyPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>Readiness Is Not</h3>
+              <h2>Readiness Is Not</h2>
               <ul>
                 <li>
                   A prize for the biggest companies, or a rescue plan for a
@@ -53,7 +61,7 @@ export default function IsMyCompanyReadyPage() {
               </ul>
             </div>
             <div className="edu-strip-col">
-              <h3>The Screen in This Lesson Is</h3>
+              <h2>The Screen in This Lesson Is</h2>
               <ul>
                 <li>
                   An honest first sort — ready for a Managed conversation,
@@ -63,7 +71,7 @@ export default function IsMyCompanyReadyPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>The Screen Is Not</h3>
+              <h2>The Screen Is Not</h2>
               <ul>
                 <li>
                   A verdict on your company&rsquo;s worth, or a promise that

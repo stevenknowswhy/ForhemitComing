@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 
+const title = "ESOP vs Other Co-ops: Same Family, Different Machine";
+const description =
+  "An ESOP and a worker cooperative both put ownership in employees' hands, and they are not the same thing with different paperwork. This lesson compares them fairly — structure, governance, tax, and financing — including where the co-op wins.";
+
+const og = ogMetadata({
+  file: "og-image.png",
+  title,
+  description,
+  path: "/education/esop-vs-coops",
+});
+
 export const metadata: Metadata = {
-  title: "ESOP vs Other Co-ops: Same Family, Different Machine",
-  alternates: { canonical: "/education/esop-vs-coops" },
-  description:
-    "An ESOP and a worker cooperative both put ownership in employees' hands, and they are not the same thing with different paperwork. This lesson compares them fairly — structure, governance, tax, and financing — including where the co-op wins.",
+  title,
+  description,
+  ...og,
   openGraph: {
-    title: "ESOP vs Other Co-ops: Same Family, Different Machine",
-    description:
-      "An ESOP and a worker cooperative both put ownership in employees' hands, and they are not the same thing with different paperwork. This lesson compares them fairly — structure, governance, tax, and financing — including where the co-op wins.",
-    url: "/education/esop-vs-coops",
+    ...og.openGraph,
     type: "article",
   },
 };
@@ -40,7 +48,7 @@ export default function EsopVsCoopsPage() {
           </p>
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>This comparison is</h3>
+              <h2>This comparison is</h2>
               <ul>
                 <li>
                   Two legitimate forms of employee ownership, compared on structure, governance,
@@ -49,7 +57,7 @@ export default function EsopVsCoopsPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>An ESOP is not</h3>
+              <h2>An ESOP is not</h2>
               <ul>
                 <li>
                   A co-op — and a co-op is not an ESOP. They share a value (broad employee

@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../home/styles/home-ink.css";
 import "./education.css";
 
+const title = "ESOP Education";
+const description =
+  "An ESOP is a retirement plan that buys company stock and holds it in a trust, so employees build an ownership stake over time without paying for it. This section teaches the whole subject in order — free, in plain English, with sources on every page.";
+
 export const metadata: Metadata = {
-  title: "ESOP Education",
-  alternates: { canonical: "/education" },
-  description:
-    "An ESOP is a retirement plan that buys company stock and holds it in a trust, so employees build an ownership stake over time without paying for it. This section teaches the whole subject in order — free, in plain English, with sources on every page.",
-  openGraph: {
-    title: "ESOP Education",
-    description:
-      "An ESOP is a retirement plan that buys company stock and holds it in a trust, so employees build an ownership stake over time without paying for it. This section teaches the whole subject in order — free, in plain English, with sources on every page.",
-  },
+  title,
+  description,
+  ...ogMetadata({
+    file: "og-image.png",
+    title,
+    description,
+    path: "/education",
+  }),
 };
 
 export default function EducationHubPage() {
@@ -35,7 +39,7 @@ export default function EducationHubPage() {
 
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>An ESOP is</h3>
+              <h2>An ESOP is</h2>
               <ul>
                 <li>Funded by the company &mdash; employees pay nothing for their shares</li>
                 <li>
@@ -50,7 +54,7 @@ export default function EducationHubPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>An ESOP is not</h3>
+              <h2>An ESOP is not</h2>
               <ul>
                 <li>Employees buying the company with their own money</li>
                 <li>A stock-option plan, or a 401(k) with company stock in it</li>

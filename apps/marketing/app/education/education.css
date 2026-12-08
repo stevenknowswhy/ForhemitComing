@@ -36,6 +36,7 @@
   background: var(--ds-surface);
 }
 .edu-strip-col.edu-strip-not { background: var(--ink-light-bg); }
+.edu-strip-col h2,
 .edu-strip-col h3 {
   font-size: 15px;
   font-weight: 700;
@@ -44,7 +45,8 @@
   color: var(--ink-accent-deep);
   margin-bottom: 18px;
 }
-.edu-strip-col.edu-strip-not h3 { color: rgba(20, 32, 26, 0.55); }
+.edu-strip-col.edu-strip-not h2,
+.edu-strip-col.edu-strip-not h3 { color: var(--ds-muted); }
 .edu-strip-col ul { list-style: none; margin: 0; padding: 0; }
 .edu-strip-col li {
   position: relative;
@@ -61,11 +63,13 @@
   font-weight: 700;
 }
 .edu-strip-col:not(.edu-strip-not) li::before { content: "✓"; color: var(--ink-accent); }
-.edu-strip-col.edu-strip-not li::before { content: "✕"; color: rgba(20, 32, 26, 0.45); }
+.edu-strip-col.edu-strip-not li::before { content: "✕"; color: var(--ds-muted); }
 /* On the dark hero (hub first screen) the strip sits on ink. */
 .ink-page-hero .edu-strip-col { background: var(--ink-bg-raised); border-color: var(--ink-line); }
 .ink-page-hero .edu-strip-col li { color: var(--ink-paper-dim); border-top-color: var(--ink-line); }
+.ink-page-hero .edu-strip-col h2,
 .ink-page-hero .edu-strip-col h3 { color: var(--ds-on-deep-muted); }
+.ink-page-hero .edu-strip-col.edu-strip-not h2,
 .ink-page-hero .edu-strip-col.edu-strip-not h3 { color: var(--ink-paper-faint); }
 .ink-page-hero .edu-strip-col.edu-strip-not li::before { color: var(--ink-paper-faint); }
 

@@ -79,9 +79,9 @@ export function BlogArticleView({
 
           <article className="flex-1 min-w-0 max-w-reading mx-auto lg:mx-0">
             <nav className="text-meta text-stone-light mb-4 sm:mb-6">
-              <a href="/blog" className="hover:text-sage transition-colors">
+              <Link href="/blog" className="hover:text-sage transition-colors">
                 Blog
-              </a>
+              </Link>
               <span className="mx-2">/</span>
               <span>{article.category}</span>
             </nav>

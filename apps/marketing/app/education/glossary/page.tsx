@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 import GlossaryClient from "./GlossaryClient";
 
+const description =
+  "Every term used in ESOP Education, defined in plain English in one place — ESOP, trustee, seller note, §1042 and more, grouped and sourced.";
+
 export const metadata: Metadata = {
   title: "Glossary",
-  alternates: { canonical: "/education/glossary" },
-  description:
-    "Every term used in ESOP Education, defined in plain English in one place — ESOP, trustee, seller note, §1042 and more, grouped and sourced.",
-  openGraph: {
+  description,
+  ...ogMetadata({
+    file: "og-image.png",
     title: "Glossary | ESOP Education",
     description:
       "Every term used in ESOP Education, defined in plain English in one place — grouped entries with their primary sources.",
-    url: "/education/glossary",
-    type: "website",
-  },
+    path: "/education/glossary",
+  }),
 };
 
 export default function GlossaryPage() {
@@ -33,7 +35,7 @@ export default function GlossaryPage() {
           </p>
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>A glossary entry is</h3>
+              <h2>A glossary entry is</h2>
               <ul>
                 <li>
                   A plain-English definition with its primary source.
@@ -41,7 +43,7 @@ export default function GlossaryPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>It is not</h3>
+              <h2>It is not</h2>
               <ul>
                 <li>
                   Legal advice, a substitute for the plan document, or a

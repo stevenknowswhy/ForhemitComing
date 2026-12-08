@@ -6,10 +6,6 @@ const nextConfig = {
 	experimental: {
 		externalDir: true,
 	},
-	// Increase max header size — Clerk cookies can exceed the default 16KB limit
-	httpAgentOptions: {
-		maxHeaderSize: 32768,
-	},
 	// Lockfile in a parent directory (e.g. ~/package-lock.json) makes Next pick the wrong root;
 	// without this, dev may never listen / Turbopack resolves the wrong tree.
 	turbopack: {

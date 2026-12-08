@@ -45,7 +45,7 @@
    Paper face + ink hairline, replacing the theme gradient/border.
    Radius and the soft shadow shape are kept from contact-page.css. */
 .contact-page-shell {
-  background: var(--ink-paper);
+  background: var(--ds-surface);
   border-color: var(--ink-text-line);
 }
 

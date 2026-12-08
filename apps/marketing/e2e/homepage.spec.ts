@@ -13,18 +13,16 @@ test.describe('Homepage', () => {
 
   test('should have proper title', async ({ page }) => {
     await page.goto('/?preview=true');
-    
-    // Check Open Graph title
+
     const title = await page.title();
-    expect(title).toContain('Forhemit PBC');
+    expect(title).toContain('Forhemit');
   });
 
   test('should show 404 for unknown routes', async ({ page }) => {
-    // The middleware redirects unknown routes to /coming-soon, not 404
-    await page.goto('/this-page-does-not-exist?preview=true');
+    const response = await page.goto('/this-page-does-not-exist');
     await page.waitForLoadState('networkidle');
-    
-    // Should still load the site (middleware redirects to coming-soon)
+
+    expect(response?.status()).toBe(404);
     await expect(page.locator('body')).toBeVisible({ timeout: 15000 });
   });
 });

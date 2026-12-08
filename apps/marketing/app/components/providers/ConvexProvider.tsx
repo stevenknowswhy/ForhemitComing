@@ -1,7 +1,7 @@
 "use client";
 
 import { ConvexProvider, ConvexReactClient } from "convex/react";
-import { ReactNode, useMemo } from "react";
+import { ReactNode, useEffect, useMemo } from "react";
 
 export function ConvexClientProvider({
   children,
@@ -14,6 +14,12 @@ export function ConvexClientProvider({
     () => new ConvexReactClient(convexUrl),
     [convexUrl],
   );
-  
+
+  useEffect(() => {
+    return () => {
+      void client.close();
+    };
+  }, [client]);
+
   return <ConvexProvider client={client}>{children}</ConvexProvider>;
 }

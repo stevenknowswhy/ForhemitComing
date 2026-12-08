@@ -33,7 +33,11 @@ export function NdaStep({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    ctx.strokeStyle = "var(--color-brand)";
+    const resolvedBrand =
+      getComputedStyle(canvas).getPropertyValue("--color-brand").trim() ||
+      getComputedStyle(document.documentElement).getPropertyValue("--ds-action").trim() ||
+      "#274434";
+    ctx.strokeStyle = resolvedBrand;
     ctx.lineWidth = 1.5;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";

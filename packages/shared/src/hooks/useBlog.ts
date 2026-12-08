@@ -33,15 +33,19 @@ export function usePathwayProvider() {
 	const [isInitialized, setIsInitialized] = useState(false);
 
 	useEffect(() => {
-		// Hydrate from localStorage
-		const stored = localStorage.getItem(STORAGE_KEY) as Pathway | null;
-		if (
-			stored &&
-			["all", "founders", "attorneys", "lenders", "cpas", "employees"].includes(
-				stored,
-			)
-		) {
-			setPathwayState(stored);
+		// Hydrate from localStorage (guarded for private/restricted contexts)
+		try {
+			const stored = localStorage.getItem(STORAGE_KEY) as Pathway | null;
+			if (
+				stored &&
+				["all", "founders", "attorneys", "lenders", "cpas", "employees"].includes(
+					stored,
+				)
+			) {
+				setPathwayState(stored);
+			}
+		} catch {
+			// Storage unavailable
 		}
 
 		// Also check URL param
@@ -54,7 +58,11 @@ export function usePathwayProvider() {
 			)
 		) {
 			setPathwayState(roleParam);
-			localStorage.setItem(STORAGE_KEY, roleParam);
+			try {
+				localStorage.setItem(STORAGE_KEY, roleParam);
+			} catch {
+				// Storage unavailable
+			}
 		}
 
 		setIsInitialized(true);
@@ -62,7 +70,11 @@ export function usePathwayProvider() {
 
 	const setPathway = useCallback((newPathway: Pathway) => {
 		setPathwayState(newPathway);
-		localStorage.setItem(STORAGE_KEY, newPathway);
+		try {
+			localStorage.setItem(STORAGE_KEY, newPathway);
+		} catch {
+			// Storage unavailable
+		}
 
 		if (typeof window !== "undefined") {
 			const url = new URL(window.location.href);
@@ -113,7 +125,9 @@ export function useScrollProgress() {
 	return progress;
 }
 
-export function useScrollDepth(thresholds: number[] = [25, 50, 75, 90]) {
+const DEFAULT_SCROLL_THRESHOLDS = [25, 50, 75, 90];
+
+export function useScrollDepth(thresholds: number[] = DEFAULT_SCROLL_THRESHOLDS) {
 	const [firedThresholds, setFiredThresholds] = useState<number[]>([]);
 
 	useEffect(() => {
@@ -128,7 +142,9 @@ export function useScrollDepth(thresholds: number[] = [25, 50, 75, 90]) {
 					scrollPercent >= threshold &&
 					!firedThresholds.includes(threshold)
 				) {
-					setFiredThresholds((prev) => [...prev, threshold]);
+					setFiredThresholds((prev) =>
+						prev.includes(threshold) ? prev : [...prev, threshold],
+					);
 					trackEvent("scroll_threshold_reached", {
 						threshold,
 						scrollPercent: Math.round(scrollPercent),

@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 
+const title = "What an ESOP Is Not";
+const description =
+  "An ESOP is a company-funded retirement plan that buys the owner\u2019s shares at fair market value and holds them in trust for employees. What an ESOP is: company-funded, board-governed, bought at independently appraised value, able to sit alongside a 401(k), with a conditional tax deferral for some sellers.";
+
+const og = ogMetadata({
+  file: "og-image.png",
+  title,
+  description,
+  path: "/education/what-an-esop-is-not",
+});
+
 export const metadata: Metadata = {
-  title: "What an ESOP Is Not",
-  alternates: { canonical: "/education/what-an-esop-is-not" },
-  description:
-    "An ESOP is a company-funded retirement plan that buys the owner\u2019s shares at fair market value and holds them in trust for employees. What an ESOP is: company-funded, board-governed, bought at independently appraised value, able to sit alongside a 401(k), with a conditional tax deferral for some sellers.",
+  title,
+  description,
+  ...og,
   openGraph: {
-    title: "What an ESOP Is Not",
-    description:
-      "An ESOP is a company-funded retirement plan that buys the owner\u2019s shares at fair market value and holds them in trust for employees. What an ESOP is: company-funded, board-governed, bought at independently appraised value, able to sit alongside a 401(k), with a conditional tax deferral for some sellers.",
-    url: "/education/what-an-esop-is-not",
+    ...og.openGraph,
     type: "article",
   },
 };
@@ -37,7 +45,7 @@ export default function WhatAnEsopIsNotPage() {
           </p>
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>An ESOP Is</h3>
+              <h2>An ESOP Is</h2>
               <ul>
                 <li>
                   a company-funded retirement plan that buys the
@@ -47,7 +55,7 @@ export default function WhatAnEsopIsNotPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>An ESOP Is Not</h3>
+              <h2>An ESOP Is Not</h2>
               <ul>
                 <li>
                   a co-op, a buyout employees pay for, a giveaway, or a

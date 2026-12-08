@@ -46,20 +46,22 @@ function colorSchemeFor(mode: ThemeMode): string {
   return mode === "dark" ? "dark" : "light";
 }
 
+let transitionTimer: number | null = null;
+
 function applyToDocument(mode: ThemeMode, animate: boolean) {
   const el = document.documentElement;
   if (animate) {
+    if (transitionTimer !== null) {
+      window.clearTimeout(transitionTimer);
+    }
     el.classList.add("theme-transition");
-    window.setTimeout(() => el.classList.remove("theme-transition"), 350);
+    transitionTimer = window.setTimeout(() => {
+      el.classList.remove("theme-transition");
+      transitionTimer = null;
+    }, 350);
   }
   el.setAttribute("data-theme", mode);
   el.style.colorScheme = colorSchemeFor(mode);
-  // The blog's standalone stylesheet keys off html.blog-light / .blog-dark;
-  // keep those classes in sync so blog pages follow the same mode.
-  if (window.location.pathname.startsWith("/blog")) {
-    el.classList.toggle("blog-dark", mode === "dark");
-    el.classList.toggle("blog-light", mode !== "dark");
-  }
 }
 
 /**
@@ -70,7 +72,7 @@ function applyToDocument(mode: ThemeMode, animate: boolean) {
  * from the OS colour scheme. Exported as a string so every app
  * (marketing, admin — D12) inlines the identical logic.
  */
-export const themeInitScript = `(function(){try{var m=localStorage.getItem("${THEME_STORAGE_KEY}");if(m!=="dark"&&m!=="contrast"){m="light";}var d=document.documentElement;d.setAttribute("data-theme",m);d.style.colorScheme=m==="dark"?"dark":"light";if(window.location.pathname.indexOf("/blog")===0){d.classList.add(m==="dark"?"blog-dark":"blog-light");d.classList.remove(m==="dark"?"blog-light":"blog-dark");}}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var m=localStorage.getItem("${THEME_STORAGE_KEY}");if(m!=="dark"&&m!=="contrast"){m="light";}var d=document.documentElement;d.setAttribute("data-theme",m);d.style.colorScheme=m==="dark"?"dark":"light";}catch(e){}})();`;
 
 interface ThemeContextValue {
   mode: ThemeMode;
