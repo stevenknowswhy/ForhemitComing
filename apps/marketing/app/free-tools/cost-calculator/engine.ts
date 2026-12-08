@@ -81,6 +81,18 @@ export function interestTaxOn(A: CalcAnswers, amt: number): number {
   return amt * (0.37 + 0.038 + sr);
 }
 
+// The California §1042 hold as an explicit flag (hold ruled 2026-11-30; buyer-wins banner
+// suppression added 2026-12-08 on Stefano's ruling from the staging panel — ChatGPT's option:
+// suppress, never reword around a placeholder input). California is deliberately absent from
+// STATE_1042 below while this is true. LIFTING THE HOLD = add "California": true to STATE_1042
+// AND set this flag to false, in the same change: the banner suppression in computeAll keys
+// off this flag, so it cannot outlive the hold.
+export const CA_1042_HELD = true;
+
+export function ca1042Held(A: CalcAnswers): boolean {
+  return CA_1042_HELD && A.state === "California" && A.entity === "C" && A.s1042;
+}
+
 // States that conform to §1042 for C-corp ESOP sales (state tax deferred like the federal).
 // Source: 51-jurisdiction audit, Nov 2026: §1042 gain never enters federal AGI, so deferral flows
 // through every federal-AGI/FTI starting-point state with no §1042 addback; AL, AR and NJ adopt
@@ -575,7 +587,7 @@ export function computeAll(A: CalcAnswers): CalcResults {
     };
   const maxTot = Math.max(totMid(us), totMid(trad), totMid(sale));
   let buyerWins: string | null = null;
-  if (pvMid(sale) > pvMid(us) + 10000) {
+  if (!ca1042Held(A) && pvMid(sale) > pvMid(us) + 10000) {
     buyerWins =
       "<b class='t'>On these numbers, a buyer may pay you more — in today's dollars</b>The buyer path's present value (≈ " +
       rngR(sale.pvLo, sale.pvHi) +
