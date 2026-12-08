@@ -1,105 +1,178 @@
-/* /pricing/one-pager — a single printable sheet. */
+/* /pricing/one-pager — a single printable sheet styled strictly with
+   v3 design-system tokens on screen, and a dedicated black-on-white
+   one-page print palette in @media print (D13–D14, D210). */
 
 .op-outer {
-  padding: calc(5.5rem + env(safe-area-inset-top)) var(--space-4) var(--space-12);
-  font-family: var(--font-inter);
-  color: var(--ink);
+  min-height: 100vh;
+  padding: 2.5rem 1.25rem 4rem;
+  font-family: var(--font-body);
+  background: var(--ds-ground);
+  color: var(--ds-ink);
 }
 
 .op-sheet {
-  max-width: 820px;
+  max-width: var(--container-prose);
   margin: 0 auto;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--radius-token);
   padding: 2.5rem;
-  box-shadow: var(--shadow-subtle);
 }
 
 .op-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
   margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ds-line);
 }
 
 .op-wordmark {
-  font-family: var(--font-cormorant);
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-copy);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--ds-action);
   margin: 0;
 }
 
-.op-print-btn {
-  font-family: var(--font-inter);
-  font-size: 0.9rem;
+.op-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.op-back-link {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
   font-weight: 600;
-  padding: 0.55rem 1.1rem;
-  border-radius: 999px;
-  border: 1px solid var(--sage);
-  background: var(--sage);
-  color: var(--canvas);
+  color: var(--ds-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.op-back-link:hover {
+  opacity: 0.8;
+}
+
+.op-print-btn {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-token);
+  border: 1px solid var(--ds-action-bg);
+  background: var(--ds-action-bg);
+  color: var(--ds-on-action);
   cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.op-print-btn:hover {
+  opacity: 0.9;
+}
+
+.op-print-btn:focus-visible,
+.op-back-link:focus-visible {
+  outline: 2px solid var(--ds-action);
+  outline-offset: 2px;
 }
 
 .op-title {
-  font-family: var(--font-cormorant);
-  font-size: 2rem;
-  line-height: 1.12;
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  line-height: 1.15;
   font-weight: 600;
+  letter-spacing: var(--tracking-headline);
+  color: var(--ds-ink);
   margin: 0 0 0.75rem;
 }
 
 .op-lede {
+  font-size: var(--text-copy);
   line-height: 1.6;
-  color: var(--stone);
+  color: var(--ds-body);
   margin: 0 0 1.5rem;
 }
 
 .op-offers {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--ds-line);
+  border-bottom: 1px solid var(--ds-line);
 }
 
 .op-offer {
-  background: var(--parchment);
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
+  background: var(--ds-band);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--radius-token);
   padding: 1.25rem 1.5rem;
 }
 
 .op-offer h2 {
-  font-family: var(--font-cormorant);
-  font-size: 1.3rem;
-  margin: 0 0 0.6rem;
+  font-family: var(--font-body);
+  font-size: var(--text-lede);
+  font-weight: 600;
+  letter-spacing: var(--tracking-headline);
+  line-height: 1.25;
+  color: var(--ds-ink);
+  margin: 0 0 0.75rem;
 }
 
 .op-offer p,
 .op-body {
-  font-size: 0.925rem;
+  font-size: var(--text-small);
   line-height: 1.6;
+  color: var(--ds-body);
   margin: 0 0 0.75rem;
 }
 
+.op-offer p:last-child {
+  margin-bottom: 0;
+}
+
+.op-offer strong,
+.op-body strong {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+
 .op-h2 {
-  font-family: var(--font-cormorant);
-  font-size: 1.35rem;
-  margin: 1.25rem 0 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-lede);
+  font-weight: 600;
+  letter-spacing: var(--tracking-headline);
+  color: var(--ds-ink);
+  margin: 1.5rem 0 0.5rem;
 }
 
 .op-foot {
-  border-top: 1px solid var(--border-light);
-  margin-top: 1.5rem;
+  border-top: 1px solid var(--ds-line);
+  margin-top: 1.75rem;
   padding-top: 1rem;
-  font-size: 0.9rem;
+  font-size: var(--text-caption);
   line-height: 1.6;
-  color: var(--stone);
+  color: var(--ds-muted);
+}
+
+.op-foot p {
+  margin: 0 0 0.375rem;
+}
+
+.op-foot p:last-child {
+  margin-bottom: 0;
 }
 
 .op-foot a {
-  color: var(--sage);
+  color: var(--ds-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 700px) {
@@ -111,32 +184,134 @@
   }
 }
 
+/* Dedicated print palette (D13–D14): ignores screen theme (including Dark),
+   forces crisp black-on-white typography, hides screen controls, and fits
+   cleanly onto one single US Letter or A4 page. */
 @media print {
-  /* Print only the sheet: hide everything else by visibility (the site's
-     own header/footer elements are outside this component's control, and
-     element selectors would also catch the sheet's own header/footer). */
-  body * {
-    visibility: hidden;
+  @page {
+    margin: 0.45in;
   }
-  .op-sheet,
-  .op-sheet * {
-    visibility: visible;
+
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"],
+  [data-theme="contrast"] {
+    color-scheme: light !important;
+    --ds-ground: #ffffff !important;
+    --ds-surface: #ffffff !important;
+    --ds-band: #ffffff !important;
+    --ds-paper: #ffffff !important;
+    --ds-ink: #111111 !important;
+    --ds-body: #222222 !important;
+    --ds-muted: #444444 !important;
+    --ds-action: #111111 !important;
+    --ds-line: #bdbdbd !important;
   }
-  .op-print-btn {
-    display: none;
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
+
+  .op-actions,
+  .op-print-btn,
+  .op-back-link {
+    display: none !important;
+  }
+
   .op-outer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 0;
+    min-height: auto;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
   }
+
   .op-sheet {
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-    max-width: none;
-    padding: 0.25in;
+    border: none !important;
+    border-radius: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .op-head {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1pt solid #111111;
+  }
+
+  .op-wordmark {
+    font-size: 11pt;
+    color: #111111 !important;
+  }
+
+  .op-title {
+    font-size: 16.5pt;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    color: #111111 !important;
+  }
+
+  .op-lede {
+    font-size: 9.5pt;
+    line-height: 1.45;
+    margin-bottom: 0.75rem;
+    color: #222222 !important;
+  }
+
+  .op-offers {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    padding: 0.75rem 0;
+    margin-bottom: 0.85rem;
+    border-top: 0.75pt solid #bdbdbd;
+    border-bottom: 0.75pt solid #bdbdbd;
+    break-inside: avoid;
+  }
+
+  .op-offer {
+    background: #ffffff !important;
+    border: 0.75pt solid #bdbdbd !important;
+    border-radius: 0 !important;
+    padding: 0.7rem 0.85rem;
+    break-inside: avoid;
+  }
+
+  .op-offer h2 {
+    font-size: 10.5pt;
+    margin-bottom: 0.35rem;
+    color: #111111 !important;
+  }
+
+  .op-offer p,
+  .op-body {
+    font-size: 9pt;
+    line-height: 1.42;
+    margin-bottom: 0.45rem;
+    color: #222222 !important;
+  }
+
+  .op-h2 {
+    font-size: 10.5pt;
+    margin: 0.75rem 0 0.25rem;
+    color: #111111 !important;
+    page-break-after: avoid;
+  }
+
+  .op-foot {
+    margin-top: 0.85rem;
+    padding-top: 0.5rem;
+    border-top: 0.75pt solid #bdbdbd;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    color: #444444 !important;
+  }
+
+  .op-foot a {
+    color: #111111 !important;
+    text-decoration: none;
   }
 }
