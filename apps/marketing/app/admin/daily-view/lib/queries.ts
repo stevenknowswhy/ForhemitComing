@@ -64,7 +64,7 @@ function buildDone(events: AuditEventRow[]): DailyViewData["done"] {
 }
 
 export async function getDailyViewData(): Promise<DailyViewData> {
-  const [cases, allItems, awaiting, events, contacts, touches, manualOpen, health] =
+  const [cases, allItems, awaiting, events, contacts, touches, manualOpen, health, portalMsgs] =
     await Promise.all([
       sbGet<CaseRow[]>("cases?select=*&order=id"),
       sbGet<Pick<ChecklistItemRow, "case_id" | "status">[]>(
@@ -83,6 +83,10 @@ export async function getDailyViewData(): Promise<DailyViewData> {
       ),
       sbGet<ManualLogRow[]>("manual_log?select=*&done=eq.false&order=at.desc"),
       getSyncHealth(),
+      // B5: degrades cleanly to [] before 005_phase2_auth.sql is applied.
+      sbGet<Array<{ case_id: string; author_role: string; created_at: string }>>(
+        "portal_messages?select=case_id,author_role,created_at&order=created_at.asc",
+      ).catch(() => []),
     ]);
 
   const countsByCase = new Map<string, { total: number; reviewed: number; awaitingReview: number; open: number }>();
@@ -126,6 +130,26 @@ export async function getDailyViewData(): Promise<DailyViewData> {
           : 1
     );
 
+  const caseNameById = new Map(cases.map((c) => [c.id, c.client_name]));
+  const latestMsgByCase = new Map<
+    string,
+    { author_role: string; created_at: string }
+  >();
+  for (const m of portalMsgs) {
+    latestMsgByCase.set(m.case_id, {
+      author_role: m.author_role,
+      created_at: m.created_at,
+    });
+  }
+  const portalMessagesAwaitingReply = [...latestMsgByCase.entries()]
+    .filter(([, latest]) => latest.author_role === "client")
+    .map(([caseId, latest]) => ({
+      caseId,
+      clientName: caseNameById.get(caseId) ?? caseId,
+      at: latest.created_at,
+    }))
+    .sort((a, b) => (a.at < b.at ? 1 : -1));
+
   return {
     syncHealth: health,
     awaitingReview: awaiting.map((i) => ({
@@ -137,6 +161,7 @@ export async function getDailyViewData(): Promise<DailyViewData> {
     })),
     gateFailures,
     manualOpen,
+    portalMessagesAwaitingReply,
     outreach: {
       totalSlots: contacts.length,
       researched,

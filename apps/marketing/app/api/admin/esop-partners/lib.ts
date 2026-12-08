@@ -27,6 +27,8 @@ export interface EsopPartnerRow {
   activities: Activity[];
 }
 
+export type EsopPartnerInsertRow = Omit<EsopPartnerRow, "id">;
+
 const VALID_TYPES = new Set<PartnerType>([
   "Lender",
   "Attorney",
@@ -81,13 +83,11 @@ export function rowToPartner(row: EsopPartnerRow): PartnerContact {
   };
 }
 
-export function partnerToRow(contact: PartnerContact): EsopPartnerRow {
-  const id = Number(contact.id);
-  if (!Number.isInteger(id) || id < 1) {
-    throw new Error("Partner contact id must be a positive integer");
-  }
+/** Build a row WITHOUT `id` so Postgres allocates a unique identity ID on POST. */
+export function partnerToInsertRow(
+  contact: Partial<PartnerContact>
+): EsopPartnerInsertRow {
   return {
-    id,
     first_name: String(contact.first ?? ""),
     last_name: String(contact.last ?? ""),
     firm: String(contact.firm ?? ""),
@@ -105,5 +105,16 @@ export function partnerToRow(contact: PartnerContact): EsopPartnerRow {
         : {},
     notes_log: Array.isArray(contact.notes_log) ? contact.notes_log : [],
     activities: Array.isArray(contact.activities) ? contact.activities : [],
+  };
+}
+
+export function partnerToRow(contact: PartnerContact): EsopPartnerRow {
+  const id = Number(contact.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throw new Error("Partner contact id must be a positive integer");
+  }
+  return {
+    id,
+    ...partnerToInsertRow(contact),
   };
 }

@@ -58,6 +58,11 @@ function computeNextCounters(list: PartnerContact[]): StorageMeta {
   return { nextId: maxId + 1, nextNid: maxNid + 1, nextAid: maxAid + 1 };
 }
 
+function uniqueSubId(prefix: 'n' | 'a', counter: number, isRemote: boolean): string {
+  if (!isRemote) return `${prefix}${counter}`;
+  return `${prefix}${Date.now()}-${counter}`;
+}
+
 export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
   const apiBasePath = options.apiBasePath;
   const dbReady = options.dbReady ?? true;
@@ -97,21 +102,68 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
   });
   const [importAreaVisible, setImportAreaVisible] = useState(false);
 
-  const contactsRef = useRef(contacts);
+  // Synchronous mirror of latest committed contacts so persistence never
+  // depends on when React executes a batched state updater.
+  const contactsRef = useRef<PartnerContact[]>(contacts);
   contactsRef.current = contacts;
+  const tempIdSeqRef = useRef(-1);
 
   const showToast = useCallback((message: string) => {
     setToast({ message, visible: true });
     setTimeout(() => setToast({ message: '', visible: false }), 3000);
   }, []);
 
-  const persistSingle = useCallback(
-    async (contact: PartnerContact) => {
+  const persistCreate = useCallback(
+    async (tempId: number, draft: PartnerContact) => {
       if (!apiBasePath || !dbReady) return;
       setSaving(true);
       try {
+        const { id: _discard, ...payload } = draft;
         const res = await fetch(apiBasePath, {
           method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          setContacts((prev) => {
+            const next = prev.filter((c) => c.id !== tempId);
+            contactsRef.current = next;
+            return next;
+          });
+          showToast(data.error || 'Could not create partner in database');
+          return;
+        }
+        const created = (await res.json()) as PartnerContact;
+        setContacts((prev) => {
+          const next = prev.map((c) => (c.id === tempId ? created : c));
+          contactsRef.current = next;
+          return next;
+        });
+        setSelectedContactId((cur) => (cur === tempId ? created.id : cur));
+        setEditingContactId((cur) => (cur === tempId ? created.id : cur));
+      } catch {
+        setContacts((prev) => {
+          const next = prev.filter((c) => c.id !== tempId);
+          contactsRef.current = next;
+          return next;
+        });
+        showToast('Network error creating partner');
+      } finally {
+        setSaving(false);
+      }
+    },
+    [apiBasePath, dbReady, showToast]
+  );
+
+  const persistUpdate = useCallback(
+    async (contact: PartnerContact) => {
+      if (!apiBasePath || !dbReady) return;
+      if (contact.id < 1) return;
+      setSaving(true);
+      try {
+        const res = await fetch(`${apiBasePath}/${contact.id}`, {
+          method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(contact),
         });
@@ -157,6 +209,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
   const persistDelete = useCallback(
     async (id: number) => {
       if (!apiBasePath || !dbReady) return;
+      if (id < 1) return;
       setSaving(true);
       try {
         const res = await fetch(`${apiBasePath}/${id}`, { method: 'DELETE' });
@@ -206,6 +259,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       if (saved) {
         const parsed = JSON.parse(saved);
         setContacts(parsed);
+        contactsRef.current = parsed;
         if (meta) {
           const m: StorageMeta = JSON.parse(meta);
           setNextId(m.nextId || 6);
@@ -216,11 +270,14 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       } else {
         const cloned = JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
         setContacts(cloned);
+        contactsRef.current = cloned;
         saveToStorage(cloned, { nextId: 6, nextNid: 100, nextAid: 200 });
       }
     } catch (e) {
       console.error('Load failed:', e);
-      setContacts(JSON.parse(JSON.stringify(DEFAULT_CONTACTS)));
+      const cloned = JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
+      setContacts(cloned);
+      contactsRef.current = cloned;
     }
     setIsLoaded(true);
   }, [isRemote, showToast]);
@@ -241,6 +298,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       const ok = await persistBulk(parsed);
       if (ok) {
         setContacts(parsed);
+        contactsRef.current = parsed;
         const counters = computeNextCounters(parsed);
         setNextId(counters.nextId);
         setNextNid(counters.nextNid);
@@ -275,21 +333,21 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
     return contacts.find((c) => c.id === editingContactId) || null;
   }, [contacts, editingContactId]);
 
+  // Compute the updated contact synchronously from contactsRef BEFORE calling
+  // setContacts, so remote persistence never depends on React batch timing.
   const updateAndPersist = useCallback(
     (contactId: number, transform: (c: PartnerContact) => PartnerContact) => {
-      let updatedContact: PartnerContact | null = null;
-      setContacts((prev) =>
-        prev.map((c) => {
-          if (c.id !== contactId) return c;
-          updatedContact = transform(c);
-          return updatedContact;
-        })
+      const existing = contactsRef.current.find((c) => c.id === contactId);
+      if (!existing) return;
+      const updated = transform(existing);
+      const nextList = contactsRef.current.map((c) =>
+        c.id === contactId ? updated : c
       );
-      if (updatedContact) {
-        void persistSingle(updatedContact);
-      }
+      contactsRef.current = nextList;
+      setContacts(nextList);
+      void persistUpdate(updated);
     },
-    [persistSingle]
+    [persistUpdate]
   );
 
   // Actions
@@ -306,8 +364,9 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         journey[s.id] = { status: i === 0 ? 'current' : 'pending', date: null };
       });
 
+      const assignedId = isRemote ? tempIdSeqRef.current-- : nextId;
       const newContact: PartnerContact = {
-        id: nextId,
+        id: assignedId,
         first: data.first || '',
         last: data.last || '',
         firm: data.firm || '',
@@ -323,7 +382,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         notes_log: [],
         activities: [
           {
-            id: `a${nextAid}`,
+            id: uniqueSubId('a', nextAid, isRemote),
             text: 'Contact added',
             date: getTodayDate(),
             time: getCurrentTime(),
@@ -332,14 +391,20 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         ],
       };
 
-      setContacts((prev) => [...prev, newContact]);
-      setNextId((prev) => prev + 1);
+      const nextList = [...contactsRef.current, newContact];
+      contactsRef.current = nextList;
+      setContacts(nextList);
+      if (!isRemote) {
+        setNextId((prev) => prev + 1);
+      }
       setNextAid((prev) => prev + 1);
-      void persistSingle(newContact);
+      if (isRemote) {
+        void persistCreate(assignedId, newContact);
+      }
       showToast('Contact created');
       return newContact;
     },
-    [nextId, nextAid, persistSingle, showToast]
+    [isRemote, nextId, nextAid, persistCreate, showToast]
   );
 
   const updateContact = useCallback(
@@ -352,7 +417,9 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
 
   const deleteContact = useCallback(
     (id: number) => {
-      setContacts((prev) => prev.filter((c) => c.id !== id));
+      const nextList = contactsRef.current.filter((c) => c.id !== id);
+      contactsRef.current = nextList;
+      setContacts(nextList);
       void persistDelete(id);
       showToast('Contact removed');
     },
@@ -373,7 +440,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         const activities = [...(c.activities || [])];
         const step = getJourneySteps(c.type).find((s) => s.id === stepId);
         activities.unshift({
-          id: `a${aid}`,
+          id: uniqueSubId('a', aid, isRemote),
           text: `Completed: ${step?.name || stepId}`,
           date: getTodayDate(),
           time: getCurrentTime(),
@@ -387,7 +454,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         };
       });
     },
-    [nextAid, updateAndPersist]
+    [isRemote, nextAid, updateAndPersist]
   );
 
   const markJourneyDocSent = useCallback(
@@ -404,7 +471,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         const activities = [...(c.activities || [])];
         const step = getJourneySteps(c.type).find((s) => s.id === stepId);
         activities.unshift({
-          id: `a${aid}`,
+          id: uniqueSubId('a', aid, isRemote),
           text: `Sent: ${step?.docLabel || 'document'}`,
           date: getTodayDate(),
           time: getCurrentTime(),
@@ -418,7 +485,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         };
       });
     },
-    [nextAid, updateAndPersist]
+    [isRemote, nextAid, updateAndPersist]
   );
 
   const undoJourneyStep = useCallback(
@@ -439,12 +506,16 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       updateAndPersist(contactId, (c) => ({
         ...c,
         notes_log: [
-          { id: `n${nid}`, text, ts: getCurrentTimestamp() },
+          {
+            id: uniqueSubId('n', nid, isRemote),
+            text,
+            ts: getCurrentTimestamp(),
+          },
           ...(c.notes_log || []),
         ],
       }));
     },
-    [nextNid, updateAndPersist]
+    [isRemote, nextNid, updateAndPersist]
   );
 
   const deleteNote = useCallback(
@@ -465,7 +536,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         ...c,
         activities: [
           {
-            id: `a${aid}`,
+            id: uniqueSubId('a', aid, isRemote),
             text,
             date: getTodayDate(),
             time: getCurrentTime(),
@@ -476,7 +547,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         lastContact: getTodayDate(),
       }));
     },
-    [nextAid, updateAndPersist]
+    [isRemote, nextAid, updateAndPersist]
   );
 
   const deleteActivity = useCallback(
@@ -500,7 +571,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       updateAndPersist(contactId, (c) => {
         const activities = [...(c.activities || [])];
         activities.unshift({
-          id: `a${aid}`,
+          id: uniqueSubId('a', aid, isRemote),
           text: `Stage advanced to: ${nextStage}`,
           date: getTodayDate(),
           time: getCurrentTime(),
@@ -515,7 +586,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
         };
       });
     },
-    [nextAid, updateAndPersist]
+    [isRemote, nextAid, updateAndPersist]
   );
 
   const exportData = useCallback(() => {
@@ -544,6 +615,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
       try {
         const data: ExportedData = JSON.parse(jsonString);
         if (data.contacts && Array.isArray(data.contacts)) {
+          contactsRef.current = data.contacts;
           setContacts(data.contacts);
           const counters = computeNextCounters(data.contacts);
           setNextId(counters.nextId);
@@ -567,6 +639,7 @@ export function usePartnerCRM(options: UsePartnerCRMOptions = {}) {
     const defaults: PartnerContact[] = JSON.parse(
       JSON.stringify(DEFAULT_CONTACTS)
     );
+    contactsRef.current = defaults;
     setContacts(defaults);
     setNextId(6);
     setNextNid(100);

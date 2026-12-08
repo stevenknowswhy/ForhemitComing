@@ -1,14 +1,19 @@
 // Admin ESOP Partners collection route (B7.3):
 //   GET  /api/admin/esop-partners -> list all partners from Supabase
-//   POST /api/admin/esop-partners -> upsert a single partner
+//   POST /api/admin/esop-partners -> create a NEW partner (server allocates ID atomically)
 //   PUT  /api/admin/esop-partners -> bulk upsert / import array of partners
 
 import type { PartnerContact } from "@forhemit/shared/features/esop-partners";
-import { sbGet } from "@/app/admin/lib/supabase";
+import { sbGet, sbPost } from "@/app/admin/lib/supabase";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/admin-api-guard";
-import { type EsopPartnerRow, partnerToRow, rowToPartner } from "./lib";
+import {
+  type EsopPartnerRow,
+  partnerToInsertRow,
+  partnerToRow,
+  rowToPartner,
+} from "./lib";
 
-async function upsertRows(rows: EsopPartnerRow[]): Promise<EsopPartnerRow[]> {
+async function bulkUpsertRows(rows: EsopPartnerRow[]): Promise<EsopPartnerRow[]> {
   if (rows.length === 0) return [];
   const url =
     process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -62,16 +67,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "Expected a partner object" }, { status: 400 });
   }
   try {
-    const row = partnerToRow(body as PartnerContact);
-    const saved = await upsertRows([row]);
-    const first = saved[0];
+    // Strip client-side ID so Postgres allocates a unique identity ID atomically.
+    const row = partnerToInsertRow(body as Partial<PartnerContact>);
+    const created = await sbPost<EsopPartnerRow[]>("esop_partners", row);
+    const first = created[0];
     if (!first) {
-      return Response.json({ error: "Upsert returned no row" }, { status: 502 });
+      return Response.json({ error: "Insert returned no row" }, { status: 502 });
     }
     return Response.json(rowToPartner(first), { status: 201 });
   } catch (e) {
-    const message = e instanceof Error ? e.message : "Save failed";
-    return Response.json({ error: message }, { status: 400 });
+    const message = e instanceof Error ? e.message : "Create failed";
+    return Response.json({ error: message }, { status: 502 });
   }
 }
 
@@ -92,7 +98,7 @@ export async function PUT(request: Request) {
   }
   try {
     const rows = contacts.map((c) => partnerToRow(c as PartnerContact));
-    const saved = await upsertRows(rows);
+    const saved = await bulkUpsertRows(rows);
     return Response.json({ contacts: saved.map(rowToPartner) });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Bulk save failed";

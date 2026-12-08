@@ -5,15 +5,16 @@
 
 import { fetchQuery } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
-import IntakeClient, {
-  type CheckSummary,
-  type CommPrefRow,
-  type ContactRow,
-  type EarlyAccessRow,
-  type JobApplicationRow,
-  type NotifySignupRow,
-  type PaymentRow,
-} from "./IntakeClient";
+import IntakeClient from "./IntakeClient";
+import type {
+  CheckSummary,
+  CommPrefRow,
+  ContactRow,
+  EarlyAccessRow,
+  JobApplicationRow,
+  NotifySignupRow,
+  PaymentRow,
+} from "./types";
 
 export const dynamic = "force-dynamic";
 

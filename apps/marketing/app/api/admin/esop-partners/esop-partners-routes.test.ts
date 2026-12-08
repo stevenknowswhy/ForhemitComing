@@ -116,11 +116,11 @@ describe("esop-partners CRUD", () => {
     });
   });
 
-  it("POST upserts a single partner and returns 201", async () => {
+  it("POST creates a new partner with server-allocated ID (strips client ID)", async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValue(
-        new Response(JSON.stringify([sampleRow]), { status: 201 })
+        new Response(JSON.stringify([{ ...sampleRow, id: 42 }]), { status: 201 })
       );
     vi.stubGlobal("fetch", fetchMock);
 
@@ -128,7 +128,7 @@ describe("esop-partners CRUD", () => {
       authedRequest("https://app.test/api/admin/esop-partners", {
         method: "POST",
         body: JSON.stringify({
-          id: 1,
+          id: 999,
           first: "Elena",
           last: "Vance",
           firm: "Vance Advisory",
@@ -147,8 +147,50 @@ describe("esop-partners CRUD", () => {
       })
     );
     expect(res.status).toBe(201);
-    const [url] = fetchMock.mock.calls[0];
-    expect(String(url)).toContain("/rest/v1/esop_partners?on_conflict=id");
+    const created = await res.json();
+    expect(created.id).toBe(42);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toContain("/rest/v1/esop_partners");
+    expect(String(url)).not.toContain("on_conflict");
+    const sent = JSON.parse(String(init.body));
+    expect(sent).not.toHaveProperty("id");
+  });
+
+  it("PATCH updates an existing partner by id", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify([{ ...sampleRow, firm: "Updated Firm" }]), {
+          status: 200,
+        })
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const res = await PATCH(
+      authedRequest("https://app.test/api/admin/esop-partners/1", {
+        method: "PATCH",
+        body: JSON.stringify({
+          first: "Elena",
+          last: "Vance",
+          firm: "Updated Firm",
+          type: "Trustee",
+          email: "elena@vance.test",
+          phone: "555-0100",
+          states: ["CA"],
+          stage: "active",
+          lastContact: "2026-12-01",
+          notes: "Strong ESOP trustee",
+          preferred: true,
+          journey: {},
+          notes_log: [],
+          activities: [],
+        }),
+      }),
+      { params: Promise.resolve({ id: "1" }) }
+    );
+    expect(res.status).toBe(200);
+    const updated = await res.json();
+    expect(updated.firm).toBe("Updated Firm");
   });
 
   it("DELETE removes a partner and returns 204", async () => {
