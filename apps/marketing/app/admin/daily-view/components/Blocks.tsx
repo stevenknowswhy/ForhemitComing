@@ -128,7 +128,12 @@ export function SyncHealthLine({ health }: { health: SyncHealthRow | null }) {
 
 export function NeedsYou({ data }: { data: DailyViewData }) {
   const { awaitingReview, gateFailures, manualOpen } = data;
-  const count = awaitingReview.length + gateFailures.length + manualOpen.length;
+  const portalMessages = data.portalMessagesAwaitingReply ?? [];
+  const count =
+    awaitingReview.length +
+    gateFailures.length +
+    manualOpen.length +
+    portalMessages.length;
   const empty = count === 0;
   return (
     <SummaryCard
@@ -152,6 +157,28 @@ export function NeedsYou({ data }: { data: DailyViewData }) {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {portalMessages.map((pm) => (
+              <TableRow key={`portal:${pm.caseId}`}>
+                <TableCell><Pill tone="alert">Portal message</Pill></TableCell>
+                <TableCell>
+                  <span className="font-medium">{pm.clientName}</span> ({pm.caseId}) — client message awaiting reply
+                </TableCell>
+                <TableCell className="hidden text-muted-foreground md:table-cell">
+                  1-business-day portal reply SLA
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-muted-foreground">
+                  {formatPt(pm.at)}
+                </TableCell>
+                <TableCell>
+                  <Link
+                    href="/admin/messages"
+                    className="whitespace-nowrap text-sm underline-offset-4 hover:underline"
+                  >
+                    Reply in portal
+                  </Link>
+                </TableCell>
+              </TableRow>
+            ))}
             {awaitingReview.map((i) => (
               <TableRow key={`${i.caseId}:${i.code}`}>
                 <TableCell><Pill tone="steady">Awaiting review</Pill></TableCell>

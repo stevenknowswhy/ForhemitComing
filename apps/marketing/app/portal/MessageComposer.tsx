@@ -1,21 +1,19 @@
 "use client";
 
-// Portal message composer (Phase 2 Step 7, RULED D3 A). Insert-only: the
-// client can post to their own case thread; there is deliberately no edit
-// or delete UI. The insert runs through the RLS-bound browser client, so
-// Postgres enforces author_id = auth.uid() and has_case_access(case_id) —
-// this component cannot post as anyone else or to any other case.
+// Portal message composer (Phase 2 Step 7 + B5 notification route).
+// Insert-only: posts to /api/portal/messages, which uses the RLS-bound server
+// Supabase client (Postgres enforces author_id = auth.uid() and
+// has_case_access(case_id)) and sends an admin email alert for the
+// 1-business-day reply standard.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 
 export default function MessageComposer({
   caseId,
-  userId,
 }: {
   caseId: string;
-  userId: string;
+  userId?: string;
 }) {
   const router = useRouter();
   const [body, setBody] = useState("");
@@ -28,21 +26,15 @@ export default function MessageComposer({
     setSending(true);
     setError(null);
     try {
-      const supabase = createClient();
-      if (!supabase) {
-        throw new Error("Supabase is not configured in this environment.");
+      const res = await fetch("/api/portal/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ case_id: caseId, body: text }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error || `HTTP ${res.status}`);
       }
-      const { error: insertError } = await supabase
-        .from("portal_messages")
-        .insert({
-          case_id: caseId,
-          author_id: userId,
-          // The portal is the client surface; admin replies are written
-          // from the admin side with author_role 'admin'.
-          author_role: "client",
-          body: text,
-        });
-      if (insertError) throw new Error(insertError.message);
       setBody("");
       router.refresh();
     } catch (e) {
@@ -62,6 +54,7 @@ export default function MessageComposer({
       <textarea
         id="portal-message-body"
         rows={4}
+        maxLength={4000}
         value={body}
         onChange={(e) => setBody(e.target.value)}
         placeholder="Type your message…"

@@ -52,7 +52,7 @@ const nextConfig = {
       { source: '/appraisers', destination: '/contact', permanent: true },
       { source: '/broker-screening', destination: '/brokers', permanent: true },
       { source: '/financial-accounting', destination: '/accounting-firms', permanent: true },
-      { source: '/introduction', destination: '/', permanent: true },
+      { source: '/introduction', destination: '/education/start-here', permanent: true },
       { source: '/for-partners', destination: '/legal-practices', permanent: true },
       // Education section (ruled 2026-12-01, D1 A): /learn is the
       // permanent alias for the /education hub.
@@ -87,7 +87,7 @@ const nextConfig = {
               "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://frontend-cdn.perplexity.ai",
               "img-src 'self' data: https: blob:",
               "media-src 'self' https://videos.pexels.com",
-              "connect-src 'self' https://api.convex.dev https://uploadthing.com wss://uploadthing.com https://earnest-dinosaur-711.convex.cloud wss://earnest-dinosaur-711.convex.cloud https://vercel.live https://*.vercel.live",
+              "connect-src 'self' https://api.convex.dev https://uploadthing.com wss://uploadthing.com https://earnest-dinosaur-711.convex.cloud wss://earnest-dinosaur-711.convex.cloud https://*.supabase.co wss://*.supabase.co https://vercel.live https://*.vercel.live",
               "frame-src 'self' https://js.stripe.com",
               "object-src 'none'",
               "base-uri 'self'",

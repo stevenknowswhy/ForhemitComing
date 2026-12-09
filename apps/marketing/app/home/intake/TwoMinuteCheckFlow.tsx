@@ -145,17 +145,21 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
   /* Hard Effect — cycle analysis labels then transition to result */
   useEffect(() => {
     if (phase !== "analyzing") return;
+    let doneTimer: ReturnType<typeof setTimeout> | null = null;
+    let current = 0;
     const labelTimer = setInterval(() => {
-      setAnalysisIdx((prev) => {
-        if (prev >= ANALYSIS_LABELS.length - 1) {
-          clearInterval(labelTimer);
-          setTimeout(() => setPhase("result"), 600);
-          return prev;
-        }
-        return prev + 1;
-      });
+      if (current >= ANALYSIS_LABELS.length - 1) {
+        clearInterval(labelTimer);
+        doneTimer = setTimeout(() => setPhase("result"), 600);
+        return;
+      }
+      current += 1;
+      setAnalysisIdx(current);
     }, 750);
-    return () => clearInterval(labelTimer);
+    return () => {
+      clearInterval(labelTimer);
+      if (doneTimer !== null) clearTimeout(doneTimer);
+    };
   }, [phase]);
 
   function reset() {

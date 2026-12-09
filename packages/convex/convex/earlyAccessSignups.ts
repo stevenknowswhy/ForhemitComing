@@ -68,12 +68,14 @@ export const submit = mutation({
   },
 });
 
-// Get all early access signups
+// Get all early access signups (admin-guarded)
 export const list = query({
   args: {
     limit: v.optional(v.number()),
+    adminToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     const signups = await ctx.db
       .query("earlyAccessSignups")
       .order("desc")
@@ -95,10 +97,14 @@ export const checkEmail = query({
   },
 });
 
-// Get signup by ID
+// Get signup by ID (admin-guarded)
 export const getById = query({
-  args: { id: v.id("earlyAccessSignups") },
+  args: {
+    id: v.id("earlyAccessSignups"),
+    adminToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     return await ctx.db.get(args.id);
   },
 });

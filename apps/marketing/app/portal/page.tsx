@@ -14,6 +14,7 @@
 // If a future view revision adds them, the block returns with the data.
 // Not in Phase 2: uploads, payments, Self Guided surface.
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -25,6 +26,11 @@ import {
 } from "./lib/queries";
 import { GATE_DEFS, type ClientCaseStatus } from "./lib/types";
 import MessageComposer from "./MessageComposer";
+
+export const metadata: Metadata = {
+  title: "Client Portal",
+  robots: { index: false, follow: false },
+};
 
 export const dynamic = "force-dynamic";
 

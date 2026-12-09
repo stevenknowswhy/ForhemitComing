@@ -1,0 +1,164 @@
+/* Module system styles (D183–D193). Values come from the design-system
+   tokens (--reveal-rise, --reveal-duration) — no literals here. */
+
+/* Smooth anchor scrolling (D186), reduced-motion safe (D193). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Sticky-header anchor offset (Stefano's ruling, 2026-12-03 — the
+   header is sticky, overriding D55): an in-page anchor target, and the
+   skip link's <main id="main">, must land below the bar, not under it.
+   The offset is the header-height token (--spacing-header: the bar's
+   py-4 top and bottom plus its tallest cluster, the login/contact
+   pills — 72px, measured). Module sections carry their own ruled
+   padding, which supplies the breathing gap below the bar, so the
+   margin is the bar height. On small phones the global 44px
+   touch-target rule (globals.css) stretches the wordmark link and
+   the bar grows by 4px (76px, measured), so the margin grows with
+   it — the +4px is that measured delta, not a design value. */
+[data-module],
+main[id="main"] {
+  scroll-margin-top: var(--spacing-header);
+}
+
+@media (max-width: 640px) {
+  [data-module],
+  main[id="main"] {
+    scroll-margin-top: calc(var(--spacing-header) + 4px);
+  }
+}
+
+/* The fade-rise reveal (D183): elements start pale and low, then rise
+   into full colour, staggered by the ModuleShell observer. The hidden
+   state applies only under html.js, so no-JS, print, and crawler
+   contexts never lose content (D191 pattern). */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-rise));
+  transition:
+    opacity var(--reveal-duration) ease,
+    transform var(--reveal-duration) ease;
+}
+
+html.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero headline on narrow screens: the ruled hero size is 80px
+   (D33, the --text-hero token), which is a desktop value — at phone
+   widths a single long word (the pricing headline's "employees.")
+   is wider than the measure and overflows the page. Below the ruled
+   820px breakpoint (D49) the headline scales fluidly with the
+   viewport, capped by the token itself, so the desktop rendering is
+   unchanged and no component carries a size literal. */
+@media (max-width: 820px) {
+  .hero-headline {
+    font-size: clamp(2.75rem, 12vw, var(--text-hero));
+  }
+}
+
+/* The standing jargon tooltips (D196), carried from the approved
+   pricing draft: a dotted-underlined term that explains itself on
+   hover or keyboard focus. Colours and type come from the tokens;
+   the small geometry values mirror the draft's own tooltip CSS.
+   On narrow screens the bubble aligns to the term's left edge so it
+   cannot run off the viewport. */
+.fee-tip {
+  border-bottom: 1.5px dotted var(--color-action);
+  cursor: help;
+  position: relative;
+}
+
+.fee-tip:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+.fee-tip:hover::after,
+.fee-tip:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  background: var(--color-deep);
+  color: var(--color-ondeep);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 9px 12px;
+  border-radius: 4px;
+  width: 16rem;
+  max-width: 80vw;
+  z-index: 20;
+}
+
+@media (max-width: 820px) {
+  .fee-tip:hover::after,
+  .fee-tip:focus::after {
+    left: 0;
+    transform: none;
+  }
+}
+
+/* The closing panel's fixed photograph (D185): the hero photo returns
+   as a fixed background on the section element itself — the v8 .para
+   technique, and the site's one parallax. background-attachment: fixed
+   is unreliable on touch devices and is motion under reduced-motion
+   rules (D193), so both fall back to a scrolling background. The
+   breakpoint is the ruled literal (D49 — CSS variables are invalid
+   inside @media conditions). */
+.closing-fixed-bg {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+@media (hover: none), (max-width: 820px) {
+  .closing-fixed-bg {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-fixed-bg {
+    background-attachment: scroll;
+  }
+}
+
+/* The Thoughts rows' photo parallax (Stefano's ruling, 2026-12-03):
+   the framed photo drifts a few percent against the scroll while its
+   row folds over the previous one. Pure CSS scroll-driven animation —
+   transform only, so it stays on the compositor. Browsers without
+   scroll-timeline support simply show the photo static (the scale
+   keeps the drift from ever exposing an edge). Reduced motion turns
+   it off entirely (D193). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .thought-photo img {
+      animation: thought-photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes thought-photo-drift {
+  from {
+    transform: translateY(-3%) scale(1.08);
+  }
+  to {
+    transform: translateY(3%) scale(1.08);
+  }
+}

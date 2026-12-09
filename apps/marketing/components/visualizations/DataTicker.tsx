@@ -13,10 +13,16 @@ const dataPoints = [
 
 export function DataTicker() {
   const [tick, setTick] = useState(0);
+  const [utcTime, setUtcTime] = useState<string>("--:--:--");
 
   useEffect(() => {
+    const update = () => {
+      setUtcTime(new Date().toISOString().split("T")[1].split(".")[0]);
+    };
+    update();
     const interval = setInterval(() => {
       setTick((t) => (t + 1) % 10);
+      update();
     }, 1000);
     return () => clearInterval(interval);
   }, []);
@@ -32,7 +38,7 @@ export function DataTicker() {
           </div>
         ))}
       </div>
-      <div className="ticker-time">{new Date().toISOString().split("T")[1].split(".")[0]} UTC</div>
+      <div className="ticker-time">{utcTime} UTC</div>
     </div>
   );
 }

@@ -19,7 +19,7 @@ export function PhoneStep({ phone, onChange, onContinue, onBack, canProceed }: P
         <input 
           type="tel" 
           className="typeform-input"
-          placeholder="(555) 555-5555"
+          placeholder="Your phone number"
           autoFocus
           value={phone}
           onChange={(e) => onChange(formatPhoneNumber(e.target.value))}

@@ -1,187 +1,175 @@
 "use client";
 
-import { useState, Suspense, lazy } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AssessmentCta } from "../../home/components/AssessmentCta";
-import SitemapModal from "../modals/SitemapModal";
-import "./SiteFooter.css";
-
-// Lazy load legal modal only (sitemap stays eager so the footer control
-// works on first click) — same pattern as the GlobalFooter this replaces.
-const LegalModal = lazy(() =>
-  import("../modals/LegalModal").then((mod) => ({
-    default: mod.LegalModal,
-  })),
-);
+import { Wordmark } from "./Wordmark";
 
 /**
- * Ink Phase 1 footer — the ruled mock (deep-audit rulings 2026-11-27 +
- * completeness rulings 2026-11-30): dark ink panel; brand block with the
- * ruled tagline verbatim (D11 A) and "San Francisco, CA" only (D14 B);
- * mock columns + Social (D10 A); Sitemap and Legal stay modal triggers
- * (D9 A), with Legal on its own row at the bottom (Stefano, 2026-11-30);
- * no phone or email anywhere in the footer (D13 A); the gold button opens
- * the one Check modal (D2 A).
+ * The one footer (D225, gate G4), implementing the ruled pattern
+ * (D71–D82): a hairline rule above the wordmark row; four columns —
+ * Visit / Quick Links / Portals / Connect; Legal as its own row at the
+ * very bottom, © left and Terms · Notes & Disclosures · Privacy ·
+ * Sitemap right, with the quiet back-to-top link (D82). Hidden in
+ * print (D80).
  *
- * Exceptions are exactly D8 A — /coming-soon, /admin*, /pricing/one-pager —
- * plus "/" (the homepage, which keeps its own ink footer). The three ink
- * subpages (/benefits, /how-we-do-it-differently, /press) graduated to
- * this shared footer in Ink Phase 4 (2026-11-30).
+ * FULLY LIGHT (Stefano's ruling, 2026-12-03 — overrides the light-mode
+ * deep-green gradient): the footer ground is the paper token (soft
+ * off-white) with ink text and deep-green accents only. It still
+ * follows the page mode (D79): the same token classes flip in the
+ * dark theme, where paper is the dark ground and ink is pale. No newsletter field: D81 adds one only
+ * when a newsletter exists. App surfaces keep their own chrome
+ * (D69, D216).
  */
-const FOOTER_FREE_ROUTES = new Set([
-  "/",
+const CHROME_FREE_ROUTES = new Set([
   "/coming-soon",
   "/pricing/one-pager",
+  "/maintenance",
 ]);
 
-const OWNER_LINKS = [
-  { href: "/business-owners", label: "Business Owners" },
-  { href: "/four-month-path", label: "How It Works" },
+const CHROME_FREE_PREFIXES = [
+  "/admin",
+  "/portal",
+  "/login",
+  "/auth",
+  "/pay",
+  "/payment",
+];
+
+const QUICK_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "FAQ" },
-];
-
-const PROFESSION_LINKS = [
-  { href: "/legal-practices", label: "Attorneys" },
-  { href: "/brokers", label: "Brokers" },
-  { href: "/accounting-firms", label: "CPAs" },
-  { href: "/wealth-managers", label: "Wealth Managers" },
-];
-
-const RESOURCE_LINKS = [
-  { href: "/education", label: "ESOP Education" },
-  { href: "/blog", label: "Blog" },
-  { href: "/the-exit-crisis", label: "The Exit Crisis" },
-  { href: "/beyond-the-balance-sheet", label: "Beyond the Balance Sheet" },
-  { href: "/benefits", label: "Why Employees Love Us" },
-  { href: "/how-we-do-it-differently", label: "How We’re Different" },
-];
-
-const COMPANY_LINKS = [
+  { href: "/education", label: "Education" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-  { href: "/opt-in", label: "Communication Preferences" },
 ];
 
-const SOCIAL_LINKS = [
-  { href: "https://www.linkedin.com/company/forhemit", label: "LinkedIn ↗" },
+const PORTALS = [
+  { href: "/login", label: "Client Login" },
+  // Employee / Student / Vendor portals do not exist yet as distinct
+  // destinations: all four logins use the single sign-in door (/login)
+  // until they do.
+  { href: "/login", label: "Employee Login" },
+  { href: "/login", label: "Student Login" },
+  { href: "/login", label: "Vendor Login" },
 ];
 
 function FooterColumn({
   heading,
-  links,
+  children,
 }: {
   heading: string;
-  links: { href: string; label: string }[];
+  children: React.ReactNode;
 }) {
   return (
-    <nav className="site-footer-col" aria-label={heading}>
-      <p className="site-footer-heading">{heading}</p>
-      {links.map((item) => (
-        <Link key={item.href} href={item.href} className="site-footer-link">
-          {item.label}
-        </Link>
-      ))}
+    <nav aria-label={heading}>
+      <p className="text-eyebrow font-bold uppercase tracking-eyebrow text-action">
+        {heading}
+      </p>
+      <div className="mt-5 flex flex-col items-start gap-3">{children}</div>
     </nav>
   );
 }
 
+const LINK_CLASS =
+  "font-body text-copy text-bodytext transition-colors hover:text-dsink";
+
 export function SiteFooter() {
-  const [showLegalModal, setShowLegalModal] = useState(false);
-  const [showSitemapModal, setShowSitemapModal] = useState(false);
   const pathname = usePathname();
 
   if (!pathname) {
     return null;
   }
-  if (FOOTER_FREE_ROUTES.has(pathname) || pathname.startsWith("/admin")) {
+  if (
+    CHROME_FREE_ROUTES.has(pathname) ||
+    CHROME_FREE_PREFIXES.some((p) => pathname.startsWith(p))
+  ) {
     return null;
   }
 
   const currentYear = new Date().getFullYear();
 
   return (
-    <>
-      <footer className="site-footer">
-        <div className="site-footer-wrap">
-          <div className="site-footer-main">
-            <div className="site-footer-brand">
-              <Link className="site-wordmark" href="/">
-                FORHEMIT
-              </Link>
-              <p className="site-footer-tagline">
-                100% employee-ownership succession — sell your business to
-                your employees, at full price.
-              </p>
-              <p className="site-footer-loc">San Francisco, CA</p>
-              <AssessmentCta className="site-gold site-footer-cta">
-                Take the 2-Minute Check
-              </AssessmentCta>
-              <Link className="site-footer-contact" href="/contact">
-                Contact us →
-              </Link>
-            </div>
-
-            <FooterColumn heading="For Owners" links={OWNER_LINKS} />
-            <FooterColumn heading="Professionals" links={PROFESSION_LINKS} />
-            <FooterColumn heading="Resources" links={RESOURCE_LINKS} />
-            <FooterColumn heading="Company" links={COMPANY_LINKS} />
-
-            <nav className="site-footer-col" aria-label="Social">
-              <p className="site-footer-heading">Social</p>
-              {SOCIAL_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="site-footer-link"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          <div className="site-footer-bottom">
-            <span>© {currentYear} Forhemit PBC — All Rights Reserved</span>
-            <button
-              type="button"
-              className="site-footer-modal-link"
-              onClick={() => setShowSitemapModal(true)}
-            >
-              Sitemap
-            </button>
-          </div>
-
-          {/* Legal gets its own row at the bottom (Stefano, 2026-11-30). */}
-          <div className="site-footer-legal-row">
-            <button
-              type="button"
-              className="site-footer-modal-link"
-              onClick={() => setShowLegalModal(true)}
-            >
-              Legal
-            </button>
-          </div>
+    <footer
+      data-chrome="site-footer"
+      className="bg-paper text-dsink print:hidden"
+    >
+      <div className="mx-auto w-full max-w-page px-5 pb-10 pt-16 sm:px-8 lg:px-12">
+        <div className="border-t border-line pt-10">
+          <Link href="/" aria-label="Forhemit — home" className="text-dsink">
+            <Wordmark />
+          </Link>
         </div>
-      </footer>
 
-      {showLegalModal && (
-        <Suspense fallback={null}>
-          <LegalModal
-            isOpen={showLegalModal}
-            onClose={() => setShowLegalModal(false)}
-          />
-        </Suspense>
-      )}
-      <SitemapModal
-        isOpen={showSitemapModal}
-        onClose={() => setShowSitemapModal(false)}
-      />
-    </>
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <FooterColumn heading="Visit">
+            <p className="font-body text-copy font-semibold text-dsink">
+              Forhemit PBC
+            </p>
+            <p className={LINK_CLASS}>San Francisco, California</p>
+            <p className={LINK_CLASS}>A public benefit corporation</p>
+          </FooterColumn>
+
+          <FooterColumn heading="Quick Links">
+            {QUICK_LINKS.map((l) => (
+              <Link key={l.label} href={l.href} className={LINK_CLASS}>
+                {l.label}
+              </Link>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn heading="Portals">
+            {PORTALS.map((l) => (
+              <Link key={l.label} href={l.href} className={LINK_CLASS}>
+                {l.label}
+              </Link>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn heading="Connect">
+            <a href="tel:+15104054330" className={LINK_CLASS}>
+              (510) 405-4330
+            </a>
+            <Link href="/contact" className={`${LINK_CLASS} font-semibold`}>
+              Contact Us
+            </Link>
+            <a
+              href="https://www.linkedin.com/company/forhemit"
+              target="_blank"
+              rel="noreferrer"
+              className={`${LINK_CLASS} font-semibold`}
+            >
+              LinkedIn
+            </a>
+          </FooterColumn>
+        </div>
+
+        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6">
+          <span className="font-body text-small text-bodytext">
+            © {currentYear} Forhemit PBC. All rights reserved.
+          </span>
+          <span className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/terms" className={LINK_CLASS}>
+              Terms of Use
+            </Link>
+            <Link href="/disclosures" className={LINK_CLASS}>
+              Notes &amp; Disclosures
+            </Link>
+            <Link href="/privacy" className={LINK_CLASS}>
+              Privacy
+            </Link>
+            <Link href="/sitemap" className={LINK_CLASS}>
+              Sitemap
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className={`${LINK_CLASS} cursor-pointer`}
+            >
+              Back to top
+            </button>
+          </span>
+        </div>
+      </div>
+    </footer>
   );
 }

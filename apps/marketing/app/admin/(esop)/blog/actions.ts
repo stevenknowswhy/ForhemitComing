@@ -4,9 +4,14 @@ import { fetchMutation, fetchQuery } from "convex/nextjs";
 import { revalidatePath } from "next/cache";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
+import { getAdminServerSession } from "@/lib/admin-server-auth";
 import { EMPTY_TIPTAP_DOC, titleToSlug } from "./slug";
 
-function adminToken(): string {
+async function requireAdminToken(): Promise<string> {
+  const session = await getAdminServerSession();
+  if (!session.ok) {
+    throw new Error("Unauthorized: Admin session required");
+  }
   const t = process.env.ADMIN_TOKEN;
   if (!t?.length) {
     throw new Error("ADMIN_TOKEN is not set on the server");
@@ -20,7 +25,7 @@ function revalidateBlog() {
 
 export async function loadAdminPosts(): Promise<Doc<"posts">[]> {
   return fetchQuery(api.posts.adminList, {
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
     limit: 200,
   });
 }
@@ -33,7 +38,7 @@ export async function loadAdminPost(
   try {
     return await fetchQuery(api.posts.adminGet, {
       id: trimmed as Id<"posts">,
-      adminToken: adminToken(),
+      adminToken: await requireAdminToken(),
     });
   } catch {
     return null;
@@ -43,7 +48,7 @@ export async function loadAdminPost(
 export async function publishBlogPost(id: Id<"posts">) {
   await fetchMutation(api.posts.publish, {
     id,
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
   });
   revalidateBlog();
 }
@@ -51,7 +56,7 @@ export async function publishBlogPost(id: Id<"posts">) {
 export async function unpublishBlogPost(id: Id<"posts">) {
   await fetchMutation(api.posts.unpublish, {
     id,
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
   });
   revalidateBlog();
 }
@@ -59,7 +64,7 @@ export async function unpublishBlogPost(id: Id<"posts">) {
 export async function deleteBlogPost(id: Id<"posts">) {
   await fetchMutation(api.posts.remove, {
     id,
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
   });
   revalidateBlog();
 }
@@ -89,7 +94,7 @@ export async function createDraftPost(title: string): Promise<string> {
     slug,
     content: EMPTY_TIPTAP_DOC,
     status: "draft",
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
   });
 }
 
@@ -216,7 +221,7 @@ export async function createBlogPost(formData: FormData) {
     resilienceSummary,
     relatedPathways:
       relatedPathways.length > 0 ? relatedPathways : undefined,
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
   });
   revalidateBlog();
 }
@@ -293,7 +298,7 @@ export async function updateBlogPost(formData: FormData) {
     ...(depthLevel !== undefined ? { depthLevel } : {}),
     resilienceSummary,
     relatedPathways,
-    adminToken: adminToken(),
+    adminToken: await requireAdminToken(),
   });
   revalidateBlog();
 }

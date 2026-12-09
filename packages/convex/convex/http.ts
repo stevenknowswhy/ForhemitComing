@@ -5,6 +5,7 @@ import { api, internal } from "./_generated/api";
 // Declare process.env for Convex runtime (Node.js types not in tsconfig)
 declare const process: {
 	env: {
+		ADMIN_TOKEN?: string;
 		RESEND_API_KEY?: string;
 		BOX_WEBHOOK_PRIMARY_KEY?: string;
 		STRIPE_WEBHOOK_SECRET?: string;
@@ -16,11 +17,48 @@ const http = httpRouter();
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
-// CORS wildcard is intentional — draft HTML emails open from file:// origin
+function timingSafeEqual(a: string, b: string): boolean {
+	if (a.length !== b.length) return false;
+	let diff = 0;
+	for (let i = 0; i < a.length; i++) {
+		diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+	}
+	return diff === 0;
+}
+
+function authorizeAdminRequest(
+	request: Request,
+	extraHeaders: Record<string, string> = {},
+): Response | null {
+	const secret = process.env.ADMIN_TOKEN?.trim();
+	if (!secret) {
+		return new Response(
+			JSON.stringify({
+				success: false,
+				error: "Endpoint disabled: ADMIN_TOKEN not configured",
+			}),
+			{ status: 503, headers: { ...extraHeaders, ...JSON_HEADERS } },
+		);
+	}
+	const authHeader = request.headers.get("authorization") ?? "";
+	const bearer = authHeader.toLowerCase().startsWith("bearer ")
+		? authHeader.slice(7).trim()
+		: "";
+	const headerToken = request.headers.get("x-admin-token")?.trim() ?? "";
+	const candidate = bearer || headerToken;
+	if (!candidate || !timingSafeEqual(candidate, secret)) {
+		return new Response(
+			JSON.stringify({ success: false, error: "Unauthorized" }),
+			{ status: 401, headers: { ...extraHeaders, ...JSON_HEADERS } },
+		);
+	}
+	return null;
+}
+
 const CORS_HEADERS = {
 	"Access-Control-Allow-Origin": process.env.CORS_ALLOWED_ORIGINS ?? "https://forhemit.website,https://admin.forhemit.website",
 	"Access-Control-Allow-Methods": "POST, OPTIONS",
-	"Access-Control-Allow-Headers": "Content-Type",
+	"Access-Control-Allow-Headers": "Content-Type, Authorization, x-admin-token",
 };
 
 /**
@@ -42,8 +80,8 @@ http.route({
 /**
  * POST /send-email
  * ───────────────
- * Send an email via Resend from the browser (draft send button).
- * No auth required — called from approved .draft.html files.
+ * Send an email via Resend. Requires Authorization: Bearer <ADMIN_TOKEN>
+ * or x-admin-token header (fail-closed if ADMIN_TOKEN is unset).
  *
  * Body (JSON):
  * {
@@ -57,6 +95,8 @@ http.route({
 	path: "/send-email",
 	method: "POST",
 	handler: httpAction(async (_ctx, request) => {
+		const authErr = authorizeAdminRequest(request, CORS_HEADERS);
+		if (authErr) return authErr;
 		try {
 			const body = await request.json();
 
@@ -274,6 +314,8 @@ http.route({
 	path: "/log-journal-entry",
 	method: "POST",
 	handler: httpAction(async (ctx, request) => {
+		const authErr = authorizeAdminRequest(request);
+		if (authErr) return authErr;
 		try {
 			const body = await request.json();
 

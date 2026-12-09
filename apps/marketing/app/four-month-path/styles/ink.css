@@ -10,22 +10,22 @@
 
 .fmp-page {
   --color-brand: var(--ink-accent-deep);
-  --color-brand-hover: #8a6d35;
+  --color-brand-hover: var(--ink-accent);
   --color-brand-subtle: var(--ink-accent-soft);
-  --color-brand-border: rgba(154, 124, 58, 0.45);
+  --color-brand-border: var(--ds-line-strong);
   --text-primary: var(--ink-ink);
-  --text-secondary: #4d5a52;
-  --text-muted: #6a756d;
+  --text-secondary: var(--ds-body);
+  --text-muted: var(--ds-muted);
   --text-inverse: var(--ink-paper);
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f5ee;
+  --bg-primary: var(--ds-surface);
+  --bg-secondary: var(--ds-paper);
   --bg-tertiary: var(--ink-bg);
-  --bg-card: #ffffff;
-  --border-subtle: rgba(19, 27, 23, 0.12);
-  --border-accent: rgba(19, 27, 23, 0.22);
-  --shadow-medium: 0 16px 40px rgba(19, 27, 23, 0.12);
-  --shadow-soft: 0 8px 24px rgba(19, 27, 23, 0.08);
-  background: #ffffff;
+  --bg-card: var(--ds-surface);
+  --border-subtle: var(--ds-line-light);
+  --border-accent: var(--ds-line);
+  --shadow-medium: 0 16px 40px var(--ds-line-light);
+  --shadow-soft: 0 8px 24px var(--ds-line-light);
+  background: var(--ds-surface);
 }
 
 /* The fixed gradient backdrop belongs to the old theme. */
@@ -40,7 +40,7 @@
   --color-brand: var(--ink-accent);
   --border-subtle: var(--ink-line);
   background:
-    radial-gradient(900px 420px at 85% -10%, rgba(198, 158, 74, 0.16), transparent 60%),
+    radial-gradient(900px 420px at 85% -10%, color-mix(in srgb, var(--ds-gold) 16%, transparent), transparent 60%),
     var(--ink-bg);
   border: none;
   border-radius: 24px;

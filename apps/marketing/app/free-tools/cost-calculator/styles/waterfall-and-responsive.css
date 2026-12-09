@@ -1,0 +1,356 @@
+/* Closing-statement waterfall rows emitted by engine.ts */
+.cost-calc .wsec {
+  margin-top: 1rem;
+  padding: 0.5rem 0 0.375rem;
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--cc-action);
+  border-bottom: 1px solid var(--cc-line);
+}
+
+.cost-calc .wline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.875rem;
+  padding: 0.5rem 0;
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--cc-ink);
+  border-bottom: 1px solid var(--cc-line-light);
+}
+
+.cost-calc .wline span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cost-calc .wline.muted {
+  color: var(--cc-body);
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cost-calc .wline.muted span:first-child {
+  font-weight: 600;
+  color: var(--cc-ink);
+}
+
+.cost-calc .wline.muted span:last-child {
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  color: var(--cc-body);
+}
+
+.cost-calc .wline.sub {
+  font-weight: 600;
+  border-top: 1px solid var(--cc-line-strong);
+  border-bottom: 1px solid var(--cc-line-strong);
+  color: var(--cc-ink);
+}
+
+.cost-calc .vscard {
+  border: 1px solid var(--cc-line);
+  border-radius: var(--radius-token);
+  padding: 1.25rem;
+  background: var(--cc-ground);
+}
+
+.cost-calc .vscard.win {
+  border-color: var(--cc-action);
+  background: var(--cc-surface);
+}
+
+.cost-calc .vscard .vl {
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--cc-action);
+  font-weight: 700;
+}
+
+.cost-calc .vscard .vl-spaced {
+  margin-top: 1.125rem;
+}
+
+.cost-calc .vscard .vb {
+  font-family: var(--cc-font);
+  font-size: var(--text-subhead);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cc-ink);
+  margin: 0.375rem 0 0.25rem;
+  line-height: 1.2;
+}
+
+.cost-calc .vscard p {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--cc-body);
+  margin: 0.5rem 0 0;
+}
+
+.cost-calc .vscard .vs-note-spaced {
+  margin-top: 1rem;
+}
+
+.cost-calc .clock {
+  margin-top: 1.25rem;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  background: var(--cc-band);
+  color: var(--cc-ink);
+  border: 1px solid var(--cc-action);
+  border-radius: var(--radius-token);
+  padding: 1rem 1.125rem;
+}
+
+.cost-calc .clock b {
+  color: var(--cc-ink);
+  font-weight: 600;
+}
+
+.cost-calc .statenote {
+  font-size: var(--text-caption);
+  line-height: 1.55;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-token);
+  background: var(--cc-band);
+  border: 1px solid var(--cc-line);
+  color: var(--cc-ink);
+}
+
+.cost-calc .statenote.warn {
+  background: var(--cc-ground);
+  border: 1px solid var(--cc-error);
+  color: var(--cc-error);
+}
+
+.cost-calc .lead {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--cc-line);
+  padding-top: 1.25rem;
+}
+
+.cost-calc .lead h3 {
+  font-family: var(--cc-font);
+  font-size: var(--text-lede);
+  font-weight: 600;
+  color: var(--cc-ink);
+  margin: 0 0 0.375rem;
+}
+
+.cost-calc .lead p {
+  font-size: var(--text-small);
+  color: var(--cc-body);
+  line-height: 1.6;
+  margin: 0 0 0.875rem;
+}
+
+.cost-calc .small {
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--cc-muted);
+  margin: 1.125rem 0 0;
+}
+
+.cost-calc .small-accent {
+  color: var(--cc-action);
+  font-weight: 600;
+}
+
+.cost-calc .gates {
+  display: flex;
+  position: relative;
+  margin: 1rem 0 0.25rem;
+}
+
+.cost-calc .gates::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--cc-line);
+}
+
+.cost-calc .gate {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cost-calc .gate i {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 0.375rem;
+  border-radius: 50%;
+  background: var(--cc-surface);
+  border: 2px solid var(--cc-line-strong);
+}
+
+.cost-calc .gate.done i {
+  background: var(--cc-action-bg);
+  border-color: var(--cc-action-bg);
+}
+
+.cost-calc .gate.done i::after {
+  content: "\2713";
+  color: var(--cc-on-action);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 22px;
+  display: block;
+  text-align: center;
+}
+
+.cost-calc .gate.now i {
+  border-color: var(--cc-action);
+  box-shadow: 0 0 0 3px var(--cc-band);
+}
+
+.cost-calc .gate span {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cc-muted);
+}
+
+.cost-calc .gate.done span {
+  color: var(--cc-body);
+}
+
+.cost-calc .gate.now span {
+  color: var(--cc-ink);
+  font-weight: 700;
+}
+
+.cost-calc .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cost-calc .chip {
+  font-family: var(--cc-font);
+  font-size: var(--text-caption);
+  border: 1px solid var(--cc-line);
+  background: var(--cc-ground);
+  border-radius: var(--radius-token);
+  padding: 0.375rem 0.6875rem;
+  cursor: pointer;
+  color: var(--cc-body);
+}
+
+.cost-calc .chip:hover {
+  border-color: var(--cc-action);
+}
+
+.cost-calc .chip b {
+  color: var(--cc-action);
+}
+
+/* Data bars: greens-only palette (D28) */
+.cost-calc .relstrip {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.cost-calc .relrow {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: var(--text-caption);
+  color: var(--cc-body);
+}
+
+.cost-calc .relbar {
+  height: 8px;
+  background: var(--cc-band);
+  border-radius: var(--radius-token);
+  overflow: hidden;
+}
+
+.cost-calc .relbar i {
+  display: block;
+  height: 100%;
+  background: var(--cc-action);
+  border-radius: var(--radius-token);
+  width: 0;
+  transition: width 0.7s ease;
+}
+
+.cost-calc .relbar.tan i {
+  background: color-mix(in srgb, var(--cc-action) 65%, var(--cc-ground));
+}
+
+.cost-calc .relbar.sale i {
+  background: var(--cc-muted);
+}
+
+@media (max-width: 640px) {
+  .cost-calc {
+    padding: 2rem 1rem 3.5rem;
+  }
+
+  .cost-calc .card {
+    padding: 1.25rem;
+  }
+
+  .cost-calc .acc-price {
+    font-size: var(--text-copy);
+  }
+
+  .cost-calc .acc-name {
+    font-size: var(--text-copy);
+  }
+
+  .cost-calc .acc-head {
+    padding: 0.875rem;
+  }
+
+  .cost-calc .acc-pad {
+    padding: 0.125rem 0.875rem 1rem;
+  }
+
+  .cost-calc .wline {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .cost-calc .wline span:last-child {
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cost-calc .step.on {
+    animation: none;
+  }
+  .cost-calc .relbar i,
+  .cost-calc .dd-pop,
+  .cost-calc .dd-chev,
+  .cost-calc .dd-backdrop,
+  .cost-calc .acc-body,
+  .cost-calc .acc-chev,
+  .cost-calc .info-tip,
+  .cost-calc .pbar i,
+  .cost-calc .tab,
+  .cost-calc .pill,
+  .cost-calc .btn,
+  .cost-calc .dd-btn {
+    transition: none;
+  }
+}

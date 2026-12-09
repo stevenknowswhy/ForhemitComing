@@ -156,4 +156,18 @@ describe("Daily view blocks (OD-11 D3)", () => {
     expect(screen.getByText("14")).toBeInTheDocument();
     expect(screen.getByText("case.created")).toBeInTheDocument();
   });
+
+  it("NeedsYou surfaces unanswered client portal messages with a direct reply link", () => {
+    const data = sampleData();
+    data.portalMessagesAwaitingReply = [
+      { caseId: "TEST-001", clientName: "Acme Manufacturing", at: "2026-12-08T18:00:00Z" },
+    ];
+    render(<NeedsYou data={data} />);
+
+    expect(screen.getByText("Portal message")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Reply in portal" })).toHaveAttribute(
+      "href",
+      "/admin/messages",
+    );
+  });
 });

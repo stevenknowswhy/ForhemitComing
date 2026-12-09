@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogMetadata } from "@/lib/og";
 import { PrivacyPageClient } from "./PrivacyPageClient";
 
 const title = "Privacy Policy";
@@ -7,12 +8,13 @@ const description =
 
 export const metadata: Metadata = {
   title,
-  alternates: { canonical: "/privacy" },
   description,
-  openGraph: {
+  ...ogMetadata({
+    file: "og-image.png",
     title,
     description,
-  },
+    path: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {

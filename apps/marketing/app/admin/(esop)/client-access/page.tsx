@@ -8,6 +8,7 @@ import { sbGet, supabaseConfigured } from "../../lib/supabase";
 import type { CaseAccessRow } from "../../../portal/lib/types";
 import { listAuthUsers } from "./lib/auth-admin";
 import InviteForm, { type InviteCaseOption } from "./InviteForm";
+import RevokeButton from "./RevokeButton";
 
 export const dynamic = "force-dynamic";
 
@@ -99,7 +100,7 @@ export default async function ClientAccessPage() {
               >
                 <thead>
                   <tr>
-                    {["Viewer", "Case", "Access", "Granted"].map((h) => (
+                    {["Viewer", "Case", "Access", "Granted", "Actions"].map((h) => (
                       <th
                         key={h}
                         style={{
@@ -128,6 +129,13 @@ export default async function ClientAccessPage() {
                           day: "numeric",
                           year: "numeric",
                         })}
+                      </td>
+                      <td style={{ padding: "6px 0" }}>
+                        <RevokeButton
+                          userId={g.user_id}
+                          caseId={g.case_id}
+                          email={g.email}
+                        />
                       </td>
                     </tr>
                   ))}

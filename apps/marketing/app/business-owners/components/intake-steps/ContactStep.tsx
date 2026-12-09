@@ -33,7 +33,7 @@ export function ContactStep({
           <input
             className="ci-field-input"
             type="tel"
-            placeholder="(555) 000-0000"
+            placeholder="Direct phone number"
             value={form.phone || ""}
             onChange={(e) => setField("phone", e.target.value)}
           />

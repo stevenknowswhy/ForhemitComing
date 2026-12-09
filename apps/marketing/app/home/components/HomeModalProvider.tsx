@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
@@ -86,14 +87,19 @@ export function HomeModalProvider({ children }: { children: ReactNode }) {
     setShowEmailInput(early);
   }, []);
 
-  const openTwoMinuteCheck = () => setShowTwoMinuteCheck(true);
-  const openIntake = (role: IntakeRole) => {
+  const openTwoMinuteCheck = useCallback(() => setShowTwoMinuteCheck(true), []);
+  const openIntake = useCallback((role: IntakeRole) => {
     setClassificationRole(role);
     setShowClassificationIntake(true);
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({ openTwoMinuteCheck, openIntake }),
+    [openTwoMinuteCheck, openIntake],
+  );
 
   return (
-    <HomeModalsContext.Provider value={{ openTwoMinuteCheck, openIntake }}>
+    <HomeModalsContext.Provider value={contextValue}>
       <Suspense fallback={null}>
         <HomeModalParamsBridge onParams={applyParams} />
       </Suspense>

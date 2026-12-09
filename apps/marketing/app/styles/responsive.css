@@ -30,41 +30,45 @@
   gap: 16px;
 }
 
-/* Input fields - mobile optimized */
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="number"],
-input[type="date"],
-.esop-input,
-.h2h-input,
-.term-form-input,
-.di-input,
-.lqa-input,
-.pkg-input {
-  width: 100%;
-  min-height: 44px; /* Touch target size */
-  font-size: 16px; /* Prevent iOS zoom on focus */
-  padding: 12px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  background: var(--bg-input);
-  color: var(--text-primary);
-}
+/* Input fields - mobile optimized. Layered with the other legacy
+   element rules (order declared in app/globals.css) so design-system
+   components size and style their own inputs and buttons. */
+@layer legacy {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  .esop-input,
+  .h2h-input,
+  .term-form-input,
+  .di-input,
+  .lqa-input,
+  .pkg-input {
+    width: 100%;
+    min-height: 44px; /* Touch target size */
+    font-size: 16px; /* Prevent iOS zoom on focus */
+    padding: 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+  }
 
-/* Touch target enforcement for all interactive elements */
-button,
-[role="button"],
-.btn-primary,
-.btn-secondary,
-.btn-ghost,
-.esop-stage-btn,
-.h2h-tab,
-.term-tab,
-.lqa-btn {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 12px 16px;
+  /* Touch target enforcement for all interactive elements */
+  button,
+  [role="button"],
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .esop-stage-btn,
+  .h2h-tab,
+  .term-tab,
+  .lqa-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 16px;
+  }
 }
 
 /* Table handling for mobile */

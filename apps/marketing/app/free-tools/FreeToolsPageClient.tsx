@@ -1,9 +1,5 @@
 "use client";
 
-import { useGlobalScrollReveal } from "@forhemit/shared/hooks/useIntersectionObserver";
-import "../about/about-page.css";
-import "./free-tools.css";
-
 import {
   HeroSection,
   ToolGroupsSection,
@@ -12,18 +8,17 @@ import {
 } from "./_components/sections";
 
 export function FreeToolsPageClient() {
-  useGlobalScrollReveal();
-
   return (
-    <div className="about-wrapper">
-      <div className="about-background"></div>
-
-      <main id="main" tabIndex={-1} className="about-main">
-        <HeroSection />
-        <ToolGroupsSection />
-        <UpcomingSection />
-        <CTASection />
-      </main>
-    </div>
+    <main
+      id="main"
+      tabIndex={-1}
+      data-module="free-tools"
+      className="bg-ground font-body text-dsink"
+    >
+      <HeroSection />
+      <ToolGroupsSection />
+      <UpcomingSection />
+      <CTASection />
+    </main>
   );
 }

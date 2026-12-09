@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 
+const title = "What Is an ESOP?";
+const description =
+  "By the end of this page you will be able to say, in one sentence, what an ESOP is — and explain how the shares actually get to employees.";
+
 export const metadata: Metadata = {
-  title: "What Is an ESOP?",
-  alternates: { canonical: "/education/what-is-an-esop" },
-  description:
-    "By the end of this page you will be able to say, in one sentence, what an ESOP is — and explain how the shares actually get to employees.",
-  openGraph: {
-    title: "What Is an ESOP?",
-    description:
-      "By the end of this page you will be able to say, in one sentence, what an ESOP is — and explain how the shares actually get to employees.",
-  },
+  title,
+  description,
+  ...ogMetadata({
+    file: "og-image.png",
+    title,
+    description,
+    path: "/education/what-is-an-esop",
+  }),
 };
 
 /**
@@ -36,7 +40,7 @@ export default function WhatIsAnEsopPage() {
 
           <div className="edu-strip">
             <div className="edu-strip-col">
-              <h3>An ESOP IS</h3>
+              <h2>An ESOP IS</h2>
               <ul>
                 <li>
                   a retirement plan that holds company stock in a trust, in individual accounts
@@ -46,7 +50,7 @@ export default function WhatIsAnEsopPage() {
               </ul>
             </div>
             <div className="edu-strip-col edu-strip-not">
-              <h3>An ESOP is NOT</h3>
+              <h2>An ESOP is NOT</h2>
               <ul>
                 <li>
                   a stock-option plan, and not a profit-sharing plan with a new name. The

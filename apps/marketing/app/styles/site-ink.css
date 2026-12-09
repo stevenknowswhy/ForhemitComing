@@ -35,7 +35,7 @@
 }
 
 .site-ink {
-  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-body);
   background: var(--ink-bg);
   color: var(--ink-paper);
   line-height: 1.5;
@@ -52,7 +52,7 @@
 .site-ink h2,
 .site-ink h3,
 .site-ink h4 {
-  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-body);
   color: var(--ink-text);
 }
 .site-ink .ink-dark h1,

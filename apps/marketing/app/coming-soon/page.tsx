@@ -5,13 +5,19 @@ import "../styles/home-page.css";
 import "./coming-soon.css";
 import { ComingSoonGate } from "./ComingSoonGate";
 
-export const metadata: Metadata = ogMetadata({
-  file: "og-coming-soon.png",
+const description =
+  "Forhemit, a Public Benefit Corporation — 100% employee ownership succession for founder-led businesses.";
+
+export const metadata: Metadata = {
   title: "Coming Soon",
-  description:
-    "Forhemit, a Public Benefit Corporation — 100% employee ownership succession for founder-led businesses.",
-  path: "/coming-soon",
-});
+  description,
+  ...ogMetadata({
+    file: "og-coming-soon.png",
+    title: "Coming Soon",
+    description,
+    path: "/coming-soon",
+  }),
+};
 
 function ComingSoonFallback() {
   return (

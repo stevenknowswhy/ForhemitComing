@@ -6,7 +6,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import "../../payment/payment.css";
 
 export const metadata: Metadata = {
-  title: "Complete your payment | Forhemit",
+  title: "Complete your payment",
   description: "The payment step for an approved Self Guided Transition Service application.",
   robots: { index: false, follow: false },
 };
@@ -41,7 +41,7 @@ export default async function PayPage({
     redirect(result.url);
   }
   if (result.status === "paid") {
-    redirect(`/payment/success?payment=${paymentId}`);
+    redirect(`/payment/success?payment=${encodeURIComponent(paymentId)}`);
   }
 
   return (
