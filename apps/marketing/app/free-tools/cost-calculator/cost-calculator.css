@@ -1,6 +1,6 @@
 /* Cost calculator styles — scoped under .cost-calc and split into
    focused modules to stay well under the 800-line source-file limit.
    All colour, font, and radius values map strictly to v3 --ds-* tokens. */
-@import "./styles/base.css";
-@import "./styles/wizard.css";
-@import "./styles/results.css";
+@import "./styles/base-and-inputs.css";
+@import "./styles/results-and-comparison.css";
+@import "./styles/waterfall-and-responsive.css";
