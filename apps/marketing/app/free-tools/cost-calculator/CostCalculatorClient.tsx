@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { AssessmentCta } from "../../home/components/AssessmentCta";
 import {
   DEFAULT_ANSWERS,
@@ -15,6 +15,8 @@ import {
 import "./cost-calculator.css";
 
 const GATE_NAMES = ["Value & profit", "People", "Structure", "State", "Basis"];
+
+const TAB_KEYS: readonly ("us" | "trad" | "sale")[] = ["us", "trad", "sale"];
 
 const EBITDA_OPTIONS = [
   { v: 0, label: "not yet profitable", text: "Not profitable yet" },
@@ -88,6 +90,7 @@ function Dropdown({ value, options, ariaLabel, sheetTitle, onPick }: DDProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
+  const listboxId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +99,7 @@ function Dropdown({ value, options, ariaLabel, sheetTitle, onPick }: DDProps) {
     };
     document.addEventListener("click", onDoc);
     return () => document.removeEventListener("click", onDoc);
-  }, [open ]);
+  }, [open]);
 
   const selIdx = Math.max(0, options.findIndex((o) => o.v === value));
 
@@ -127,18 +130,30 @@ function Dropdown({ value, options, ariaLabel, sheetTitle, onPick }: DDProps) {
     }
   };
 
+  const activeOptId = open ? `${listboxId}-opt-${active}` : undefined;
+
   return (
     <div className={`dd${open ? " open" : ""}`} ref={ref}>
-      <button type="button" className="dd-btn" aria-haspopup="listbox" aria-expanded={open} onClick={() => (open ? setOpen(false) : openDD())} onKeyDown={onKey}>
+      <button
+        type="button"
+        className="dd-btn"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listboxId}
+        aria-activedescendant={activeOptId}
+        onClick={() => (open ? setOpen(false) : openDD())}
+        onKeyDown={onKey}
+      >
         <span className="dd-val">{options[selIdx]?.text}</span>
         <Chevron />
       </button>
       <div className="dd-backdrop" onClick={() => setOpen(false)} />
-      <div className="dd-pop" role="listbox" aria-label={ariaLabel}>
+      <div id={listboxId} className="dd-pop" role="listbox" aria-label={ariaLabel}>
         <div className="dd-sheet-title">{sheetTitle}</div>
         {options.map((o, i) => (
           <div
             key={o.v + o.label}
+            id={`${listboxId}-opt-${i}`}
             className={`dd-opt${i === selIdx ? " sel" : ""}${i === active ? " act" : ""}`}
             role="option"
             aria-selected={i === selIdx}
@@ -191,6 +206,11 @@ export function CostCalculatorClient() {
   const [openAcc, setOpenAcc] = useState<Record<string, boolean>>({ a1us: true, a2us: true });
   const [tab, setTab] = useState<"us" | "trad" | "sale">("us");
   const [infoOn, setInfoOn] = useState(false);
+  const tabRefs = useRef<Record<"us" | "trad" | "sale", HTMLButtonElement | null>>({
+    us: null,
+    trad: null,
+    sale: null,
+  });
 
   const R = useMemo(() => computeAll(A), [A]);
   const capNote = capNoteText(A);
@@ -215,6 +235,21 @@ export function CostCalculatorClient() {
   const finish = () => {
     setShowResults(true);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, current: "us" | "trad" | "sale") => {
+    const idx = TAB_KEYS.indexOf(current);
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % TAB_KEYS.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + TAB_KEYS.length) % TAB_KEYS.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = TAB_KEYS.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const nextKey = TAB_KEYS[nextIdx];
+      setTab(nextKey);
+      tabRefs.current[nextKey]?.focus();
+    }
   };
 
   return (
@@ -258,7 +293,7 @@ export function CostCalculatorClient() {
                 aria-label="Estimated company value"
                 onChange={(e) => patch({ value: +e.target.value })}
               />
-              <div className="q" style={{ fontSize: 19, marginTop: 24 }}>And your annual profit (EBITDA)?</div>
+              <div className="q q-sub">And your annual profit (EBITDA)?</div>
               <p className="qh">Profit before interest, tax, depreciation and amortisation, adjusted for one-offs and above-market owner pay. Pick the closest band — we use the middle of it.</p>
               <Dropdown
                 value={String(band.v)}
@@ -275,7 +310,7 @@ export function CostCalculatorClient() {
                 type="number" min={0} step={10000} inputMode="numeric" value={exactText}
                 placeholder="Or type your exact EBITDA — e.g. 1750000 (optional)"
                 aria-label="Exact EBITDA (optional)"
-                style={{ width: "100%", marginTop: 10, padding: "13px 14px", border: "1.5px solid var(--line)", borderRadius: 12, fontSize: 15, background: "#fff", color: "var(--ink)" }}
+                className="exact-input"
                 onChange={(e) => {
                   setExactText(e.target.value);
                   const v = parseFloat(e.target.value);
@@ -283,15 +318,15 @@ export function CostCalculatorClient() {
                   else patch({ ebitdaExact: false, ebitda: band.v, ebitdaLabel: band.label });
                 }}
               />
-              <div className="frontstats" style={{ marginTop: 20 }}>
+              <div className="frontstats">
                 <div className="frow">
                   <span>Your selling multiple</span>
                   <b><span className="big">{multLiveText(A)}</span></b>
                 </div>
               </div>
-              {capNote && <p className="qh" style={{ marginTop: 8, color: "var(--brass-d)", fontWeight: 600 }}>{capNote}</p>}
-              <p className="qh" style={{ marginTop: 8 }}>Live — it moves as you drag the slider. Typical multiples rise with size (about 5× under $5M in value to 9× above $25M) and shift by industry, below. Above the typical range you&rsquo;ll see a warning — never a block.</p>
-              <div className="q" style={{ fontSize: 19, marginTop: 24 }}>What industry are you in?</div>
+              {capNote && <p className="qh qh-warn">{capNote}</p>}
+              <p className="qh qh-tight">Live — it moves as you drag the slider. Typical multiples rise with size (about 5× under $5M in value to 9× above $25M) and shift by industry, below. Above the typical range you&rsquo;ll see a warning — never a block.</p>
+              <div className="q q-sub">What industry are you in?</div>
               <p className="qh">Multiples are sector-driven, so this adjusts the typical range (GF Data sector multiples). General is the all-industry average.</p>
               <div className="pills">
                 {IND_OPTIONS.map((o) => (
@@ -335,7 +370,7 @@ export function CostCalculatorClient() {
               </div>
               {A.entity === "C" && (
                 <div>
-                  <div className="q" style={{ fontSize: 19, marginTop: 24 }}>Planning to use &sect;1042?</div>
+                  <div className="q q-sub">Planning to use &sect;1042?</div>
                   <p className="qh">C-corps selling to an ESOP can defer the federal tax by reinvesting the proceeds in qualified replacement property. State treatment varies — most states follow the federal deferral and a few don&rsquo;t; the next step shows yours.</p>
                   <div className="pills two">
                     <button type="button" className={`pill${A.s1042 ? " sel" : ""}`} onClick={() => patch({ s1042: true })}>
@@ -368,7 +403,7 @@ export function CostCalculatorClient() {
               {sNote && <p className={`statenote${sNote.warn ? " warn" : ""}`}>{sNote.text}</p>}
               {A.state === "Mississippi" && (
                 <div>
-                  <div className="q" style={{ fontSize: 16.5, marginTop: 20 }}>Is the company incorporated in Mississippi?</div>
+                  <div className="q q-sm">Is the company incorporated in Mississippi?</div>
                   <p className="qh">Mississippi excludes all gain on Mississippi-corporation stock held over a year — if that&rsquo;s you, there is no Mississippi tax on the sale at all.</p>
                   <div className="pills two">
                     <button type="button" className={`pill${A.msCorp ? " sel" : ""}`} onClick={() => patch({ msCorp: true })}>Yes — a Mississippi corporation</button>
@@ -402,21 +437,30 @@ export function CostCalculatorClient() {
       )}
 
       {showResults && (
-        <div id="results" style={{ display: "block" }}>
+        <div id="results">
           <div className="card">
             <h2>Your three estimates</h2>
             <p className="sub">{R.sumLine}</p>
             <div className={`info${infoOn ? " on" : ""}`}>
-              <button type="button" className="info-btn" aria-label="About these estimates and sources" onClick={() => setInfoOn((v) => !v)}>
-                <span className="info-ico">i</span>About these estimates &amp; sources
+              <button
+                type="button"
+                className="info-btn"
+                aria-expanded={infoOn}
+                aria-label="About these estimates and sources"
+                onClick={() => setInfoOn((v) => !v)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setInfoOn(false);
+                }}
+              >
+                <span className="info-ico" aria-hidden="true">i</span>About these estimates &amp; sources
               </button>
               <div className="info-tip">{METHODOLOGY}</div>
             </div>
-            <div className="navrow" style={{ marginTop: 10 }}>
+            <div className="navrow navrow-tight">
               <button type="button" className="btn ghost" onClick={() => { setShowResults(false); goStep(1); }}>Edit answers</button>
             </div>
 
-            <p className="small" style={{ color: "var(--brass-d)", fontWeight: 600 }}>All five gates clear — your exit snapshot is complete, and every figure below is built from your answers.</p>
+            <p className="small small-accent">All five gates clear — your exit snapshot is complete, and every figure below is built from your answers.</p>
             <div className={`track ${R.trackTone}`} dangerouslySetInnerHTML={{ __html: R.trackHtml }} />
 
             <div className="track warn">
@@ -428,7 +472,7 @@ export function CostCalculatorClient() {
             {R.buyerWins && <div className="track good" dangerouslySetInnerHTML={{ __html: R.buyerWins }} />}
 
             <div className="pc-sec">
-              <div className="pc-h" style={{ fontSize: 17 }}>Buyer / PE scenario</div>
+              <div className="pc-h pc-h-sm">Buyer / PE scenario</div>
               <p className="pc-hsub">What an outside buyer pays over fair market value depends on who shows up. Pick the buyer to model on the Buyer / PE path — the statements update.</p>
               <div className="pills">
                 {PREM_OPTIONS.map((o) => (
@@ -516,27 +560,66 @@ export function CostCalculatorClient() {
               </div>
             </div>
 
-            <div className="tabs">
-              <button type="button" className={`tab${tab === "us" ? " sel" : ""}`} onClick={() => setTab("us")}>Us<small>Forhemit ESOP</small></button>
-              <button type="button" className={`tab${tab === "trad" ? " sel" : ""}`} onClick={() => setTab("trad")}>Traditional ESOP<small>The usual firms</small></button>
-              <button type="button" className={`tab${tab === "sale" ? " sel" : ""}`} onClick={() => setTab("sale")}>Buyer / PE Firm<small>Individual or fund</small></button>
+            <div className="tabs" role="tablist" aria-label="Comparison closing statements">
+              <button
+                ref={(el) => { tabRefs.current.us = el; }}
+                type="button"
+                role="tab"
+                id="calc-tab-us"
+                aria-selected={tab === "us"}
+                aria-controls="calc-panel-us"
+                tabIndex={tab === "us" ? 0 : -1}
+                className={`tab${tab === "us" ? " sel" : ""}`}
+                onClick={() => setTab("us")}
+                onKeyDown={(e) => onTabKeyDown(e, "us")}
+              >
+                Us<small>Forhemit ESOP</small>
+              </button>
+              <button
+                ref={(el) => { tabRefs.current.trad = el; }}
+                type="button"
+                role="tab"
+                id="calc-tab-trad"
+                aria-selected={tab === "trad"}
+                aria-controls="calc-panel-trad"
+                tabIndex={tab === "trad" ? 0 : -1}
+                className={`tab${tab === "trad" ? " sel" : ""}`}
+                onClick={() => setTab("trad")}
+                onKeyDown={(e) => onTabKeyDown(e, "trad")}
+              >
+                Traditional ESOP<small>The usual firms</small>
+              </button>
+              <button
+                ref={(el) => { tabRefs.current.sale = el; }}
+                type="button"
+                role="tab"
+                id="calc-tab-sale"
+                aria-selected={tab === "sale"}
+                aria-controls="calc-panel-sale"
+                tabIndex={tab === "sale" ? 0 : -1}
+                className={`tab${tab === "sale" ? " sel" : ""}`}
+                onClick={() => setTab("sale")}
+                onKeyDown={(e) => onTabKeyDown(e, "sale")}
+              >
+                Buyer / PE Firm<small>Individual or fund</small>
+              </button>
             </div>
 
             {tab === "us" && (
-              <div className="panel on">
+              <div id="calc-panel-us" role="tabpanel" aria-labelledby="calc-tab-us" className="panel on">
                 <div className="vscard win">
                   <div className="vl">Sell to your employees — through Forhemit</div>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.us.walkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Cash in your bank at closing — before tax</div>
+                  <div className="vl vl-spaced">Cash in your bank at closing — before tax</div>
                   <div className="vb">{R.us.netText}</div>
                   <p>{R.us.netNote}</p>
                   <p><b>About that note:</b> it is subordinated to the bank loan and unsecured, and it is paid out of the company&rsquo;s future cash flow — if the company stumbles, the note waits. It is real value, but it is not cash, and it is not guaranteed.</p>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.us.taxWalkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Cash after estimated tax — at closing</div>
+                  <div className="vl vl-spaced">Cash after estimated tax — at closing</div>
                   <div className="vb">{R.us.afterText}</div>
                   <p>{R.us.taxNote}</p>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.us.noteWalkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Total you receive — closing cash + the note, after tax</div>
+                  <div className="vl vl-spaced">Total you receive — closing cash + the note, after tax</div>
                   <div className="vb">{R.us.totalText}</div>
                   <p>{R.us.totalNote}</p>
                   <div className="clock" dangerouslySetInnerHTML={{ __html: R.clockHtml }} />
@@ -545,41 +628,41 @@ export function CostCalculatorClient() {
             )}
 
             {tab === "trad" && (
-              <div className="panel on">
+              <div id="calc-panel-trad" role="tabpanel" aria-labelledby="calc-tab-trad" className="panel on">
                 <div className="vscard">
                   <div className="vl">Sell to your employees — a traditional ESOP</div>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.trad.walkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Cash in your bank at closing — before tax</div>
+                  <div className="vl vl-spaced">Cash in your bank at closing — before tax</div>
                   <div className="vb">{R.trad.netText}</div>
                   <p>{R.trad.netNote}</p>
                   <p><b>About that note:</b> it is subordinated to the bank loan and unsecured, and it is paid out of the company&rsquo;s future cash flow — if the company stumbles, the note waits. It is real value, but it is not cash, and it is not guaranteed.</p>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.trad.taxWalkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Cash after estimated tax — at closing</div>
+                  <div className="vl vl-spaced">Cash after estimated tax — at closing</div>
                   <div className="vb">{R.trad.afterText}</div>
                   <p>{R.trad.taxNote}</p>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.trad.noteWalkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Total you receive — closing cash + the note, after tax</div>
+                  <div className="vl vl-spaced">Total you receive — closing cash + the note, after tax</div>
                   <div className="vb">{R.trad.totalText}</div>
                   <p>{R.trad.totalNote}</p>
-                  <p style={{ marginTop: 14 }}><b>The traditional route:</b> the same ESOP structure and the same tax treatment — what differs is how the deal is run. No traditional firm publishes its fee or a timeline; engagements are priced by negotiation and typically run 6–12 months, and there is no milestone guarantee. The cost of running the deal is uncapped — every fee is negotiated and none is published — and because the company pays those costs out of the same financing package, they compete with the cash that reaches you.</p>
+                  <p className="vs-note-spaced"><b>The traditional route:</b> the same ESOP structure and the same tax treatment — what differs is how the deal is run. No traditional firm publishes its fee or a timeline; engagements are priced by negotiation and typically run 6–12 months, and there is no milestone guarantee. The cost of running the deal is uncapped — every fee is negotiated and none is published — and because the company pays those costs out of the same financing package, they compete with the cash that reaches you.</p>
                 </div>
               </div>
             )}
 
             {tab === "sale" && (
-              <div className="panel on">
+              <div id="calc-panel-sale" role="tabpanel" aria-labelledby="calc-tab-sale" className="panel on">
                 <div className="vscard">
                   <div className="vl">Sell to an individual buyer or a PE firm</div>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.sale.walkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Cash in your bank at closing — before tax</div>
+                  <div className="vl vl-spaced">Cash in your bank at closing — before tax</div>
                   <div className="vb">{R.sale.netText}</div>
                   <p>{R.sale.saleNote}</p>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.sale.taxWalkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Cash after estimated tax — at closing</div>
+                  <div className="vl vl-spaced">Cash after estimated tax — at closing</div>
                   <div className="vb">{R.sale.afterText}</div>
                   <p>{R.sale.taxNote}</p>
                   <div className="walk" dangerouslySetInnerHTML={{ __html: R.sale.escWalkHtml }} />
-                  <div className="vl" style={{ marginTop: 14 }}>Total you receive — closing cash + the escrow, after tax</div>
+                  <div className="vl vl-spaced">Total you receive — closing cash + the escrow, after tax</div>
                   <div className="vb">{R.sale.totalText}</div>
                   <p>{R.sale.totalNote}</p>
                 </div>

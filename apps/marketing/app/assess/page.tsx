@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogMetadata } from "@/lib/og";
 import { AssessPageClient } from "./AssessPageClient";
 
 const title = "AI Feasibility Assessment (15–20 min)";
@@ -8,11 +9,12 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/assess" },
-  openGraph: {
+  ...ogMetadata({
+    file: "og-image.png",
     title,
     description,
-  },
+    path: "/assess",
+  }),
 };
 
 export default function AssessPage() {
