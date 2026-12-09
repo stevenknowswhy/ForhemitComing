@@ -23,10 +23,24 @@ async function notifyAdminNewPortalMessage(params: {
     return;
   }
 
-  const to =
+  // Recipients (ruled by Stefano 2026-12-09): the configured agent
+  // address PLUS Stefano and Muse's mailbox on every alert, so all
+  // three keep a record of the conversation — Muse can answer at once
+  // when the answer is certain, or flag the thread for Stefano when it
+  // is his to answer. Before this, the alert went only to
+  // agent@email.forhemit.com, a mailbox nobody reads, so delivered
+  // alerts were effectively invisible.
+  const primary =
     process.env.AGENT_EMAIL?.trim() ||
     process.env.GMAIL_FORWARD_TARGET?.trim() ||
     "contact@forhemit.com";
+  const to = [
+    ...new Set([
+      primary,
+      "stefano.stokes@forhemit.com",
+      "ah-yeon-94103@muse.ai",
+    ]),
+  ];
 
   try {
     const res = await fetch(RESEND_API_URL, {
@@ -42,7 +56,7 @@ async function notifyAdminNewPortalMessage(params: {
         // forhemit.com", captured live 2026-12-09). Keep this From on the
         // subdomain unless the key is replaced with a root-domain one.
         from: "Forhemit Portal <deals@email.forhemit.com>",
-        to: [to],
+        to,
         subject: `New client portal message — Case ${params.caseId}`,
         text: [
           `A client posted a new message in the Forhemit portal for case ${params.caseId}.`,
@@ -65,14 +79,14 @@ async function notifyAdminNewPortalMessage(params: {
       // anywhere recorded why.)
       const detail = await res.text().catch(() => "");
       console.error(
-        `[portal-messages] alert send failed: Resend HTTP ${res.status} for case ${params.caseId} to ${to}: ${detail.slice(0, 500)}`
+        `[portal-messages] alert send failed: Resend HTTP ${res.status} for case ${params.caseId} to ${to.join(", ")}: ${detail.slice(0, 500)}`
       );
     }
   } catch (err) {
     // Fire-and-forget: never fail the client's saved message if email
     // fails — but log it, so the failure is diagnosable after the fact.
     console.error(
-      `[portal-messages] alert send threw for case ${params.caseId} to ${to}:`,
+      `[portal-messages] alert send threw for case ${params.caseId} to ${to.join(", ")}:`,
       err
     );
   }
