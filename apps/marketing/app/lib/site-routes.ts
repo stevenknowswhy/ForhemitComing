@@ -43,7 +43,7 @@ export const SITE_ROUTE_GROUPS: SiteRouteGroup[] = [
     routes: [
       { path: "/pricing", label: "Pricing" },
       { path: "/pricing/one-pager", label: "Pricing one-pager" },
-      { path: "/assess", label: "The 2-Minute Check" },
+      { path: "/assess", label: "AI Feasibility Assessment" },
       { path: "/free-tools", label: "Free tools" },
       { path: "/free-tools/cost-calculator", label: "Cost calculator" },
     ],

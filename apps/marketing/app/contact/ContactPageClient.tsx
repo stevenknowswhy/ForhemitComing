@@ -20,8 +20,8 @@ export function ContactPageClient() {
         <p className="contact-page-intro">
           The free assessment is five yes-or-no questions — the same screen we
           apply to every business — followed by your contact details. It takes
-          about two minutes. Your answers are confidential, saved for review by
-          Stefano Stokes, and never shared.
+          about two minutes. Your answers are confidential, reviewed by our team
+          at Forhemit, and never shared.
         </p>
         <button
           type="button"

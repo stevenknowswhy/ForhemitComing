@@ -8,13 +8,11 @@ export function FitSection() {
 
         <div className="fit-grid">
           <div className="fit-column good-fit" data-animate="slide-right">
-            <h3>The person you are trusting with your client</h3>
+            <h3>The firm you are trusting with your client</h3>
             <p>
-              Stefano Stokes — Founder &amp; CEO. I&apos;m the person you speak with first, the
-              person who leads your client&apos;s transition, and the person accountable for
-              coordinating the work through closing and handover. Forhemit has one principal.
-              You work directly with me, supported by independent specialists where the
-              transaction requires them.
+              Founded by Stefano Stokes (Founder &amp; CEO), Forhemit provides one dedicated lead
+              to coordinate your client&apos;s transition through closing and handover, supported by
+              independent specialists where the transaction requires them.
             </p>
           </div>
 
