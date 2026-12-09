@@ -22,8 +22,13 @@ export function LoginForm() {
     }
 
     setStatus("sending");
+    // Supabase's user lookup is case-sensitive on the address as typed,
+    // while accounts are stored lowercased (the invite action lowercases
+    // too) — normalize here or "Stefano.Stokes@…" is rejected as if the
+    // user did not exist (found live 2026-12-09).
+    const normalizedEmail = email.trim().toLowerCase();
     const { error: otpError } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
+      email: normalizedEmail,
       options: {
         // Invite-only: this form never creates an account. Accounts are
         // created by Forhemit's invite action (Phase 2 Step 8), and
@@ -46,7 +51,8 @@ export function LoginForm() {
     return (
       <p className="text-sm leading-relaxed text-dsink" role="status">
         Check your email — we&rsquo;ve sent a sign-in link to{" "}
-        <strong>{email.trim()}</strong>. The link expires in 60 minutes.
+        <strong>{email.trim().toLowerCase()}</strong>. The link expires in
+        60 minutes.
       </p>
     );
   }
