@@ -78,7 +78,14 @@ export async function inviteAuthUser(email: string): Promise<AuthAdminUser> {
   return parse<AuthAdminUser>("invite", res);
 }
 
-/** Merge app_metadata (never clobbers unrelated keys) and set the role. */
+/**
+ * Merge app_metadata (never clobbers unrelated keys), set the role, and mark
+ * email_confirm = true. With public sign-ups disabled, an invited user whose
+ * email_confirmed_at is still null gets 422 signup_disabled if they request a
+ * magic link from /login before clicking their initial invite email. Confirming
+ * here lets both the invite link and /login (shouldCreateUser: false) work
+ * while keeping non-invited addresses blocked.
+ */
 export async function setUserAppRole(
   user: AuthAdminUser,
   role: "client"
@@ -88,6 +95,7 @@ export async function setUserAppRole(
     method: "PUT",
     headers: headers(key),
     body: JSON.stringify({
+      email_confirm: true,
       app_metadata: { ...(user.app_metadata ?? {}), role },
     }),
     cache: "no-store",
