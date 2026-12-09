@@ -36,7 +36,12 @@ async function notifyAdminNewPortalMessage(params: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Forhemit Portal <deals@forhemit.com>",
+        // The production RESEND_API_KEY is authorized to send from
+        // email.forhemit.com only — sending from the root domain earned a
+        // Resend 403 ("This API key is not authorized to send emails from
+        // forhemit.com", captured live 2026-12-09). Keep this From on the
+        // subdomain unless the key is replaced with a root-domain one.
+        from: "Forhemit Portal <deals@email.forhemit.com>",
         to: [to],
         subject: `New client portal message — Case ${params.caseId}`,
         text: [
