@@ -21,12 +21,12 @@
     color: #1f2937 !important;
   }
 
-  /* Reset any dark theme backgrounds */
-  [class*="bg-"],
-  [class*="dark"],
-  [class*="glass"] {
+  /* Reset legacy dark theme backgrounds while preserving v3 token buttons */
+  [class*="dark"]:not([data-module]):not([data-module] *):not(.op-sheet):not(.op-sheet *),
+  [class*="glass"]:not([data-module]):not([data-module] *):not(.op-sheet):not(.op-sheet *) {
     background: #ffffff !important;
     background-color: #ffffff !important;
+    color: #1f2937 !important;
   }
 
   /* Page break controls - prevents table/section splitting */
@@ -111,10 +111,9 @@
     font-weight: 600 !important;
   }
 
-  /* Ensure proper margins */
+  /* Ensure proper margins without forcing A4 on US Letter printers */
   @page {
-    margin: 20mm;
-    size: A4;
+    margin: 14mm;
   }
 
   /* Header/footer for printed pages */
@@ -136,8 +135,10 @@
     break-inside: avoid !important;
   }
 
-  /* Links - show URL for print */
-  a[href]:after {
+  /* External links in legacy templates only — never duplicate relative URLs
+     or corrupt v3 modules / the pricing one-pager print line. */
+  .document-container a[href^="http"]:after,
+  .form-container a[href^="http"]:after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
     color: #6b7280;

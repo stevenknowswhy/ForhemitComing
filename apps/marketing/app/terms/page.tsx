@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogMetadata } from "@/lib/og";
 import { TermsPageClient } from "./TermsPageClient";
 
 const title = "Terms of Use";
@@ -7,12 +8,13 @@ const description =
 
 export const metadata: Metadata = {
   title,
-  alternates: { canonical: "/terms" },
   description,
-  openGraph: {
+  ...ogMetadata({
+    file: "og-image.png",
     title,
     description,
-  },
+    path: "/terms",
+  }),
 };
 
 export default function TermsPage() {
