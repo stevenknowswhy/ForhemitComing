@@ -15,11 +15,10 @@ export function BrokersFinalCtaSection() {
           Who you are trusting
         </h2>
         <p className="fmp-section-lead">
-          <strong>The person you are trusting with your client.</strong> Stefano Stokes —
-          Founder &amp; CEO. I&apos;m the person you speak with first, the person who leads your
-          client&apos;s transition, and the person accountable for coordinating the work through
-          closing and handover. Forhemit has one principal. You work directly with me, supported
-          by independent specialists where the transaction requires them.
+          <strong>The firm you are trusting with your client.</strong> Founded by Stefano Stokes
+          (Founder &amp; CEO), Forhemit provides one dedicated lead to coordinate your
+          client&apos;s transition through closing and handover, supported by independent
+          specialists where the transaction requires them.
         </p>
         <p className="fmp-section-lead">
           Forhemit is a California Public Benefit Corporation, based in San Francisco and working

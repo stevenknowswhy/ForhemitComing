@@ -153,8 +153,7 @@ export function BeyondBalanceSheetPageClient() {
               </Link>
               <p className="closer-sub" style={{ marginTop: "2rem" }}>
                 Stefano Stokes is the Founder &amp; CEO of Forhemit, an
-                employee-ownership succession firm in San Francisco. He leads
-                every engagement personally.{" "}
+                employee-ownership succession firm in San Francisco.{" "}
                 <Link href="/about">More about Stefano and Forhemit →</Link>
               </p>
             </div>

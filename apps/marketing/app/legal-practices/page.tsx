@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogMetadata } from "@/lib/og";
 import { LegalPracticesClient } from "./LegalPracticesClient";
 
-const title = "For Attorneys | Forhemit";
+const title = "For Attorneys — Forhemit";
 const description =
   "For attorneys: raise employee ownership before a broker or buyer sets the terms. How Forhemit works with the attorney who makes the introduction.";
 

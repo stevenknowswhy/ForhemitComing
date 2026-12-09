@@ -48,8 +48,8 @@ const baseUrl = env.NEXT_PUBLIC_SITE_URL ?? 'https://www.forhemit.com';
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Forhemit | 100% Employee Ownership Succession for Founder-Led Businesses',
-    template: '%s | Forhemit',
+    default: 'Forhemit — 100% Employee Ownership Succession for Founder-Led Businesses',
+    template: '%s — Forhemit',
   },
   description:
     'Transition your business to 100% employee ownership. Preserve your legacy and steward your company\'s future with Forhemit — Section 1042 tax-deferred treatment may be available to qualifying sellers.',

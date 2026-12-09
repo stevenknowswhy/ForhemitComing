@@ -586,13 +586,11 @@ export function WealthManagersPageClient() {
           <div className="container">
             <div className="section-header" data-animate="fade-up">
               <span className="section-eyebrow">Who you are trusting</span>
-              <h2>The person you are trusting with your client</h2>
+              <h2>The firm you are trusting with your client</h2>
               <p className="section-intro">
-                Stefano Stokes — Founder &amp; CEO. I&apos;m the person you speak with
-                first, the person who leads your client&apos;s transition, and the person
-                accountable for coordinating the work through closing and handover. Forhemit has
-                one principal. You work directly with me, supported by independent specialists
-                where the transaction requires them.
+                Founded by Stefano Stokes (Founder &amp; CEO), Forhemit provides one dedicated lead
+                to coordinate your client&apos;s transition through closing and handover, supported by
+                independent specialists where the transaction requires them.
               </p>
               <p className="section-intro">
                 Forhemit is a California Public Benefit Corporation, based in San Francisco and
@@ -620,7 +618,7 @@ export function WealthManagersPageClient() {
               <p className="cta-subtitle">
                 Use the contact page and say you are a wealth manager, not a founder. No client
                 needs to be involved, and nothing about your client is needed, for the first call.
-                You can also reach Stefano directly: contact@forhemit.com · (510) 405-4330.
+                You can also reach our team directly: contact@forhemit.com · (510) 405-4330.
               </p>
               
               <div className="cta-options">

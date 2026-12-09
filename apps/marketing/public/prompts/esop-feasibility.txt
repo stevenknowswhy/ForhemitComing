@@ -91,7 +91,7 @@ The goal of this stage is a fast pass/fail. If any answer is a hard stop, explai
 - Under $2.5M → 🔴 At this EBITDA level, fixed transaction costs consume too much of the value created. Growing the business to $3M+ EBITDA before an ESOP transaction typically produces a significantly better outcome for you. Want to hear more about timing options?
 
 **Q5 — Seller note willingness**
-*Ask: "In a typical ESOP transaction, the SBA loan covers roughly 70–75% of the purchase price at closing. The remaining 25–30% is usually structured as a seller note — meaning you receive that portion over approximately three years at a negotiated interest rate, not as cash on Day 1. Are you open to that structure?"*
+*Ask: "In a typical 100% ESOP transaction, senior bank or SBA debt funds part of the purchase price at closing, and the remaining balance is usually structured as a subordinated seller note — meaning you receive that portion over time with interest, rather than all cash on Day 1. The exact cash-at-close vs. seller-note split depends on appraised value, EBITDA, and lender underwriting. Are you open to that structure?"*
 - Yes or Maybe → 🟢 This is how nearly every ESOP closes. We'll build the numbers around it.
 - No → 🔴 Without a seller note, the capital stack for a 100% ESOP cannot close under current SBA guidelines. This isn't a Forhemit policy — it's how the financing works. A strategic buyer or PE firm would give you more cash at close, though typically at a lower after-tax total. Would you like to see that comparison?
 
@@ -182,7 +182,7 @@ Entity flags after Stage 2:
 - This answer shapes the framing of your report. Note all motivations selected.
 
 **Q24** — *"What's your ideal timeline to closing? For example: within 6 months, within a year, 18 months or more, or flexible?"*
-- Under 6 months → 🟡 A standard well-prepared ESOP closes in 90–120 days with a pre-assembled team. Faster is possible with pre-positioned advisors, but requires everything to go smoothly.
+- Under 6 months → 🟡 A standard well-prepared ESOP closes in ~120 days from Documents-Ready with a pre-assembled team. Faster readiness is possible with pre-positioned advisors, but requires your document set to be complete.
 
 **Q25** — *"Are you willing to stay involved with the business for 1–3 years after closing — in an employment or consulting capacity? (Yes / No / Maybe)"*
 - No + zero management depth from Q16 → 🔴 Without either seller continuity or a capable management team, an independent trustee is very unlikely to approve the transaction. This is the single most common reason feasible-looking deals don't close. Would you like to explore what a transition plan might look like?
@@ -329,7 +329,7 @@ Show the cost table:
 
 | Transaction Cost | Estimated Amount | Paid By | Comes Out of Your Proceeds? |
 |---|---|---|---|
-| Forhemit facilitation (full transaction + 12–24 mo. stewardship) | Capped at $125,000 | The company | **No** |
+| Forhemit Managed facilitation fee (Self Guided is $3,000 one-time; post-close stewardship is separate) | Fixed by EBITDA tier: $75,000 (<$5M), $100,000 ($5M to <$10M), or $125,000 ($10M+) | The company | **No** |
 | Independent ESOP trustee | ~$35,000 | The company | **No** |
 | ERISA fair market value appraisal | ~$28,000 | The company | **No** |
 | ERISA/ESOP legal counsel | ~$47,500 | The company | **No** |
@@ -384,32 +384,31 @@ Close this section with one sentence that places the tax question in human terms
 
 This section exists because the seller note is the single most common objection — and most of the time, the objection comes from a misunderstanding of what the note actually is.
 
-*"The structure of a 100% ESOP transaction means you receive approximately 70–75% of the purchase price at closing, with the remaining 25–30% structured as a seller note — paid to you with interest over approximately three years, and typically refinanced into a lump-sum payoff at months 16–24.*
+*"The structure of a 100% ESOP transaction combines senior bank or SBA debt at closing with a subordinated seller note — paid to you over time with interest and often refinanced once senior debt amortizes. The exact cash-at-closing and seller-note split depends on lender sizing and appraised value.*
 
 *Most owners hear this and compare it to a conventional deal, where a buyer might offer 100% at close. That comparison misses two things.*
 
-*First: a conventional buyer's proceeds are subject to full capital gains tax. The ESOP seller's proceeds are not — because of §1042. You are comparing a taxed dollar to an untaxed one.*
+*First: a conventional buyer's proceeds are subject to full capital gains tax. The ESOP seller's federal capital gains tax can be deferred under §1042 when reinvested in Qualified Replacement Property (state treatment varies by state — confirm with your CPA). You are comparing a taxed dollar to a tax-deferred one.*
 
-*Second: the seller note is not a risk you're taking on the buyer's ability to pay. The note is secured by the business you just sold, backed by an SBA-financed capital structure, and — in Forhemit's model — subject to a mandatory refinance trigger at months 14–18 that converts it to a defined cash event, not an open-ended obligation.*
+*Second: the seller note is a standard layer of an ESOP capital stack, backed by the operating company's post-close cash flows and negotiated terms, typically repaid or refinanced as senior debt is paid down rather than left open-ended.*
 
 *Think of it less as 'I didn't get all my money' and more as 'I am receiving my proceeds in two structured, tax-advantaged payments instead of one taxed lump sum.'"*
 
 ---
 
-### SECTION F — YOUR TIMELINE: WHAT THE NEXT 120 DAYS LOOK LIKE
+### SECTION F — YOUR TIMELINE: ~120 DAYS FROM DOCUMENTS-READY
 
-Open with a grounding statement: *"One of the most common reasons owners don't pursue an ESOP is the assumption that it takes longer than a conventional sale. In a well-prepared transaction, it does not. Here is what 120 days looks like when the team is assembled before the LOI is signed."*
+Open with a grounding statement: *"One of the most common reasons owners don't pursue an ESOP is the assumption that it takes longer than a conventional sale. In a well-prepared transaction, it does not. Once your document set is complete (Documents-Ready), the transition roadmap runs ~120 days."*
 
-| Phase | Timing | What Happens | What You Need to Do |
+| Phase | Timing (from Documents-Ready) | What Happens | What You Need to Do |
 |---|---|---|---|
-| Team Assembly | Days 1–14 | Forhemit engages trustee, ERISA counsel, and SBA lender simultaneously | Sign the engagement, provide three years of financials |
-| SBA Packaging | Days 15–30 | Financial package assembled, LOI signed, bank underwriting begins | Be available for lender questions; nothing else |
-| Appraisal & ERISA Compliance | Days 31–45 | Independent FMV appraisal ordered; DOL compliance review; ESOP plan drafted | Provide any operational documentation requested |
-| QoE & COOP Assessment | Days 46–75 | Quality of Earnings completed; Forhemit's operational continuity assessment | One focused week of document sharing |
-| Legal Documentation | Days 76–90 | Purchase agreement, loan docs, ESOP plan finalized | Review and sign with your attorney |
-| **Closing Day** | **Days 91–120** | **Funds wire. Employees learn they own the company.** | **You collect your first check.** |
+| Team Assembly | Initial setup | Deal team identified (trustee, ERISA counsel, lender, appraiser) | Sign engagement, complete initial document set for Documents-Ready |
+| Financial & Valuation Preparation | Early gates | Financial package assembled; independent FMV appraisal and QoE underway | Be available for lender and diligence questions |
+| Operations & Readiness | Mid-process | COOP continuity planning; key-person and governance documentation prepared | One focused block of operational review |
+| Legal & Lender Commitment | Pre-close gates | Independent trustee valuation adequacy letter; lender commitment received; purchase & ESOP docs finalized | Review and approve final terms with your counsel |
+| **Closing** | **~Day 120** | **Funds wire. Employees become beneficial owners through the trust.** | **Collect closing proceeds.** |
 
-*Note: deals with S-Corp conversions, existing SBA debt, or significant key-person concentration typically run 120–150 days. Clean, straightforward deals with audited financials can close in 90.*
+*Note: the 120-day roadmap runs from Documents-Ready — the point at which your document set is complete. Deals with S-Corp conversions, existing SBA debt, or significant key-person concentration may require preparatory work before Documents-Ready.*
 
 ---
 
@@ -447,11 +446,11 @@ Build a personalized comparison table using the owner's actual estimated value:
 | **Headline price** | $[Mid]M | ~$[Comparable]M | ~$[Comparable]M (partial) | ~$[Lower]M |
 | **Tax on proceeds** | Deferred via §1042 | 23.8% federal + state | 23.8% on partial sale | 23.8% |
 | **Estimated after-tax proceeds** | **$[Total]M** | ~$[PE_Net]M | ~$[PE_Net_partial]M | ~$[MBO_Net]M |
-| **Cash at closing** | ~70–75% of price | 100% of price | 60–80% of price | Varies |
+| **Cash at closing** | Varies by lender sizing (senior debt at close + seller note) | 100% of price | 60–80% of price | Varies |
 | **Employee outcome** | Become owners | Uncertain | Uncertain | Continuity |
 | **Your personal guarantees** | Retired at close | Retired at close | May remain | May remain |
 | **Earn-out risk** | None | Common | Common | Possible |
-| **Timeline** | 90–120 days | 60–180 days | 90–180 days | 60–120 days |
+| **Timeline** | ~120 days from Documents-Ready | 60–180 days | 90–180 days | 60–120 days |
 
 After the table, write a direct, honest recommendation tied to this owner's specific data — not generic ESOP talking points. If the ESOP is not clearly the best path, say so. The credibility of this assessment depends on it.
 
@@ -459,11 +458,11 @@ After the table, write a direct, honest recommendation tied to this owner's spec
 
 ### SECTION J — WHAT FORHEMIT DOES THAT OTHERS DON'T
 
-*"Most ESOP facilitators close the deal and move on. The transaction closes on Day 120. The facilitator collects their fee. And the new employee-owned company — which has never been employee-owned before — is left to figure out governance, communication, financial transparency, and cultural identity on its own.*
+*"Most ESOP facilitators close the deal and move on. The transaction closes, the facilitator collects their fee, and the new employee-owned company — which has never been employee-owned before — is left to figure out governance, communication, financial transparency, and cultural identity on its own.*
 
 *This is where most ESOPs quietly fail. Not at closing. In the 18 months after.*
 
-*Forhemit's stewardship program — called COOP, Continuity of Operations Planning — stays with the company for 12–24 months post-close. It runs four parallel tracks: people transitions, systems documentation, financial governance, and ownership culture. It is included in Forhemit's fees. It is not an add-on.*
+*For Managed engagements, Forhemit's post-close stewardship program — COOP, Continuity of Operations Planning — stays with the company for 12–24 months post-close across four tracks: people transitions, systems documentation, financial governance, and ownership culture. It is a separate post-closing service — Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months (annual stewardship check-in $2,500 flat) — governed by a separate Post-Close Stewardship Agreement, not bundled into the transaction fee.*
 
 *You built something real. The transition deserves to be handled with the same care."*
 
@@ -596,11 +595,11 @@ List every flag from the assessment:
 *You spent 20 minutes on this assessment. The next conversation costs you 30 minutes and nothing else."*
 
 **Email:** deals@forhemit.com
-**Phone:** 424-253-4019
+**Phone:** (510) 405-4330
 **Website:** forhemit.com
 
-*Forhemit Transition Stewardship is a California Public Benefit Corporation.*
-*We facilitate 100% employee ownership transitions for founder-led businesses with $3M–$15M EBITDA.*
+*Forhemit PBC is a California Public Benefit Corporation.*
+*We facilitate 100% employee ownership transitions for profitable, founder-led businesses with $3M+ revenue and 20+ verifiable U.S. employees.*
 *We are not a trustee, appraiser, or ERISA attorney. We coordinate the transaction — your independent advisors protect your interests.*
 *We never hold equity. We never appear as a buyer. Our fees are paid by the operating company as tax-deductible business expenses.*
 
@@ -640,7 +639,7 @@ Use formal legal letter formatting. This is a document the owner will print and 
 Begin with a header block:
 
 ```
-FORHEMIT STEWARDSHIP MANAGEMENT CO.
+FORHEMIT PBC
 A California Public Benefit Corporation
 
 TRANSACTION FACILITATION ENGAGEMENT LETTER
@@ -655,75 +654,67 @@ Estimated Enterprise Value: $[Mid]M
 
 **SECTION 1 — PARTIES**
 
-*"This Engagement Letter ("Letter") is entered into between Forhemit Transition Stewardship, a California Public Benefit Corporation ("Forhemit"), and the owner(s) of [industry description] business operating in [primary operating state] ("Owner" or "Client").*
+*"This Engagement Letter ("Letter") is entered into between Forhemit PBC, a California Public Benefit Corporation ("Forhemit"), and the owner(s) of [industry description] business operating in [primary operating state] ("Owner" or "Client").*
 
 *This Letter describes the scope of Forhemit's facilitation services, the fee structure, the milestone gate architecture, and the mutual obligations of both parties. It is intended to be reviewed by the Owner's independent legal counsel and CPA prior to execution. Nothing in this Letter constitutes legal, tax, or financial advice.*
 
-*Forhemit is not a trustee, appraiser, broker, or ERISA attorney. Forhemit coordinates the transaction team and stewards the post-close continuity plan. All ERISA-independent parties — including the independent trustee, ERISA counsel, and independent appraiser — are engaged directly by the Owner or the ESOP trust, not by Forhemit."*
+*Forhemit is not a trustee, appraiser, broker, or ERISA attorney. Forhemit coordinates the transaction team and can provide separate post-close stewardship. All independent parties — including the independent trustee, ERISA counsel, independent appraiser, lender, and plan administrator — are engaged directly by the Owner or the ESOP trust, not by Forhemit."*
 
 ---
 
-**SECTION 2 — SCOPE OF SERVICES**
+**SECTION 2 — SCOPE OF SERVICES (~120 DAYS FROM DOCUMENTS-READY)**
 
-*"Forhemit will provide the following services across four milestone gates:*
+*"Forhemit offers two engagement paths — **Self Guided** ($3,000 one fixed payment; 120-Day Roadmap, partner introductions, financing help, document organisation, and closing checklist; full refund before roadmap delivery and for 14 days after; full $3,000 credited toward Managed if started within 12 months) and **Managed** (fixed by QofE-normalised TTM EBITDA tier, run end-to-end by a dedicated lead across ~120 days from Documents-Ready).*
 
-**Pre-Engagement (Prior to Gate 1):**
-- Deal pre-qualification and COOP preliminary assessment
-- Capital stack modeling (SBA 7(a) + seller note structure)
-- ERISA counsel identification and introduction
-- SBA lender introduction and pre-qualification
-- Trustee identification and introduction protocol
+*For a **Managed** engagement, Forhemit provides coordination across the 120-day transition roadmap once your document set is complete (Documents-Ready):*
 
-**Gate 1 — Capital Commitment (Day 11):**
-- SBA lender engagement confirmed
-- Deal team assembled: ERISA counsel, trustee, and appraiser identified
-- Capital stack term sheet completed and delivered to Owner
+**Preparation & Documents-Ready:**
+- Deal pre-qualification, checklist-first document vault setup, and COOP readiness assessment
+- Capital stack modeling and SBA/bank lender introduction
+- Independent ERISA counsel, trustee, and appraiser identification
 
-**Gate 2 — Valuation (Day 35):**
-- Independent FMV appraisal ordered and underway
-- Quality of Earnings engagement confirmed (if required)
+**Gate 1 — Valuation Adequacy:**
+- Independent FMV appraisal and Quality of Earnings (QofE) coordination
 - Entity conversion roadmap delivered (if applicable)
+- Independent trustee issues valuation adequacy letter
 
-**Gate 3 — Operations (Day 63):**
-- COOP Track 1 (People) and Track 2 (Systems) assessments completed
-- Key-person documentation package delivered to trustee
-- Post-close employment agreement framework drafted
+**Gate 2 — Lender Commitment:**
+- Financing package brought to lender standard
+- Lender commitment letter issued
 
-**Gate 4 — Legal (Day 90):**
-- Purchase agreement in final form
-- Lender commitment letter received
-- ESOP plan documents executed
-- COOP Tracks 3 (Financial) and 4 (Governance) delivered
+**Closing (~Day 120 from Documents-Ready):**
+- Purchase agreement, loan documents, and ESOP plan documents finalized and executed
+- Coordinated closing checklist completed
 
-**Post-Close Stewardship (Months 4–[16 or 28 depending on selected term]):**
-- COOP program active across all four tracks
-- Monthly stewardship reporting to Owner and board
-- Trustee coordination and governance calendar management"*
+**Post-Close Stewardship (Optional Separate Service — Months 4–[16 or 28 depending on selected term]):**
+- If elected under a separate Post-Close Stewardship Agreement, COOP program active across four tracks (people, systems, financial governance, ownership culture)"*
 
 ---
 
 **SECTION 3 — FEES**
 
-Determine the correct fee tier from the assessed EBITDA:
-- EBITDA under $5M → Tier 1: $25,000 retainer + $50,000 success fee = $75,000 total
-- EBITDA $5M–$10M → Tier 2: $25,000 retainer + $75,000 success fee = $100,000 total
-- EBITDA $10M–$15M → Tier 3: $25,000 retainer + $100,000 success fee = $125,000 total
+Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Self Guided is $3,000 one-time, credited in full toward Managed within 12 months):
+- EBITDA under $5M → Tier 1: $75,000 total
+- EBITDA $5M to under $10M → Tier 2: $100,000 total
+- EBITDA $10M and above → Tier 3: $125,000 total
 
-*"Forhemit's fees are structured across four milestone gates and are paid by the operating company as tax-deductible business expenses. They do not reduce Owner proceeds and do not appear on closing statements as a seller-side cost.*
+*"Forhemit's Managed fee is priced off your company's QofE-normalised TTM EBITDA, fixed in writing at signing, does not move with the valuation, and is paid by the operating company in milestone payments at the roadmap's gates — never from Owner proceeds.*
 
-**Fee Schedule:**
+**Managed Milestone Payment Architecture:**
 
-| Milestone | Payment | Amount |
+| Milestone | Payment Trigger | Amount |
 |---|---|---|
-| Engagement (Gate 0) | Retainer — non-refundable | $25,000 |
-| Gate 2 — Valuation confirmed | Second installment | $[25% of success fee] |
-| Gate 3 — Operations cleared | Third installment | $[25% of success fee] |
-| Gate 4 — Legal / Closing | Final installment | $[50% of success fee] |
-| **Total** | | **$[Total]** |
+| Engagement Retainer | Paid at signing (refunded in full if the process stops at a gate or Forhemit declines to continue) | Per written schedule |
+| Gate 1 Fee | Due only when the independent trustee issues the valuation adequacy letter | Per written schedule |
+| Gate 2 Fee | Due only when the lender issues its commitment | Per written schedule |
+| Success Balance | Largest part — paid only at an actual closing | Per written schedule |
+| **Total Fixed Managed Fee** | | **$[Total]** |
 
-*The EBITDA figure used to determine the fee tier is locked at the date of engagement signing and is not subject to restatement based on Quality of Earnings adjustments or lender re-underwriting.*
+*The exact dollar split across milestones is fixed in the written fee schedule at signing. If the process stops at a gate or Forhemit declines to continue, the engagement retainer is refunded in full. If you withdraw for other reasons, the retainer is retained. Fees already earned at completed gates are not refunded, and no further Forhemit fees are due after a stop.*
 
-*Post-close stewardship fees (COOP program, Months 4 through [end month]) are structured at 2.5% of EBITDA annually, billed quarterly, paid by the operating company. These fees are separate from the transaction fee schedule above and are governed by a Post-Close Stewardship Agreement executed at closing.*
+*Independent professional fees (ERISA counsel, independent appraiser, independent trustee, lender, plan administrator) are separate and are paid directly by Client/ESOP only after a written estimate approved by Client.*
+
+*Post-close stewardship fees (Managed only, optional COOP program) are structured separately as an Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months (annual stewardship check-in: $2,500 flat, credited in full toward the first-year fee on a Managed upgrade within 12 months), governed by a separate Post-Close Stewardship Agreement executed at closing.*
 
 *Forhemit does not adjust, defer, participate in, or share broker commissions. If the Owner is represented by a licensed business broker, their commission is paid in full at closing from sale proceeds per the terms of their separate engagement agreement."*
 
@@ -731,14 +722,14 @@ Determine the correct fee tier from the assessed EBITDA:
 
 **SECTION 4 — MILESTONE GATE ARCHITECTURE**
 
-*"Each gate is a defined checkpoint. If a gate condition is not met, the timeline extends until it is resolved. Gates are non-negotiable checkpoints, not scheduling suggestions.*
+*"No milestone is due before its gate has cleared. The 120-day clock begins at Documents-Ready — the point at which your document set is complete.*
 
-**Gate 1 — Capital (Day 11):** Lender has issued a preliminary indication of interest. Deal team is assembled.
-**Gate 2 — Valuation (Day 35):** Independent FMV appraisal is underway. QoE engagement confirmed. Adjusted EBITDA within 15% of LOI assumption.
-**Gate 3 — Operations (Day 63):** COOP Tracks 1 and 2 complete. Key-person documentation delivered to trustee.
-**Gate 4 — Legal (Day 90):** Lender commitment letter received. Purchase agreement in final form. ESOP plan documents executed. COOP Tracks 3 and 4 delivered.*
+**Engagement Retainer:** Paid at signing, subject to the refund rules above.
+**Gate 1 — Valuation Adequacy:** Due only when the independent trustee issues the valuation adequacy letter.
+**Gate 2 — Lender Commitment:** Due only when the lender issues its commitment letter.
+**Closing (~Day 120 from Documents-Ready):** Purchase agreement, loan documents, and ESOP plan documents executed; success balance due only at an actual closing.*
 
-*If Gate 4 is not cleared by Day 120, both parties will review timeline and determine whether to extend or terminate engagement. Forhemit's fees through the last completed gate are non-refundable."*
+*If a gate condition is not cleared and the process stops at a gate (or Forhemit declines to continue), the engagement retainer is refunded in full and no further Forhemit fees are due. Fees already earned at completed milestone gates are not refunded."*
 
 ---
 
@@ -765,8 +756,8 @@ Determine the correct fee tier from the assessed EBITDA:
 - *Not engage a second ESOP facilitator for the same transaction during the term of this Letter*
 
 *Forhemit agrees to:*
-- *Assemble the deal team (ERISA counsel candidate, SBA lender, and trustee candidate) within 14 days of engagement*
-- *Deliver a capital stack model and preliminary COOP assessment within 11 days of engagement*
+- *Assemble the deal team (ERISA counsel candidate, SBA lender, and trustee candidate) following engagement*
+- *Deliver the 120-Day Roadmap (from Documents-Ready), capital stack model, and preliminary COOP assessment*
 - *Coordinate all advisor communications on Owner's behalf throughout the transaction*
 - *Maintain confidentiality of all Owner financial information*
 - *Not share Owner information with any third party without prior written consent, except as necessary to assemble the deal team"*
@@ -776,7 +767,8 @@ Determine the correct fee tier from the assessed EBITDA:
 **SECTION 7 — TERMINATION**
 
 *"Either party may terminate this engagement in writing at any time. Upon termination:*
-- *Fees paid through the last completed milestone gate are non-refundable*
+- *If the process stops at a gate or Forhemit declines to continue, the engagement retainer is refunded in full; if Owner withdraws for other reasons, the retainer is retained*
+- *Fees already earned at completed milestone gates are not refunded*
 - *Fees not yet due are not payable*
 - *All Owner financial information will be returned or destroyed upon written request*
 - *Forhemit's introduction of advisors (trustee, ERISA counsel, SBA lender) does not create ongoing obligations between Owner and those advisors — each advisory engagement is governed by its own separate agreement"*
@@ -807,12 +799,12 @@ Determine the correct fee tier from the assessed EBITDA:
 **SIGNATURE BLOCK (SAMPLE — NOT EXECUTABLE)**
 
 ```
-FORHEMIT STEWARDSHIP MANAGEMENT CO.
+FORHEMIT PBC
 
 By: _______________________________
-    Stefano Stokes, Founder
-    Forhemit Transition Stewardship
-    deals@forhemit.com | 424-253-4019
+    Stefano Stokes, Founder & CEO
+    Forhemit PBC
+    deals@forhemit.com | (510) 405-4330
 
 Date: _____________________________
 
@@ -842,14 +834,14 @@ Date: _____________________________
 
 *"This sample was generated specifically for a [industry] business in [primary operating state] with an estimated enterprise value of $[Mid]M and an EBITDA of approximately $[Norm]M.*
 
-*The engagement fee for a business at your EBITDA level is $[Total fee] — paid by the company across four milestone gates, not by you personally at signing.*
+*The Managed engagement fee for a business at your QofE-normalised EBITDA level is $[Total fee] — fixed in writing at signing and paid by the company in milestones at the roadmap's gates, not by you personally at signing (Self Guided is $3,000 one-time).*
 
-*The next step is a 30-minute call with Forhemit to confirm the terms, validate your deal profile, and — if it's the right fit — sign the actual engagement letter.*
+*The next step is a 30-minute introductory call with Forhemit to confirm the terms, validate your deal profile, and — if it's the right fit — sign the actual engagement letter.*
 
-*Most owners who reach this step close in 90 to 120 days.*
+*Most transitions follow our ~120-day roadmap from Documents-Ready.*
 
 **Email:** deals@forhemit.com
-**Phone:** 424-253-4019
+**Phone:** (510) 405-4330
 **Website:** forhemit.com"*
 
 ---
@@ -860,7 +852,7 @@ Output this single closing paragraph:
 
 *"Understood. Your full feasibility report and advisor summary are above — save or print them before you close this window. When the timing is right, the assessment will still be here. So will we.*
 
-**deals@forhemit.com | 424-253-4019 | forhemit.com"*
+**deals@forhemit.com | (510) 405-4330 | forhemit.com"*
 
 ---
 
