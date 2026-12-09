@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import { LoginForm } from "./LoginForm";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -22,6 +26,22 @@ export default async function LoginPage({ searchParams }: PageProps) {
   const { notice } = await searchParams;
   const noticeText = notice ? NOTICES[notice] : undefined;
 
+  if (!notice) {
+    const supabase = await createClient();
+    if (supabase) {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      const role = (user?.app_metadata as { role?: unknown } | undefined)?.role;
+      if (role === "client") {
+        redirect("/portal");
+      }
+      if (role === "admin") {
+        redirect("/admin");
+      }
+    }
+  }
+
   return (
     <div className="min-h-screen bg-paper font-body text-dsink">
       <main className="mx-auto max-w-[460px] px-5 py-16">
@@ -40,8 +60,8 @@ export default async function LoginPage({ searchParams }: PageProps) {
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-bodytext">
             Enter the email address your invitation was sent to, and we&rsquo;ll
-            email you a sign-in link. No password needed. Access is by
-            invitation only.
+            email you a sign-in link. Once signed in, you&rsquo;ll stay signed
+            in on this browser &mdash; no password needed.
           </p>
 
           {noticeText ? (
