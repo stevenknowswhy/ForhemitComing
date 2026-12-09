@@ -80,7 +80,11 @@ export function AssessPageClient() {
             )}
           </button>
           <span role="status" aria-live="polite" className="sr-only">
-            {copied ? "Prompt copied to clipboard." : ""}
+            {copied
+              ? "Prompt copied to clipboard."
+              : loading
+                ? "Loading prompt..."
+                : ""}
           </span>
         </div>
 
