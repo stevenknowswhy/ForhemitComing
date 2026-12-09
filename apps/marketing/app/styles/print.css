@@ -22,8 +22,8 @@
   }
 
   /* Reset legacy dark theme backgrounds while preserving v3 token buttons */
-  [class*="dark"]:not([data-module] *):not(.op-sheet *),
-  [class*="glass"]:not([data-module] *):not(.op-sheet *) {
+  [class*="dark"]:not([data-module]):not([data-module] *):not(.op-sheet):not(.op-sheet *),
+  [class*="glass"]:not([data-module]):not([data-module] *):not(.op-sheet):not(.op-sheet *) {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #1f2937 !important;

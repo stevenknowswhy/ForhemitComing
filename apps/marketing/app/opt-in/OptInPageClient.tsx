@@ -40,7 +40,7 @@ function ConsentCheckbox({
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-start gap-3.5 rounded-token border border-line bg-ground p-4 transition-colors hover:border-action has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-action"
+      className="flex cursor-pointer items-start gap-3.5 rounded-token border border-line bg-ground p-4 transition-colors hover:border-action focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action"
     >
       <input
         id={id}
@@ -287,15 +287,23 @@ export function OptInPageClient() {
     e.preventDefault();
     setSubmitError(null);
 
-    if (!email.trim()) {
-      const msg = "Please enter your email address";
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      const msg = trimmedEmail
+        ? "Please enter a valid email address"
+        : "Please enter your email address";
       setSubmitError({ field: "email", message: msg });
       showError(msg);
       return;
     }
 
-    if (consents.marketingSms && !phone.trim()) {
-      const msg = "Please enter your phone number to receive SMS messages";
+    if (
+      consents.marketingSms &&
+      (!phone.trim() || phone.replace(/\D/g, "").length !== 10)
+    ) {
+      const msg = phone.trim()
+        ? "Please enter a valid 10-digit phone number to receive SMS messages"
+        : "Please enter your phone number to receive SMS messages";
       setSubmitError({ field: "phone", message: msg });
       showError(msg);
       return;
@@ -357,8 +365,19 @@ export function OptInPageClient() {
     e.preventDefault();
     setWithdrawError(null);
 
-    if (!withdrawEmail.trim() && !withdrawPhone.trim()) {
+    const trimmedWithdrawEmail = withdrawEmail.trim();
+    if (!trimmedWithdrawEmail && !withdrawPhone.trim()) {
       const msg = "Please enter your email or phone number to opt out";
+      setWithdrawError({ field: "contact", message: msg });
+      showError(msg);
+      return;
+    }
+
+    if (
+      trimmedWithdrawEmail &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedWithdrawEmail)
+    ) {
+      const msg = "Please enter a valid email address";
       setWithdrawError({ field: "contact", message: msg });
       showError(msg);
       return;
@@ -529,7 +548,11 @@ export function OptInPageClient() {
 
                 {/* SMS Disclosure */}
                 {consents.marketingSms && (
-                  <div className="rounded-token border border-line bg-band p-4 font-body text-caption leading-relaxed text-bodytext">
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="rounded-token border border-line bg-band p-4 font-body text-caption leading-relaxed text-bodytext"
+                  >
                     <p>
                       <strong className="text-dsink">SMS Consent:</strong> By
                       checking this box, you consent to receive text messages
