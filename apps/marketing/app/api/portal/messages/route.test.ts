@@ -87,7 +87,11 @@ describe("POST /api/portal/messages", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(String(url)).toBe("https://api.resend.com/emails");
     const emailPayload = JSON.parse(String(init.body));
-    expect(emailPayload.to).toEqual(["owner@forhemit.com"]);
+    expect(emailPayload.to).toEqual([
+      "owner@forhemit.com",
+      "stefano.stokes@forhemit.com",
+      "ah-yeon-94103@muse.ai",
+    ]);
     expect(emailPayload.text).not.toContain("Confidential EBITDA question");
     expect(emailPayload.text).toContain("/admin/messages");
   });
