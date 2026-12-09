@@ -61,24 +61,121 @@ export async function findAuthUserByEmail(
   return users.find((u) => (u.email ?? "").toLowerCase() === target) ?? null;
 }
 
+const RESEND_API_URL = "https://api.resend.com/emails";
+
+async function deleteAuthUserBestEffort(
+  url: string,
+  key: string,
+  userId: string
+): Promise<void> {
+  try {
+    await fetch(`${url}/auth/v1/admin/users/${userId}`, {
+      method: "DELETE",
+      headers: headers(key),
+      cache: "no-store",
+    });
+  } catch {
+    // Best-effort rollback only; surface the original failure.
+  }
+}
+
+async function sendInviteEmail(params: {
+  email: string;
+  tokenHash: string;
+}): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error("RESEND_API_KEY is not configured.");
+  }
+
+  const siteOrigin = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.forhemit.com"
+  ).replace(/\/+$/, "");
+  const signInUrl = `${siteOrigin}/auth/callback?token_hash=${encodeURIComponent(
+    params.tokenHash
+  )}&type=magiclink`;
+  const loginUrl = `${siteOrigin}/login`;
+
+  const res = await fetch(RESEND_API_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Forhemit Portal <deals@email.forhemit.com>",
+      to: [params.email],
+      subject: "Your invitation to the Forhemit client portal",
+      text: [
+        "You have been invited to the Forhemit client portal.",
+        "",
+        "Use the link below to confirm your access and open your portal:",
+        signInUrl,
+        "",
+        "Once signed in, you will stay signed in on that browser. If you ever sign out or switch devices, you can request a fresh link anytime at:",
+        loginUrl,
+      ].join("\n"),
+    }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(
+      `Invite email failed -> ${res.status}: ${body.slice(0, 300)}`
+    );
+  }
+}
+
 /**
- * inviteUserByEmail: sends the branded Invite email (Step 2 template) and
- * creates the user. The `data` payload lands in user_metadata; the role is
- * then set in app_metadata explicitly by setUserAppRole, because roles live
- * in app_metadata only (Phase 2 design rule 2).
+ * Create a pre-confirmed client account BEFORE generating its magic link so
+ * neither token generation nor a subsequent metadata sync ever invalidates
+ * the emailed link (fixes GoTrue clearing confirmation_token when
+ * email_confirm: true is applied after /invite). Public sign-ups remain off.
  */
 export async function inviteAuthUser(email: string): Promise<AuthAdminUser> {
   const { url, key } = assertConfigured();
-  const res = await fetch(`${url}/auth/v1/invite`, {
+  const createRes = await fetch(`${url}/auth/v1/admin/users`, {
     method: "POST",
     headers: headers(key),
-    body: JSON.stringify({ email, data: { role: "client" } }),
+    body: JSON.stringify({
+      email,
+      email_confirm: true,
+      app_metadata: { role: "client" },
+      user_metadata: { role: "client" },
+    }),
     cache: "no-store",
   });
-  return parse<AuthAdminUser>("invite", res);
+  const created = await parse<AuthAdminUser>("create user", createRes);
+
+  try {
+    const linkRes = await fetch(`${url}/auth/v1/admin/generate_link`, {
+      method: "POST",
+      headers: headers(key),
+      body: JSON.stringify({ type: "magiclink", email }),
+      cache: "no-store",
+    });
+    const linkData = await parse<{ hashed_token?: string }>(
+      "generate link",
+      linkRes
+    );
+    const tokenHash = linkData.hashed_token;
+    if (!tokenHash) {
+      throw new Error("Auth admin generate link returned no hashed_token.");
+    }
+
+    await sendInviteEmail({ email, tokenHash });
+    return created;
+  } catch (err) {
+    await deleteAuthUserBestEffort(url, key, created.id);
+    throw err;
+  }
 }
 
-/** Merge app_metadata (never clobbers unrelated keys) and set the role. */
+/**
+ * Merge app_metadata (never clobbers unrelated keys) and set the role.
+ * Does not touch email_confirm so existing one-time links are never cleared.
+ */
 export async function setUserAppRole(
   user: AuthAdminUser,
   role: "client"

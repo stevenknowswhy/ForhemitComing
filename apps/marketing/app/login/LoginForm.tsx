@@ -40,7 +40,7 @@ export function LoginForm() {
     if (otpError) {
       setStatus("error");
       setError(
-        "We couldn't send a sign-in link to that address. Invitations go to a specific email — check that the address matches the one your invitation was sent to.",
+        "We couldn't send a sign-in link to that address. Invitations go to a specific email — check that the address matches your invitation, or open the link in your original invitation email first.",
       );
       return;
     }
