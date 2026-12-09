@@ -282,7 +282,7 @@ export function ContactFormExperience({
 
 			setShowPreview(false);
 			setRevealedSection("success");
-			success("Message sent successfully!");
+			success("Message sent successfully.");
 		} catch (err) {
 			const errorMessage =
 				err instanceof Error
@@ -370,10 +370,10 @@ export function ContactFormExperience({
 									<polyline points="22,4 12,14.01 9,11.01" />
 								</svg>
 							</div>
-							<h3 className="contact-success-title">Message Sent!</h3>
+							<h3 className="contact-success-title">Message sent</h3>
 							<p className="contact-success-message">
-								Your message has been saved and will be reviewed personally by
-								Stefano Stokes. Expect a reply at the email you provided.
+								Your message has been saved for review by our team. Expect a
+								reply at the email you provided.
 							</p>
 							<button
 								className="form-btn form-btn-success-close"

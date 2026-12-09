@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description,
   ...ogMetadata({
     file: "og-image.png",
-    title: `${title} | Forhemit`,
+    title: `${title} — Forhemit`,
     description,
     path: "/how-employees-pay-for-the-company",
   }),

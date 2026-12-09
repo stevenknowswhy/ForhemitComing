@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Every public page on forhemit.com — the plans, the Education lessons, the profession pages, and the legal pages.",
   ...ogMetadata({
     file: "og-image.png",
-    title: "Sitemap | Forhemit",
+    title: "Sitemap — Forhemit",
     description:
       "Every public page on forhemit.com — the plans, the Education lessons, the profession pages, and the legal pages.",
     path: "/sitemap",

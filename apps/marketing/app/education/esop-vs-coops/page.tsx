@@ -388,7 +388,7 @@ export default function EsopVsCoopsPage() {
                 Seller note — a standard layer
               </text>
               <text x="44" y="227" fontSize="12.5" fill="#43534a">
-                Forhemit calculator model: 30–40% cash at closing, 60–70% seller note
+                Illustrative calculator model: bank debt at close + seller note (split varies by deal)
               </text>
               <rect x="20" y="246" width="600" height="56" rx="10" fill="#14201a" />
               <text x="44" y="271" fontSize="15" fontWeight="700" fill="#f2f0e9">
@@ -438,12 +438,13 @@ export default function EsopVsCoopsPage() {
                 Subordinated seller financing (subordinated = the seller is repaid after the
                 senior bank lender) is an expected layer of an ESOP stack, with market
                 conventions lenders price around because they have seen the form before; some
-                deals add warrants or other return features, which are deal-specific.{" "}
-                <strong>Forhemit&rsquo;s published calculator model</strong> — labelled as a
-                model, not a market guarantee — typically shows the seller receiving{" "}
-                <strong>30–40% cash at closing</strong> and{" "}
-                <strong>60–70% as a seller note</strong>, with the note modelled at 6–8%
-                interest-only over 7 years.
+                deals add warrants or other return features, which are deal-specific. The
+                cash-at-close and seller-note split varies by lender underwriting and appraised
+                value; <strong>Forhemit&rsquo;s published calculator</strong> — labelled as an
+                illustrative model, not a fixed standard or market guarantee — shows a scenario
+                with <strong>30–40% cash at closing</strong> and{" "}
+                <strong>60–70% as a seller note</strong> modelled at 6–8% interest-only over
+                7 years.
               </li>
               <li>
                 <strong>Subordinated / mezzanine debt.</strong> Published ESOP financing
@@ -579,13 +580,14 @@ export default function EsopVsCoopsPage() {
                   Meridian clears the size and profit shape this structure is built for. An
                   independent appraiser sets fair market value; an independent trustee
                   negotiates it. The purchase is financed with the standard stack in §3a —
-                  senior bank debt plus a seller note — and on Forhemit&rsquo;s published
-                  calculator <em>model</em> (not a promise, and not a valuation of Meridian) the
-                  founder would typically see 30–40% of the price as cash at closing and 60–70%
-                  as a seller note, modelled at 6–8% interest-only over 7 years. The
-                  founder&rsquo;s exact dollars depend on the appraised value, which no lesson
-                  can state in advance — anyone who quotes Meridian a price before an appraisal
-                  is guessing.
+                  senior bank debt plus a seller note — where the cash-at-closing and
+                  seller-note split depends on lender sizing and appraised value (on
+                  Forhemit&rsquo;s published calculator&rsquo;s illustrative <em>model</em>{" "}
+                  — not a fixed standard, promise, or valuation of Meridian — a hypothetical
+                  30–40% cash / 60–70% seller-note split is modelled at 6–8% interest-only
+                  over 7 years). The founder&rsquo;s exact dollars depend on the appraised
+                  value, which no lesson can state in advance — anyone who quotes Meridian a
+                  price before an appraisal is guessing.
                 </li>
               </ul>
             </article>
