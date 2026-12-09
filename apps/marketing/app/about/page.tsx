@@ -3,16 +3,16 @@ import { ogMetadata } from "@/lib/og";
 import { ModuleRenderer } from "@forhemit/shared/modules";
 import { aboutContent } from "./content";
 
-const title = "About Forhemit | Employee Ownership Succession";
+const ogTitle = "About Forhemit | Employee Ownership Succession";
 const description =
   "Forhemit is a California Public Benefit Corporation helping founder-led businesses transition to 100% employee ownership through ESOP structuring and post-close support.";
 
 export const metadata: Metadata = {
-  title,
+  title: "About",
   description,
   ...ogMetadata({
     file: "og-about.png",
-    title,
+    title: ogTitle,
     description,
     path: "/about",
   }),

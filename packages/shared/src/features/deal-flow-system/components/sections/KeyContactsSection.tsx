@@ -70,7 +70,7 @@ export function KeyContactsSection({
                         onChange={(e) =>
                           updateKeyContact(role.key, { phone: e.target.value })
                         }
-                        placeholder="(555) 000-0000"
+                        placeholder="Direct phone"
                         className="dfs-input dfs-table-input"
                       />
                     </td>

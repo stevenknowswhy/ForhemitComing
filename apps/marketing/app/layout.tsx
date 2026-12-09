@@ -147,8 +147,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ThemeProvider>
-          <ErrorBoundary>
-            <SentryProvider>
+          <SentryProvider>
+            <ErrorBoundary>
               <ConvexClientProvider convexUrl={env.NEXT_PUBLIC_CONVEX_URL}>
                 {/* Phase 0c (D2 A): the Check/intake modal provider lives in
                     the root layout so every Check button on every route
@@ -166,8 +166,8 @@ export default function RootLayout({
                   <WebMCP />
                 </HomeModalProvider>
               </ConvexClientProvider>
-            </SentryProvider>
-          </ErrorBoundary>
+            </ErrorBoundary>
+          </SentryProvider>
         </ThemeProvider>
         <Analytics />
       </body>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import "../payment.css";
 
 export const metadata: Metadata = {
-  title: "Payment not completed | Forhemit",
+  title: "Payment not completed",
   description: "Your Self Guided Transition Service payment step is still open.",
   robots: { index: false, follow: false },
 };
@@ -31,7 +31,7 @@ export default async function PaymentCancelPage({
           ready.
         </p>
         {payment ? (
-          <Link className="pm-button" href={`/pay/${payment}`}>
+          <Link className="pm-button" href={`/pay/${encodeURIComponent(payment)}`}>
             Return to payment
           </Link>
         ) : (

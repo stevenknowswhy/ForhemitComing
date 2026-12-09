@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogMetadata } from "@/lib/og";
 import "../../home/styles/home-ink.css";
 import "../education.css";
 
+const title = "Start Here: An ESOP in Five Minutes";
+const description =
+  "In five minutes, you will be able to say what an ESOP is in one sentence — and name three things it is not.";
+
 export const metadata: Metadata = {
-  title: "Start Here: An ESOP in Five Minutes",
-  alternates: { canonical: "/education/start-here" },
-  description:
-    "In five minutes, you will be able to say what an ESOP is in one sentence — and name three things it is not.",
-  openGraph: {
-    title: "Start Here: An ESOP in Five Minutes",
-    description:
-      "In five minutes, you will be able to say what an ESOP is in one sentence — and name three things it is not.",
-  },
+  title,
+  description,
+  ...ogMetadata({
+    file: "og-image.png",
+    title,
+    description,
+    path: "/education/start-here",
+  }),
 };
 
 export default function StartHerePage() {

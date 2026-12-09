@@ -3,16 +3,16 @@ import { ogMetadata } from "@/lib/og";
 import { ModuleRenderer } from "@forhemit/shared/modules";
 import { businessOwnersContent } from "./content";
 
-const title = "For Business Owners | 100% Employee Ownership Succession";
+const ogTitle = "For Business Owners | 100% Employee Ownership Succession";
 const description =
   "For founders weighing what comes next: who qualifies, how the Section 1042 tax-deferred treatment works, what you risk, and what your life looks like after close.";
 
 export const metadata: Metadata = {
-  title,
+  title: "For Business Owners",
   description,
   ...ogMetadata({
     file: "og-business-owners.png",
-    title,
+    title: ogTitle,
     description,
     path: "/business-owners",
   }),

@@ -8,35 +8,17 @@ import { test, expect, type Page } from "@playwright/test";
  * offending elements so the fix can be aimed without re-probing by hand.
  */
 
+import { SITE_PATHS } from "../app/lib/site-routes";
+
 const MOBILE_VIEWPORT = { width: 390, height: 844 };
 
+/** Every live public route from the single-source sitemap inventory, plus
+ *  the 404 and blog not-found error surfaces. Retired/redirected routes
+ *  (/signal-os, /appraisers, /lenders, /introduction, etc.) are excluded. */
 const PUBLIC_ROUTES = [
-  "/",
-  "/about",
-  "/accounting-firms",
-  "/appraisers",
-  "/assess",
-  "/beyond-the-balance-sheet",
-  "/blog",
+  ...SITE_PATHS.map((p) => (p === "" ? "/" : p)),
   "/blog/slug-that-does-not-exist", // exercises the blog not-found surface
-  "/broker-screening",
-  "/brokers",
-  "/business-owners",
-  "/coming-soon",
-  "/contact",
-  "/faq",
-  "/financial-accounting",
-  "/four-month-path",
-  "/introduction",
-  "/legal-practices",
-  "/lenders",
-  "/opt-in",
-  "/privacy",
-  "/signal-os",
-  "/terms",
-  "/the-exit-crisis",
   "/this-page-does-not-exist", // exercises the global 404 surface
-  "/wealth-managers",
 ];
 
 /** Widest elements extending past the viewport, for failure diagnostics. */

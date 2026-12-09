@@ -52,7 +52,7 @@ const nextConfig = {
       { source: '/appraisers', destination: '/contact', permanent: true },
       { source: '/broker-screening', destination: '/brokers', permanent: true },
       { source: '/financial-accounting', destination: '/accounting-firms', permanent: true },
-      { source: '/introduction', destination: '/', permanent: true },
+      { source: '/introduction', destination: '/education/start-here', permanent: true },
       { source: '/for-partners', destination: '/legal-practices', permanent: true },
       // Education section (ruled 2026-12-01, D1 A): /learn is the
       // permanent alias for the /education hub.

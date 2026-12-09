@@ -107,6 +107,11 @@ function NavDropdown({
       className="relative"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+        }
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) {
           setOpen(false);
@@ -118,7 +123,6 @@ function NavDropdown({
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        onFocus={() => setOpen(true)}
         className={`${LINK_CLASS} whitespace-nowrap p-0`}
       >
         {label} <span aria-hidden="true">▾</span>
@@ -197,7 +201,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header data-chrome="site-header" className="sticky top-0 z-50">
+    <header data-chrome="site-header" className="sticky top-0 z-50 print:hidden">
       <div className="relative border-b border-line bg-ground">
         <div className="relative mx-auto flex w-full max-w-page items-center gap-8 px-5 py-4 sm:px-8 lg:gap-6 lg:px-8 xl:gap-8 xl:px-12">
           <Link href="/" aria-label="Forhemit — home" className="text-dsink">
@@ -286,12 +290,14 @@ export function SiteHeader() {
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link
               href="/login"
+              onClick={() => setMobileOpen(false)}
               className="rounded-full border border-action px-4 py-1.5 font-body text-small font-semibold text-action"
             >
               Client Login
             </Link>
             <Link
               href="/contact"
+              onClick={() => setMobileOpen(false)}
               className="rounded-full border border-action px-4 py-1.5 font-body text-small font-semibold text-action"
             >
               Contact

@@ -60,45 +60,46 @@
 	--text-secondary: var(--stone);
 }
 
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-	:root {
-		--canvas: #1f2521;
-		--parchment: #2a3028;
-		--ink: #e8e6e1;
-		--stone: #a8a5a0;
-		--stone-light: #8a8580;
-		--sage: #8fa88f;
-		--sage-light: #c5d4c5;
-		--sage-muted: #3d4a3d;
-		--border-light: #3a423a;
-		--border-medium: #4a524a;
-		--phase-track: #3a423a;
-		--chart-surface: #4a3228;
-		--selection-bg: #8fa88f;
-		--selection-text: #1f2521;
-		--bg-primary: var(--canvas);
-		--text-primary: var(--ink);
-		--text-secondary: var(--stone);
-	}
+/* Unified Dark & High-Contrast theme overrides (D1, D11, D12):
+   Light is the first-visit default regardless of OS preference;
+   only explicit data-theme="dark" / .dark or data-theme="contrast" activates alternate modes. */
+.dark,
+[data-theme="dark"] {
+	--canvas: #0c1710;
+	--parchment: #122019;
+	--ink: #f2efe4;
+	--stone: #a9b4a5;
+	--stone-light: #8b9787;
+	--sage: #cfe0bd;
+	--sage-light: #e3ebd8;
+	--sage-muted: #1d2f24;
+	--border-light: rgba(242, 239, 228, 0.18);
+	--border-medium: rgba(242, 239, 228, 0.32);
+	--phase-track: #182720;
+	--chart-surface: #182720;
+	--selection-bg: #274434;
+	--selection-text: #f2efe4;
+	--bg-primary: var(--canvas);
+	--text-primary: var(--ink);
+	--text-secondary: var(--stone);
 }
 
-/* Manual dark mode class override */
-.dark {
-	--canvas: #1f2521;
-	--parchment: #2a3028;
-	--ink: #e8e6e1;
-	--stone: #a8a5a0;
-	--stone-light: #8a8580;
-	--sage: #8fa88f;
-	--sage-light: #c5d4c5;
-	--sage-muted: #3d4a3d;
-	--border-light: #3a423a;
-	--border-medium: #4a524a;
-	--phase-track: #3a423a;
-	--chart-surface: #4a3228;
-	--selection-bg: #8fa88f;
-	--selection-text: #1f2521;
+[data-theme="contrast"] {
+	--canvas: #ffffff;
+	--parchment: #dce8c8;
+	--ink: #000000;
+	--stone: #141414;
+	--stone-light: #333333;
+	--sage: #0b3d20;
+	--sage-light: #0b3d20;
+	--sage-muted: #dce8c8;
+	--border-light: rgba(0, 0, 0, 0.62);
+	--border-medium: rgba(0, 0, 0, 0.8);
+	--selection-bg: #0b3d20;
+	--selection-text: #ffffff;
+	--bg-primary: var(--canvas);
+	--text-primary: var(--ink);
+	--text-secondary: var(--stone);
 }
 
 /* ── RESET & BASE STYLES ── */

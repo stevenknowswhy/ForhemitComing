@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogMetadata } from "@/lib/og";
 import "./accounting-firms.css";
 import { AccountingFirmsClient } from "@forhemit/shared/pages/AccountingFirmsClient";
 
@@ -7,13 +8,14 @@ const description =
 	"For CPAs: you see the succession problem first. Now you can offer the answer — how Forhemit works with the CPA who makes the introduction.";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/accounting-firms" },
 	title: "For CPAs & Accounting Firms",
 	description,
-	openGraph: {
+	...ogMetadata({
+		file: "og-image.png",
 		title,
 		description,
-	},
+		path: "/accounting-firms",
+	}),
 };
 
 export default function AccountingFirmsPage() {

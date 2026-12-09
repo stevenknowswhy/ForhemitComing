@@ -34,12 +34,14 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
+@layer legacy {
+  body {
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 }
 
 /* Home wrapper - accounts for fixed nav; footer is static in document flow */
@@ -96,9 +98,11 @@ body {
   box-sizing: border-box;
 }
 
-.container {
-  text-align: center;
-  max-width: 600px;
+@layer legacy {
+  .container {
+    text-align: center;
+    max-width: 600px;
+  }
 }
 
 .brand-title {
@@ -153,51 +157,53 @@ body {
   justify-content: center;
 }
 
-.btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 400;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--text-primary);
-  text-decoration: none;
-  position: relative;
-}
+@layer legacy {
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-primary);
+    text-decoration: none;
+    position: relative;
+  }
 
-.btn::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--color-brand);
-  transition: width 0.3s ease;
-}
+  .btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-brand);
+    transition: width 0.3s ease;
+  }
 
-.btn:hover::after {
-  width: 100%;
-}
+  .btn:hover::after {
+    width: 100%;
+  }
 
-.btn-primary {
-  color: var(--color-brand);
-}
+  .btn-primary {
+    color: var(--color-brand);
+  }
 
-.btn-primary:hover {
-  color: var(--text-primary);
-}
+  .btn-primary:hover {
+    color: var(--text-primary);
+  }
 
-.btn-secondary {
-  color: var(--text-secondary);
-}
+  .btn-secondary {
+    color: var(--text-secondary);
+  }
 
-.btn-secondary:hover {
-  color: var(--text-primary);
+  .btn-secondary:hover {
+    color: var(--text-primary);
+  }
 }
 
 /* Early Access Wrapper */
