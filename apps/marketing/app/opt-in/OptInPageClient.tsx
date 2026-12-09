@@ -366,7 +366,8 @@ export function OptInPageClient() {
     setWithdrawError(null);
 
     const trimmedWithdrawEmail = withdrawEmail.trim();
-    if (!trimmedWithdrawEmail && !withdrawPhone.trim()) {
+    const trimmedWithdrawPhone = withdrawPhone.trim();
+    if (!trimmedWithdrawEmail && !trimmedWithdrawPhone) {
       const msg = "Please enter your email or phone number to opt out";
       setWithdrawError({ field: "contact", message: msg });
       showError(msg);
@@ -378,6 +379,16 @@ export function OptInPageClient() {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedWithdrawEmail)
     ) {
       const msg = "Please enter a valid email address";
+      setWithdrawError({ field: "contact", message: msg });
+      showError(msg);
+      return;
+    }
+
+    if (
+      trimmedWithdrawPhone &&
+      trimmedWithdrawPhone.replace(/\D/g, "").length !== 10
+    ) {
+      const msg = "Please enter a valid 10-digit phone number";
       setWithdrawError({ field: "contact", message: msg });
       showError(msg);
       return;
