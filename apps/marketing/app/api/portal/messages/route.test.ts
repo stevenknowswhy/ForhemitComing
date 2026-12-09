@@ -91,4 +91,42 @@ describe("POST /api/portal/messages", () => {
     expect(emailPayload.text).not.toContain("Confidential EBITDA question");
     expect(emailPayload.text).toContain("/admin/messages");
   });
+
+  it("logs a rejected Resend send instead of swallowing it, and still returns 201", async () => {
+    process.env.RESEND_API_KEY = "<redacted>";
+    process.env.AGENT_EMAIL = "owner@forhemit.com";
+
+    const insertMock = vi.fn().mockResolvedValue({ error: null });
+    mockCreateClient.mockResolvedValue({
+      auth: {
+        getUser: vi.fn().mockResolvedValue({
+          data: { user: { id: "user-123", email: "client@acme.test" } },
+        }),
+      },
+      from: vi.fn().mockReturnValue({ insert: insertMock }),
+    });
+
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ message: "API key is invalid" }), {
+        status: 401,
+      })
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const res = await POST(
+      new Request("https://app.test/api/portal/messages", {
+        method: "POST",
+        body: JSON.stringify({ case_id: "TEST-001", body: "Hello again" }),
+      })
+    );
+
+    // The client's message is saved regardless — the alert stays
+    // fire-and-forget — but the failure is now on the record.
+    expect(res.status).toBe(201);
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+    expect(String(errorSpy.mock.calls[0][0])).toContain("HTTP 401");
+    expect(String(errorSpy.mock.calls[0][0])).toContain("TEST-001");
+    errorSpy.mockRestore();
+  });
 });

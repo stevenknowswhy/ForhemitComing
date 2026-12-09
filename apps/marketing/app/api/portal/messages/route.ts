@@ -14,7 +14,14 @@ async function notifyAdminNewPortalMessage(params: {
   senderEmail: string | null;
 }): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return;
+  if (!apiKey) {
+    // Was a silent return until 2026-12-09: a missing key and a rejected
+    // send were indistinguishable from success. Log every failure path.
+    console.error(
+      "[portal-messages] alert skipped: RESEND_API_KEY is not set in this environment"
+    );
+    return;
+  }
 
   const to =
     process.env.AGENT_EMAIL?.trim() ||
@@ -22,7 +29,7 @@ async function notifyAdminNewPortalMessage(params: {
     "contact@forhemit.com";
 
   try {
-    await fetch(RESEND_API_URL, {
+    const res = await fetch(RESEND_API_URL, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -44,8 +51,25 @@ async function notifyAdminNewPortalMessage(params: {
           .join("\n"),
       }),
     });
-  } catch {
-    // Fire-and-forget: never fail the client's saved message if email fails.
+    if (!res.ok) {
+      // A rejected send (bad/restricted API key, unverified domain, …)
+      // resolves normally — fetch only throws on network errors — so
+      // without this check the failure is invisible everywhere: no email,
+      // no Resend log entry, no server log. (Found live 2026-12-09: the
+      // alert for a real client message never reached Resend and nothing
+      // anywhere recorded why.)
+      const detail = await res.text().catch(() => "");
+      console.error(
+        `[portal-messages] alert send failed: Resend HTTP ${res.status} for case ${params.caseId} to ${to}: ${detail.slice(0, 500)}`
+      );
+    }
+  } catch (err) {
+    // Fire-and-forget: never fail the client's saved message if email
+    // fails — but log it, so the failure is diagnosable after the fact.
+    console.error(
+      `[portal-messages] alert send threw for case ${params.caseId} to ${to}:`,
+      err
+    );
   }
 }
 
