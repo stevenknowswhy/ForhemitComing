@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
 import { updateSession } from "@/lib/supabase/middleware";
+import { needsMfaChallenge } from "@/lib/supabase/mfa";
 
 const markdownRoutes: Record<string, string> = {
   '/': `# Forhemit
@@ -78,7 +79,8 @@ const ADMIN_LOGOUT = "/admin/logout";
 
 async function adminAuthResponse(
   request: NextRequest,
-  supabaseUser: { app_metadata?: Record<string, unknown> } | null
+  supabaseUser: { app_metadata?: Record<string, unknown> } | null,
+  aal: { currentLevel: string | null; nextLevel: string | null } | null
 ): Promise<NextResponse | null> {
   const { pathname } = request.nextUrl;
   if (!pathname.startsWith("/admin")) return null;
@@ -91,7 +93,21 @@ async function adminAuthResponse(
   // Fail-closed: if neither is valid (including when ADMIN_TOKEN is unset),
   // redirect to /admin/login.
   const sbRole = supabaseUser?.app_metadata?.role;
-  if (sbRole === "admin") return null;
+  if (sbRole === "admin") {
+    // Step 6 MFA gate: an admin who has enrolled a verified TOTP factor
+    // must complete the code challenge in this session before any admin
+    // page is served. Sessions without an enrolled factor (aal1/aal1)
+    // and the ADMIN_TOKEN path below are unaffected. /login/mfa is not
+    // under /admin, so the challenge page itself can never loop here.
+    if (needsMfaChallenge(aal?.currentLevel, aal?.nextLevel)) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login/mfa";
+      url.search = "";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    return null;
+  }
 
   const secret = process.env.ADMIN_TOKEN;
   if (secret?.length) {
@@ -185,8 +201,11 @@ export async function middleware(request: NextRequest) {
   // ── Wave 6 Step 5: Supabase session refresh, running ALONGSIDE the
   // ADMIN_TOKEN gate below (which is unchanged). The refreshed-cookie
   // response is what the pass-through branches at the bottom return.
-  const { response: supabaseResponse, user: supabaseUser } =
-    await updateSession(request);
+  const {
+    response: supabaseResponse,
+    user: supabaseUser,
+    aal: supabaseAal,
+  } = await updateSession(request);
 
   // /portal/* requires a Supabase session; /admin/* dual-accepts either a
   // Supabase admin session or the existing ADMIN_TOKEN cookie (B3 Option A).
@@ -200,7 +219,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  const adminRes = await adminAuthResponse(request, supabaseUser);
+  const adminRes = await adminAuthResponse(request, supabaseUser, supabaseAal);
   if (adminRes) return adminRes;
 
   const blogRes = await blogSlugGuard(request);
