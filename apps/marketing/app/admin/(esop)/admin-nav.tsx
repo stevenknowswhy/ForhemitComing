@@ -23,6 +23,7 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
   { href: "/admin/blog", label: "Blog Posts" },
   { href: "/admin/client-access", label: "Client access" },
   { href: "/admin/messages", label: "Portal messages" },
+  { href: "/admin/security", label: "Security & MFA" },
 ];
 
 function isActive(pathname: string, href: string, exact?: boolean) {

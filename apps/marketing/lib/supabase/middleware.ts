@@ -6,6 +6,8 @@ import { getSupabasePublicConfig } from "./config";
 export interface SupabaseSession {
   response: NextResponse;
   user: User | null;
+  /** Authenticator assurance levels for this session (null when unknown). */
+  aal: { currentLevel: string | null; nextLevel: string | null } | null;
 }
 
 /**
@@ -22,7 +24,7 @@ export async function updateSession(
 ): Promise<SupabaseSession> {
   let response = NextResponse.next({ request });
   const config = getSupabasePublicConfig();
-  if (!config) return { response, user: null };
+  if (!config) return { response, user: null, aal: null };
 
   const supabase = createServerClient(config.url, config.key, {
     cookies: {
@@ -48,5 +50,26 @@ export async function updateSession(
     data: { user },
   } = await supabase.auth.getUser();
 
-  return { response, user };
+  // Assurance levels come from the session's own claims (no extra
+  // network call in supabase-js): nextLevel aal2 with currentLevel aal1
+  // means the user has a verified TOTP factor and still owes a code.
+  let aal: SupabaseSession["aal"] = null;
+  if (user) {
+    try {
+      const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (data) {
+        aal = {
+          currentLevel: data.currentLevel,
+          nextLevel: data.nextLevel,
+        };
+      }
+    } catch {
+      // Leave aal null: the admin gate then treats the session as it
+      // did before MFA existed, rather than locking the owner out on a
+      // claims-parsing failure.
+      aal = null;
+    }
+  }
+
+  return { response, user, aal };
 }
