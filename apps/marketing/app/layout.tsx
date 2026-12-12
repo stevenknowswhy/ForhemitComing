@@ -11,6 +11,8 @@ import { ThemeProvider, themeInitScript } from '@forhemit/shared/design-system'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SentryProvider } from './components/providers/SentryProvider'
 import { PostHogProvider } from './components/providers/PostHogProvider'
+import { ConsentBanner } from './components/analytics/ConsentBanner'
+import { ThirdPartyAnalytics } from './components/analytics/ThirdPartyAnalytics'
 import { env } from '@/lib/env'
 import { WebMCP } from '@/components/agent-readiness/WebMCP'
 
@@ -166,6 +168,8 @@ export default function RootLayout({
                   {children}
                   <SiteFooter />
                   <WebMCP />
+                  <ThirdPartyAnalytics />
+                  <ConsentBanner />
                 </HomeModalProvider>
               </ConvexClientProvider>
             </ErrorBoundary>
