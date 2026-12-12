@@ -19,7 +19,7 @@ export function PrivacyPageClient() {
             Privacy Policy
           </h1>
           <p className="mt-3 font-body text-caption text-dsmuted">
-            Last updated: November 17, 2026
+            Last updated: December 12, 2026
           </p>
         </div>
       </section>
@@ -106,25 +106,59 @@ export function PrivacyPageClient() {
                 Tracking and analytics
               </h2>
               <p className="mt-4 font-body text-copy leading-relaxed text-bodytext">
-                We use Vercel Analytics and PostHog to understand how this site
-                is used: which pages are read, and whether the steps toward an
-                application are completed. Vercel Analytics is cookieless.
-                PostHog records page views and the specific actions named on
-                this site, such as starting or completing the 2-Minute Check,
-                and it can record a masked replay of a visit so we can see
-                where a page confused someone. Form inputs are always masked
-                in those recordings, recording is off on account, portal, and
-                payment pages, and we never send PostHog your name, email,
-                company name, or anything you type into a form. Neither tool
-                identifies you to us, and neither follows you across other
-                websites. We set no advertising
-                trackers, and no other party collects information about your
-                activity across other websites through this site. If you buy the
-                Self Guided Transition Service, payment is handled by Stripe on
-                its own pages — your card details go to Stripe and never touch
-                our systems. Because the site does not track you across other
-                websites, it does not respond to browser &quot;Do Not Track&quot;
-                signals.
+                When you arrive, this site asks for your consent before any
+                analytics or advertising tool runs. Nothing described in this
+                section is collected until you press Accept in that banner.
+                If you press Reject, these tools stay off. You can change
+                your choice at any time with the Cookie Settings link in the
+                footer of every page.
+              </p>
+              <p className="mt-4 font-body text-copy leading-relaxed text-bodytext">
+                With your consent, we use three tools to understand how this
+                site is used and whether our outreach works. PostHog records
+                page views and the specific actions named on this site, such
+                as starting or completing the 2-Minute Check, and it can
+                record a masked replay of a visit so we can see where a page
+                confused someone. Form inputs are always masked in those
+                recordings, recording is off on account, portal, and payment
+                pages, and we never send PostHog your name, email, company
+                name, or anything you type into a form. Google Analytics
+                measures visits, pages read, and the same named actions, and
+                reports them to us in aggregate. The Meta Pixel tells Meta
+                that a visit or a named action happened here, so we can
+                measure our advertising and reach people who have shown
+                interest in employee ownership. Meta may combine that with
+                information from your Meta account and your activity on
+                other sites that use Meta tools, under{" "}
+                <a
+                  href="https://www.facebook.com/privacy/policy"
+                  className="text-action underline underline-offset-4 hover:opacity-80"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Meta&apos;s Privacy Policy
+                </a>
+                ; Google&apos;s use of data is described in{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  className="text-action underline underline-offset-4 hover:opacity-80"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Google&apos;s Privacy Policy
+                </a>
+                . You can also opt out of Google Analytics across the web
+                with Google&apos;s opt-out browser add-on, and control
+                Meta&apos;s use of off-Meta activity in your Meta account
+                settings.
+              </p>
+              <p className="mt-4 font-body text-copy leading-relaxed text-bodytext">
+                Separately, Vercel Analytics counts page visits for us. It
+                is cookieless, keeps no identifier on your device, and
+                cannot follow you across websites, so it runs without the
+                consent banner. If you buy the Self Guided Transition
+                Service, payment is handled by Stripe on its own pages.
+                Your card details go to Stripe and never touch our systems.
               </p>
             </section>
 

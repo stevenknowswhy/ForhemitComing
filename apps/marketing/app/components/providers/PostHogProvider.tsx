@@ -12,6 +12,7 @@ import {
 	isRecordingBlockedPath,
 	stripSensitiveProperties,
 } from "@/lib/analytics/posthog";
+import { useConsentChoice } from "@/lib/analytics/useConsent";
 
 let posthogInitialized = false;
 
@@ -27,13 +28,27 @@ let posthogInitialized = false;
  * - Session replay masks all inputs, and recording is stopped on portal,
  *   admin, login, and payment routes. Autocapture is off: nothing is
  *   captured that was not explicitly named by a caller.
+ * - Consent-gated (Stefano, 2026-12-12): PostHog is not initialised
+ *   until the visitor accepts analytics in the consent banner, and a
+ *   later rejection opts out and resets the anonymous identity.
  */
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname();
+	const consent = useConsentChoice();
 
 	useEffect(() => {
+		if (consent === "denied" && posthogInitialized) {
+			posthog.opt_out_capturing();
+			posthog.reset();
+			return;
+		}
+		if (consent !== "granted") return;
 		const config = getPostHogConfig();
 		if (!config || typeof window === "undefined") return;
+
+		if (posthogInitialized && posthog.has_opted_out_capturing()) {
+			posthog.opt_in_capturing();
+		}
 
 		if (!posthogInitialized) {
 			posthogInitialized = true;
@@ -62,7 +77,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 		window.addEventListener(ANALYTICS_EVENT_NAME, onAnalyticsEvent);
 		return () =>
 			window.removeEventListener(ANALYTICS_EVENT_NAME, onAnalyticsEvent);
-	}, []);
+	}, [consent]);
 
 	useEffect(() => {
 		if (!posthogInitialized || !pathname) return;

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Wordmark } from "./Wordmark";
+import { openConsentBanner } from "@/lib/analytics/consent";
 
 /**
  * The one footer (D225, gate G4), implementing the ruled pattern
@@ -157,6 +158,13 @@ export function SiteFooter() {
             <Link href="/privacy" className={LINK_CLASS}>
               Privacy
             </Link>
+            <button
+              type="button"
+              onClick={() => openConsentBanner()}
+              className={`${LINK_CLASS} cursor-pointer`}
+            >
+              Cookie Settings
+            </button>
             <Link href="/sitemap" className={LINK_CLASS}>
               Sitemap
             </Link>
