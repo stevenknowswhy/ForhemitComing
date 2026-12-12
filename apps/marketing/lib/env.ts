@@ -21,6 +21,8 @@ export const env = createEnv({
     NEXT_PUBLIC_CONVEX_URL: convexUrlSchema,
     NEXT_PUBLIC_CONVEX_SITE_URL: z.string().url().optional(),
     NEXT_PUBLIC_SITE_URL: z.string().url().optional(),
+    NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
+    NEXT_PUBLIC_POSTHOG_HOST: z.string().url().optional(),
   },
   runtimeEnv: {
     UPLOADTHING_TOKEN: process.env.UPLOADTHING_TOKEN,
@@ -34,6 +36,8 @@ export const env = createEnv({
       process.env.NEXT_PUBLIC_CONVEX_URL ?? "https://dummy.convex.cloud",
     NEXT_PUBLIC_CONVEX_SITE_URL: process.env.NEXT_PUBLIC_CONVEX_SITE_URL,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+    NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   },
   emptyStringAsUndefined: true,
 });
