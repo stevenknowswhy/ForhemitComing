@@ -12,6 +12,7 @@ import {
 } from "./intake-steps";
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
+import { trackEvent } from "@forhemit/shared/lib/analytics";
 
 import { useIntakeForm } from "./useIntakeForm";
 
@@ -50,7 +51,10 @@ export function ConfidentialIntakeModal({
 
 	/* W8 funnel: the modal mounting open is the application starting. */
 	useEffect(() => {
-		if (isOpen) track("application_started");
+		if (isOpen) {
+			track("application_started");
+			trackEvent("application_started");
+		}
 	}, [isOpen]);
 
 	const steps = state.path === "nda" ? NDA_STEPS : NON_NDA_STEPS;
@@ -68,6 +72,7 @@ export function ConfidentialIntakeModal({
 		if (nextStep?.id === "done") {
 			await submitIntake();
 			track("application_submitted");
+			trackEvent("application_submitted");
 		}
 		setState((s) => ({ ...s, stepIdx: s.stepIdx + 1 }));
 	};

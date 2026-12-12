@@ -106,10 +106,18 @@ export function PrivacyPageClient() {
                 Tracking and analytics
               </h2>
               <p className="mt-4 font-body text-copy leading-relaxed text-bodytext">
-                We use Vercel Analytics to understand how this site is used — which
-                pages are read, and whether the steps toward an application are
-                completed. It is cookieless, it does not identify you, and it
-                does not follow you across other websites. We set no advertising
+                We use Vercel Analytics and PostHog to understand how this site
+                is used: which pages are read, and whether the steps toward an
+                application are completed. Vercel Analytics is cookieless.
+                PostHog records page views and the specific actions named on
+                this site, such as starting or completing the 2-Minute Check,
+                and it can record a masked replay of a visit so we can see
+                where a page confused someone. Form inputs are always masked
+                in those recordings, recording is off on account, portal, and
+                payment pages, and we never send PostHog your name, email,
+                company name, or anything you type into a form. Neither tool
+                identifies you to us, and neither follows you across other
+                websites. We set no advertising
                 trackers, and no other party collects information about your
                 activity across other websites through this site. If you buy the
                 Self Guided Transition Service, payment is handled by Stripe on

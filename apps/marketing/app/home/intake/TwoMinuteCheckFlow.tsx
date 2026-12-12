@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
+import { trackEvent } from "@forhemit/shared/lib/analytics";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import {
@@ -123,6 +124,7 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
   /* W8 funnel: the flow only mounts when the check is opened. */
   useEffect(() => {
     track("check_started");
+    trackEvent("check_started");
   }, []);
 
   const metaSteps = metaStepsFor(meta.role);
@@ -220,6 +222,10 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
       /* W8 funnel: anonymous outcome only — same fields as the metadata
          capture, nothing that identifies the visitor or the company. */
       track("check_completed", {
+        result: failed.length === 0 ? "pass" : "not_yet",
+        role: meta.role ?? "founder",
+      });
+      trackEvent("check_completed", {
         result: failed.length === 0 ? "pass" : "not_yet",
         role: meta.role ?? "founder",
       });

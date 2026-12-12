@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
+import { trackEvent } from "@forhemit/shared/lib/analytics";
 
 /**
  * W8 funnel: Stripe sends the applicant to /payment/success only after a
@@ -11,6 +12,7 @@ import { track } from "@vercel/analytics";
 export function TrackPaymentCompleted() {
   useEffect(() => {
     track("payment_completed");
+    trackEvent("payment_completed");
   }, []);
   return null;
 }

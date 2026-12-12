@@ -10,6 +10,7 @@ import { HomeModalProvider } from './home/components/HomeModalProvider'
 import { ThemeProvider, themeInitScript } from '@forhemit/shared/design-system'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SentryProvider } from './components/providers/SentryProvider'
+import { PostHogProvider } from './components/providers/PostHogProvider'
 import { env } from '@/lib/env'
 import { WebMCP } from '@/components/agent-readiness/WebMCP'
 
@@ -148,6 +149,7 @@ export default function RootLayout({
         </a>
         <ThemeProvider>
           <SentryProvider>
+            <PostHogProvider>
             <ErrorBoundary>
               <ConvexClientProvider convexUrl={env.NEXT_PUBLIC_CONVEX_URL}>
                 {/* Phase 0c (D2 A): the Check/intake modal provider lives in
@@ -167,6 +169,7 @@ export default function RootLayout({
                 </HomeModalProvider>
               </ConvexClientProvider>
             </ErrorBoundary>
+            </PostHogProvider>
           </SentryProvider>
         </ThemeProvider>
         <Analytics />
