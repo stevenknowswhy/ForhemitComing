@@ -41,7 +41,7 @@ jobs:
 
       - name: Run Lighthouse CI against production server
         run: |
-          pnpm --filter forhemit-coming-soon start -- --hostname 127.0.0.1 --port 3000 >/tmp/lhci-next.log 2>&1 &
+          pnpm --filter forhemit-coming-soon exec next start --hostname 127.0.0.1 --port 3000 >/tmp/lhci-next.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
 
@@ -51,6 +51,6 @@ jobs:
             fi
             sleep 2
           done
-          curl -fsS http://127.0.0.1:3000/api/health >/dev/null
+          curl -fsS http://127.0.0.1:3000/api/health >/dev/null || { cat /tmp/lhci-next.log; exit 1; }
 
           npx --yes @lhci/cli@0.15.1 autorun --config=apps/marketing/lighthouserc.json
