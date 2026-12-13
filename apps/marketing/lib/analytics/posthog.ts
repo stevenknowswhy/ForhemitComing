@@ -13,6 +13,9 @@
  *   element text from intake forms can leak into an event.
  */
 
+import posthog from "posthog-js";
+import { getConsentChoice } from "./consent";
+
 /** Property keys that must never reach PostHog. Matched case-insensitively. */
 const SENSITIVE_KEYS = new Set([
 	"email",
@@ -72,4 +75,29 @@ export function getPostHogConfig(): { key: string; host: string } | null {
 		key,
 		host: process.env.NEXT_PUBLIC_POSTHOG_HOST || POSTHOG_PROXY_PATH,
 	};
+}
+
+/**
+ * The visitor's analytics identity for server-side reporting
+ * (2026-12-13): the consent choice plus the anonymous PostHog
+ * distinct ID, so the server can report the money events
+ * (application_submitted, payment_completed) under the same
+ * anonymous identity the visitor browsed with. Returns a null
+ * distinct ID unless consent was granted AND PostHog actually
+ * loaded; callers must treat anything but granted + ID as
+ * "do not report".
+ */
+export function getAnalyticsIdentity(): {
+	consent: "granted" | "denied" | null;
+	distinctId: string | null;
+} {
+	const consent = getConsentChoice();
+	if (consent !== "granted") return { consent, distinctId: null };
+	try {
+		const loaded = (posthog as unknown as { __loaded?: boolean }).__loaded;
+		if (!loaded) return { consent, distinctId: null };
+		return { consent, distinctId: posthog.get_distinct_id() ?? null };
+	} catch {
+		return { consent, distinctId: null };
+	}
 }

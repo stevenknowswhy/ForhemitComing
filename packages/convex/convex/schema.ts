@@ -172,6 +172,13 @@ export default defineSchema({
 		amountTotal: v.optional(v.number()), // cents, from the verified webhook
 		currency: v.optional(v.string()),
 		paidAt: v.optional(v.number()),
+		// Server-side analytics (2026-12-13): the payer's consent choice
+		// and anonymous PostHog distinct ID, attached from the payment
+		// success page so the webhook can report payment_completed
+		// server-side. Never personal data.
+		analyticsConsent: v.optional(v.string()),
+		posthogDistinctId: v.optional(v.string()),
+		analyticsReportedAt: v.optional(v.number()),
 		createdAt: v.number(),
 		updatedAt: v.number(),
 	})

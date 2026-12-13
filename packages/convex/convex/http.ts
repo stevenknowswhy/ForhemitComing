@@ -497,6 +497,16 @@ http.route({
 						internal.stripeCheckout.notifyPaymentReceived,
 						{ paymentId },
 					);
+					// Server-side payment_completed (2026-12-13): delayed
+					// 60s so the success page has time to attach the
+					// payer's analytics identity; the report itself is
+					// claim-guarded and consent-gated, so it sends at
+					// most once and only with granted consent.
+					await ctx.scheduler.runAfter(
+						60_000,
+						internal.analyticsEvents.reportPaymentCompleted,
+						{ paymentId },
+					);
 				}
 			} else if (event?.type === "checkout.session.expired") {
 				if (session.id) {

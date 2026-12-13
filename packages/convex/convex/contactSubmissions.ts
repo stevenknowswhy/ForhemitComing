@@ -33,6 +33,12 @@ export const submit = mutation({
     source: v.optional(v.string()),
     ipAddress: v.optional(v.string()),
     userAgent: v.optional(v.string()),
+    // Server-side analytics (2026-12-13): consent choice + anonymous
+    // PostHog distinct ID from the visitor's browser. Used only to
+    // schedule the application_submitted report; never stored on the
+    // submission record (see the destructure in the handler).
+    analyticsConsent: v.optional(v.string()),
+    posthogDistinctId: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     // Check for duplicate submissions from same email within last hour
@@ -47,12 +53,33 @@ export const submit = mutation({
       throw new Error("Duplicate submission: Please wait before submitting again");
     }
 
-    // Create the submission
+    // Create the submission (analytics fields are deliberately kept
+    // off the stored record: they exist only to schedule the report).
+    const { analyticsConsent, posthogDistinctId, ...recordArgs } = args;
     const submissionId = await ctx.db.insert("contactSubmissions", {
-      ...args,
+      ...recordArgs,
       status: "new",
       createdAt: Date.now(),
     });
+
+    // Server-side application_submitted (2026-12-13): only for the
+    // business-owners intake, only with granted consent and an
+    // anonymous distinct ID. Replaces the browser-fired event, which
+    // blockers could silently drop.
+    if (
+      args.source?.startsWith("business-owners-intake") &&
+      analyticsConsent === "granted" &&
+      posthogDistinctId
+    ) {
+      await ctx.scheduler.runAfter(
+        0,
+        internal.analyticsEvents.reportApplicationSubmitted,
+        {
+          distinctId: posthogDistinctId,
+          intakePath: args.source.replace("business-owners-intake-", ""),
+        },
+      );
+    }
 
     // Create audit log
     await ctx.db.insert("auditLogs", {

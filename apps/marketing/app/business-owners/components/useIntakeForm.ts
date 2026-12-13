@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import { useMutation, useAction } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { getAnalyticsIdentity } from "@/lib/analytics/posthog";
 export interface IntakeFormState {
 	path: "nda" | "light" | null;
 	stepIdx: number;
@@ -107,6 +108,11 @@ export function useIntakeForm(defaultPath?: "nda" | "light" | null) {
 		const f = state.form;
 		const nameParts = (f.name || "").trim().split(/\s+/);
 
+		// Server-side analytics (2026-12-13): pass the consent choice
+		// and anonymous PostHog distinct ID with the submission so the
+		// server can report application_submitted itself. Only sent
+		// when consent was granted and PostHog actually loaded.
+		const identity = getAnalyticsIdentity();
 		try {
 			await submitContact({
 				contactType: "business-owner",
@@ -118,6 +124,12 @@ export function useIntakeForm(defaultPath?: "nda" | "light" | null) {
 				interest: "esop-transition",
 				message: buildMessage(),
 				source: `business-owners-intake-${intakePath}`,
+				...(identity.consent === "granted" && identity.distinctId
+					? {
+							analyticsConsent: "granted",
+							posthogDistinctId: identity.distinctId,
+						}
+					: {}),
 			});
 		} catch (err) {
 			console.error("Convex submission error:", err);

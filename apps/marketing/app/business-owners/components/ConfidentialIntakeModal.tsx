@@ -72,7 +72,10 @@ export function ConfidentialIntakeModal({
 		if (nextStep?.id === "done") {
 			await submitIntake();
 			track("application_submitted");
-			trackEvent("application_submitted");
+			// No browser-side PostHog event here anymore (2026-12-13):
+			// application_submitted is reported server-side by Convex
+			// when the submission lands (consent-gated), so browser
+			// blockers cannot lose the money step of the funnel.
 		}
 		setState((s) => ({ ...s, stepIdx: s.stepIdx + 1 }));
 	};
