@@ -10,6 +10,7 @@ import {
 import {
 	getPostHogConfig,
 	isRecordingBlockedPath,
+	POSTHOG_READY_EVENT,
 	POSTHOG_UI_HOST,
 	stripSensitiveProperties,
 } from "@/lib/analytics/posthog";
@@ -49,6 +50,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
 		if (posthogInitialized && posthog.has_opted_out_capturing()) {
 			posthog.opt_in_capturing();
+			window.dispatchEvent(new Event(POSTHOG_READY_EVENT));
 		}
 
 		if (!posthogInitialized) {
@@ -66,7 +68,11 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 					maskAllInputs: true,
 					maskTextSelector: "[data-ph-mask]",
 				},
+				loaded: () => {
+					window.dispatchEvent(new Event(POSTHOG_READY_EVENT));
+				},
 			});
+			window.dispatchEvent(new Event(POSTHOG_READY_EVENT));
 		}
 
 		const onAnalyticsEvent = (raw: Event) => {
