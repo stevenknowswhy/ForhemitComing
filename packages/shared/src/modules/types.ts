@@ -99,11 +99,13 @@ export interface PhotoTabsProps {
   plansLink?: LinkProp;
 }
 
+export type NameItemProp = string | { name: string; href: string };
+
 export interface NamesGridProps {
   heading?: string;
   /** Caption stating these are examples, never endorsements (D200). */
   caption: string;
-  names: string[];
+  names: NameItemProp[];
 }
 
 export interface LatestWritingProps {

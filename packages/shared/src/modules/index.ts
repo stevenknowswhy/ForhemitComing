@@ -35,6 +35,7 @@ export type {
   StatsRowProps,
   PhotoTabProp,
   PhotoTabsProps,
+  NameItemProp,
   NamesGridProps,
   LatestWritingProps,
   ClosingPanelProps,
