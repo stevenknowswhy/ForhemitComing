@@ -1,15 +1,16 @@
 # Gitleaks configuration for ForhemitComing.
 # Extends the built-in default rule set; the only narrowings are the
-# verified false positives below. Real findings must still fail the scan.
+# verified false positives in the single allowlist below (this
+# Gitleaks version accepts one top-level allowlist). Real findings
+# must still fail the scan.
 [extend]
 useDefault = true
 
-[[allowlist]]
-description = "Application idempotency-key literal in the Convex test script (generated request token, not a service credential) - verified false positive of the generic-api-key rule"
-paths = '''^packages/convex/convex/testBusinessLog\.ts$'''
-
-[[allowlist]]
-description = "PostHog project token in the Convex server-side analytics module (PR #177). This is PostHog's public client key: write-only for event ingestion, and already shipped in the website's JavaScript bundle by design (the same value as the site's NEXT_PUBLIC_POSTHOG_KEY). Not a service credential. Scoped to the PUBLIC_PROJECT_TOKEN constant in this one file."
-paths = '''^packages/convex/convex/analyticsEvents\.ts$'''
+[allowlist]
+description = "Two verified false positives of the generic-api-key rule: (1) the application idempotency-key literal in the Convex test script (a generated request token, not a service credential); (2) the PostHog project token in the Convex server-side analytics module (PR #177) - PostHog's public client key, write-only for event ingestion, already shipped in the website's JavaScript bundle by design (the same value as the site's NEXT_PUBLIC_POSTHOG_KEY), not a service credential."
+paths = [
+  '''^packages/convex/convex/testBusinessLog\.ts$''',
+  '''^packages/convex/convex/analyticsEvents\.ts$''',
+]
 regexTarget = "line"
 regexes = ['''PUBLIC_PROJECT_TOKEN''']
