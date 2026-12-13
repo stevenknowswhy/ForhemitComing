@@ -111,7 +111,7 @@ function Dropdown({ value, options, ariaLabel, sheetTitle, icon, onPick }: DDPro
         <ChevronDown className="dd-chev" size={18} aria-hidden="true" />
       </button>
       <div className="dd-backdrop" onClick={() => setOpen(false)} />
-      <div id={listboxId} className="dd-pop" role="listbox" aria-label={ariaLabel}>
+      <div id={listboxId} className="dd-pop" role="listbox" aria-label={ariaLabel} tabIndex={0}>
         <div className="dd-sheet-title">{sheetTitle}</div>
         {options.map((o, i) => (
           <div

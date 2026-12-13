@@ -1,24 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
 	CONSENT_OPEN_EVENT,
 	setConsentChoice,
 	type ConsentChoice,
 } from "@/lib/analytics/consent";
+import { isRecordingBlockedPath } from "@/lib/analytics/posthog";
 import { useConsentChoice } from "@/lib/analytics/useConsent";
+
+const EMPTY_SUBSCRIBE = () => () => {};
 
 /**
  * The landing consent banner (Stefano, 2026-12-12).
  *
- * Shows on arrival until the visitor chooses, and again whenever the
- * footer "Cookie Settings" button reopens it. Accept turns the
- * analytics tools on (PostHog, Google Analytics, Meta Pixel);
- * Reject keeps them all off. Either choice is remembered on this
- * device and can be changed at any time from the footer.
+ * Shows after hydration on public pages until the visitor chooses, and
+ * again whenever the footer "Cookie Settings" button reopens it.
+ * Accept turns the analytics tools on (PostHog, Google Analytics,
+ * Meta Pixel); Reject keeps them all off. Either choice is remembered on
+ * this device and can be changed at any time from the footer.
  */
 export function ConsentBanner() {
+	const isClient = useSyncExternalStore(
+		EMPTY_SUBSCRIBE,
+		() => true,
+		() => false,
+	);
+	const pathname = usePathname();
 	const choice = useConsentChoice();
 	const [reopened, setReopened] = useState(false);
 	const [justChose, setJustChose] = useState<ConsentChoice | null>(null);
@@ -32,7 +42,11 @@ export function ConsentBanner() {
 		return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
 	}, []);
 
-	const visible = reopened || (choice === null && justChose === null);
+	if (!isClient) return null;
+
+	const onBlockedRoute = isRecordingBlockedPath(pathname ?? "");
+	const visible =
+		reopened || (!onBlockedRoute && choice === null && justChose === null);
 	if (!visible) return null;
 
 	const choose = (next: ConsentChoice) => {
@@ -62,14 +76,14 @@ export function ConsentBanner() {
 					<button
 						type="button"
 						onClick={() => choose("denied")}
-						className="cursor-pointer rounded-full border border-line px-5 py-2 font-body text-small text-bodytext"
+						className="cursor-pointer rounded-full border border-line px-5 py-2 font-body text-small text-bodytext focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
 					>
 						Reject
 					</button>
 					<button
 						type="button"
 						onClick={() => choose("granted")}
-						className="cursor-pointer rounded-full border border-action bg-action px-5 py-2 font-body text-small font-semibold text-onaction"
+						className="cursor-pointer rounded-full border border-actionbg bg-actionbg px-5 py-2 font-body text-small font-semibold text-onaction focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
 					>
 						Accept
 					</button>

@@ -480,15 +480,17 @@
   max-height: 264px;
   overflow: auto;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-4px);
   pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
   z-index: 50;
 }
 
 .cost-calc .dd.open .dd-pop {
   opacity: 1;
+  visibility: visible;
   transform: none;
   pointer-events: auto;
 }

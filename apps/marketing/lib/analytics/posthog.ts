@@ -47,8 +47,14 @@ export function stripSensitiveProperties(
 	return clean;
 }
 
-/** Routes where session recording must never run. */
-const RECORDING_BLOCKED_PREFIXES = ["/portal", "/admin", "/login", "/payment"];
+/** Routes where session recording and ad pixels must never run. */
+const RECORDING_BLOCKED_PREFIXES = [
+	"/portal",
+	"/admin",
+	"/login",
+	"/pay",
+	"/payment",
+];
 
 export function isRecordingBlockedPath(pathname: string): boolean {
 	return RECORDING_BLOCKED_PREFIXES.some(
