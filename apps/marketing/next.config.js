@@ -69,6 +69,25 @@ const nextConfig = {
       { source: '/blog/how-employees-pay-for-the-company', destination: '/how-employees-pay-for-the-company', permanent: true },
     ];
   },
+  // PostHog reverse proxy (Stefano, 2026-12-12): the browser sends
+  // analytics to this site's own /ingest path and Vercel forwards it
+  // to PostHog Cloud US. Direct calls to the PostHog host are dropped
+  // by Safari tracking prevention and most content blockers, which
+  // cost us every iPhone visit on launch day. Static assets (the
+  // recorder and survey modules) come from the assets host.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      {
+        source: '/ingest/static/:path*',
+        destination: 'https://us-assets.i.posthog.com/static/:path*',
+      },
+      {
+        source: '/ingest/:path*',
+        destination: 'https://us.i.posthog.com/:path*',
+      },
+    ];
+  },
   async headers() {
     return [
       {
