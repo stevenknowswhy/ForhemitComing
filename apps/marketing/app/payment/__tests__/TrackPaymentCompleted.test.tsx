@@ -1,36 +1,41 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { act, cleanup, render } from "@testing-library/react";
 import { setConsentChoice } from "@/lib/analytics/consent";
+import { POSTHOG_READY_EVENT } from "@/lib/analytics/posthog";
 
-const attachIdentityMock = vi.fn().mockResolvedValue({ ok: true });
-const trackMock = vi.fn();
-
-const posthogState = {
-	loaded: false,
-	optedOut: false,
-};
-
-const posthogMock = {
-	get __loaded() {
-		return posthogState.loaded;
-	},
-	init: vi.fn((_key: string, options?: { loaded?: () => void }) => {
-		posthogState.loaded = true;
-		options?.loaded?.();
-	}),
-	get_distinct_id: vi.fn(() => "anon-distinct-123"),
-	opt_out_capturing: vi.fn(() => {
-		posthogState.optedOut = true;
-	}),
-	opt_in_capturing: vi.fn(() => {
-		posthogState.optedOut = false;
-	}),
-	has_opted_out_capturing: vi.fn(() => posthogState.optedOut),
-	reset: vi.fn(),
-	capture: vi.fn(),
-	stopSessionRecording: vi.fn(),
-	startSessionRecording: vi.fn(),
-};
+const { attachIdentityMock, trackMock, posthogState, posthogMock } =
+	vi.hoisted(() => {
+		const state = {
+			loaded: false,
+			optedOut: false,
+		};
+		return {
+			attachIdentityMock: vi.fn().mockResolvedValue({ ok: true }),
+			trackMock: vi.fn(),
+			posthogState: state,
+			posthogMock: {
+				get __loaded() {
+					return state.loaded;
+				},
+				init: vi.fn((_key: string, options?: { loaded?: () => void }) => {
+					state.loaded = true;
+					options?.loaded?.();
+				}),
+				get_distinct_id: vi.fn(() => "anon-distinct-123"),
+				opt_out_capturing: vi.fn(() => {
+					state.optedOut = true;
+				}),
+				opt_in_capturing: vi.fn(() => {
+					state.optedOut = false;
+				}),
+				has_opted_out_capturing: vi.fn(() => state.optedOut),
+				reset: vi.fn(),
+				capture: vi.fn(),
+				stopSessionRecording: vi.fn(),
+				startSessionRecording: vi.fn(),
+			},
+		};
+	});
 
 vi.mock("next/navigation", () => ({
 	usePathname: () => "/payment/success",
@@ -134,5 +139,41 @@ describe("TrackPaymentCompleted", () => {
 		);
 		expect(attachIdentityMock).not.toHaveBeenCalled();
 		expect(posthogMock.init).not.toHaveBeenCalled();
+	});
+
+	it("retries attaching identity on a subsequent ready event if the first mutation transiently fails, and stops after success", async () => {
+		setConsentChoice("granted");
+		attachIdentityMock.mockRejectedValueOnce(new Error("transient network error"));
+
+		const { PostHogProvider } = await import(
+			"../../components/providers/PostHogProvider"
+		);
+		const { TrackPaymentCompleted } = await import("../TrackPaymentCompleted");
+
+		render(
+			<PostHogProvider>
+				<TrackPaymentCompleted />
+			</PostHogProvider>,
+		);
+
+		await act(async () => {
+			await Promise.resolve();
+			await Promise.resolve();
+		});
+		expect(attachIdentityMock).toHaveBeenCalledTimes(1);
+
+		await act(async () => {
+			window.dispatchEvent(new Event(POSTHOG_READY_EVENT));
+			await Promise.resolve();
+			await Promise.resolve();
+		});
+		expect(attachIdentityMock).toHaveBeenCalledTimes(2);
+
+		await act(async () => {
+			window.dispatchEvent(new Event(POSTHOG_READY_EVENT));
+			await Promise.resolve();
+			await Promise.resolve();
+		});
+		expect(attachIdentityMock).toHaveBeenCalledTimes(2);
 	});
 });

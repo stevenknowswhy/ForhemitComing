@@ -26,6 +26,7 @@ export function TrackPaymentCompleted() {
 	const attachIdentity = useMutation(api.stripeCheckout.attachAnalyticsIdentity);
 	const vercelTrackedRef = useRef(false);
 	const attachedRef = useRef(false);
+	const inFlightRef = useRef(false);
 
 	useEffect(() => {
 		if (!vercelTrackedRef.current) {
@@ -33,29 +34,33 @@ export function TrackPaymentCompleted() {
 			track("payment_completed");
 		}
 		const tryAttach = () => {
-			if (attachedRef.current) return;
+			if (attachedRef.current || inFlightRef.current) return;
 			const paymentId = new URLSearchParams(window.location.search).get(
 				"payment",
 			);
 			if (!paymentId) return;
 			const identity = getAnalyticsIdentity();
 			if (identity.consent !== "granted" || !identity.distinctId) return;
-			attachedRef.current = true;
+			inFlightRef.current = true;
 			attachIdentity({
 				paymentId: paymentId as Id<"selfServicePayments">,
 				consent: "granted",
 				distinctId: identity.distinctId,
-			}).catch(() => {
-				// The webhook's delayed report is the backstop; a failed
-				// attach only means this payment is not attributed.
-			});
+			})
+				.then(() => {
+					attachedRef.current = true;
+				})
+				.catch(() => {
+					// The webhook's delayed report is the backstop; leave
+					// attachedRef false so a later POSTHOG_READY_EVENT can retry.
+				})
+				.finally(() => {
+					inFlightRef.current = false;
+				});
 		};
+		window.addEventListener(POSTHOG_READY_EVENT, tryAttach);
 		tryAttach();
-		if (!attachedRef.current) {
-			window.addEventListener(POSTHOG_READY_EVENT, tryAttach);
-			return () =>
-				window.removeEventListener(POSTHOG_READY_EVENT, tryAttach);
-		}
+		return () => window.removeEventListener(POSTHOG_READY_EVENT, tryAttach);
 		// attachIdentity is stable (Convex useMutation); run once.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
