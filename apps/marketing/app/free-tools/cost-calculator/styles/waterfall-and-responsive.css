@@ -1,4 +1,4 @@
-/* Closing-statement waterfall rows emitted by engine.ts */
+/* Closing-statement waterfall rows, stepper, CTA & mobile breakpoints */
 .cost-calc .wsec {
   margin-top: 1rem;
   padding: 0.5rem 0 0.375rem;
@@ -56,7 +56,7 @@
 
 .cost-calc .vscard {
   border: 1px solid var(--cc-line);
-  border-radius: var(--radius-token);
+  border-radius: 10px;
   padding: 1.25rem;
   background: var(--cc-ground);
 }
@@ -106,7 +106,7 @@
   background: var(--cc-band);
   color: var(--cc-ink);
   border: 1px solid var(--cc-action);
-  border-radius: var(--radius-token);
+  border-radius: 8px;
   padding: 1rem 1.125rem;
 }
 
@@ -116,14 +116,23 @@
 }
 
 .cost-calc .statenote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
   font-size: var(--text-caption);
   line-height: 1.55;
   margin-top: 0.75rem;
   padding: 0.75rem 0.875rem;
-  border-radius: var(--radius-token);
+  border-radius: 8px;
   background: var(--cc-band);
   border: 1px solid var(--cc-line);
   color: var(--cc-ink);
+}
+
+.cost-calc .statenote svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cc-action);
 }
 
 .cost-calc .statenote.warn {
@@ -132,10 +141,17 @@
   color: var(--cc-error);
 }
 
+.cost-calc .statenote.warn svg {
+  color: var(--cc-error);
+}
+
+/* Bottom conversion CTA card */
 .cost-calc .lead {
-  margin-top: 1.5rem;
-  border-top: 1px solid var(--cc-line);
-  padding-top: 1.25rem;
+  margin-top: 1.75rem;
+  padding: 1.375rem;
+  border-radius: 10px;
+  border: 1px solid var(--cc-action);
+  background: var(--cc-band);
 }
 
 .cost-calc .lead h3 {
@@ -150,7 +166,22 @@
   font-size: var(--text-small);
   color: var(--cc-body);
   line-height: 1.6;
-  margin: 0 0 0.875rem;
+  margin: 0 0 1rem;
+}
+
+.cost-calc .cc-lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cost-calc .cc-text-link {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--cc-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .cost-calc .small {
@@ -160,21 +191,17 @@
   margin: 1.125rem 0 0;
 }
 
-.cost-calc .small-accent {
-  color: var(--cc-action);
-  font-weight: 600;
-}
-
+/* Interactive Icon Stepper */
 .cost-calc .gates {
   display: flex;
   position: relative;
-  margin: 1rem 0 0.25rem;
+  margin: 0.875rem 0 0.25rem;
 }
 
 .cost-calc .gates::before {
   content: "";
   position: absolute;
-  top: 13px;
+  top: 16px;
   left: 10%;
   right: 10%;
   height: 1px;
@@ -183,53 +210,66 @@
 
 .cost-calc .gate {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   position: relative;
   z-index: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--cc-font);
+  cursor: default;
 }
 
-.cost-calc .gate i {
-  display: block;
-  width: 26px;
-  height: 26px;
+.cost-calc .gate.done {
+  cursor: pointer;
+}
+
+.cost-calc .gate-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   margin: 0 auto 0.375rem;
   border-radius: 50%;
   background: var(--cc-surface);
   border: 2px solid var(--cc-line-strong);
+  color: var(--cc-muted);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.cost-calc .gate.done i {
+.cost-calc .gate.done .gate-dot {
   background: var(--cc-action-bg);
   border-color: var(--cc-action-bg);
-}
-
-.cost-calc .gate.done i::after {
-  content: "\2713";
   color: var(--cc-on-action);
-  font-size: 13px;
-  font-style: normal;
-  line-height: 22px;
-  display: block;
-  text-align: center;
 }
 
-.cost-calc .gate.now i {
+.cost-calc .gate.now .gate-dot {
   border-color: var(--cc-action);
+  color: var(--cc-action);
   box-shadow: 0 0 0 3px var(--cc-band);
 }
 
-.cost-calc .gate span {
+.cost-calc .gate-lbl {
+  display: block;
   font-size: 11px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--cc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.cost-calc .gate.done span {
+.cost-calc .gate.done .gate-lbl {
   color: var(--cc-body);
 }
 
-.cost-calc .gate.now span {
+.cost-calc .gate.now .gate-lbl {
   color: var(--cc-ink);
   font-weight: 700;
 }
@@ -237,17 +277,20 @@
 .cost-calc .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 0.4375rem;
+  margin-top: 0.875rem;
 }
 
 .cost-calc .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-family: var(--cc-font);
   font-size: var(--text-caption);
   border: 1px solid var(--cc-line);
   background: var(--cc-ground);
-  border-radius: var(--radius-token);
-  padding: 0.375rem 0.6875rem;
+  border-radius: 999px;
+  padding: 0.3125rem 0.75rem;
   cursor: pointer;
   color: var(--cc-body);
 }
@@ -260,14 +303,19 @@
   color: var(--cc-action);
 }
 
+.cost-calc .chip-edit {
+  margin-left: 0.25rem;
+  color: var(--cc-muted);
+}
+
 /* Data bars: greens-only palette (D28) */
 .cost-calc .relstrip {
-  margin: 0.75rem 0 0.25rem;
+  margin: 0.875rem 0 0.25rem;
 }
 
 .cost-calc .relrow {
   display: grid;
-  grid-template-columns: 124px 1fr;
+  grid-template-columns: 120px 1fr;
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.5rem;
@@ -278,7 +326,7 @@
 .cost-calc .relbar {
   height: 8px;
   background: var(--cc-band);
-  border-radius: var(--radius-token);
+  border-radius: 999px;
   overflow: hidden;
 }
 
@@ -286,7 +334,7 @@
   display: block;
   height: 100%;
   background: var(--cc-action);
-  border-radius: var(--radius-token);
+  border-radius: 999px;
   width: 0;
   transition: width 0.7s ease;
 }
@@ -301,27 +349,60 @@
 
 @media (max-width: 640px) {
   .cost-calc {
-    padding: 2rem 1rem 3.5rem;
+    padding: 1.75rem 0.875rem 3.5rem;
   }
 
   .cost-calc .card {
-    padding: 1.25rem;
+    padding: 1.125rem;
   }
 
-  .cost-calc .acc-price {
-    font-size: var(--text-copy);
+  .cost-calc .cc-toolbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
   }
 
-  .cost-calc .acc-name {
-    font-size: var(--text-copy);
+  .cost-calc .cc-icon-btn {
+    padding: 0.375rem 0.25rem;
+    font-size: 12px;
+  }
+
+  .cost-calc .cc-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cost-calc .acc-head {
     padding: 0.875rem;
   }
 
+  .cost-calc .acc-right {
+    order: 3;
+    flex-basis: 100%;
+    text-align: left;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--cc-line-light);
+  }
+
+  .cost-calc .acc-price {
+    font-size: var(--text-copy);
+  }
+
+  .cost-calc .acc-title {
+    font-size: var(--text-copy);
+  }
+
   .cost-calc .acc-pad {
     padding: 0.125rem 0.875rem 1rem;
+  }
+
+  .cost-calc .gate-lbl {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    width: 100%;
+  }
+
+  .cost-calc .tab small {
+    display: none;
   }
 
   .cost-calc .wline {
@@ -332,6 +413,16 @@
   .cost-calc .wline span:last-child {
     text-align: left;
     white-space: normal;
+  }
+
+  .cost-calc .cc-lead-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cost-calc .cc-text-link {
+    text-align: center;
+    padding: 0.375rem 0;
   }
 }
 
@@ -345,10 +436,9 @@
   .cost-calc .dd-backdrop,
   .cost-calc .acc-body,
   .cost-calc .acc-chev,
-  .cost-calc .info-tip,
   .cost-calc .pbar i,
   .cost-calc .tab,
-  .cost-calc .pill,
+  .cost-calc .cc-tile,
   .cost-calc .btn,
   .cost-calc .dd-btn {
     transition: none;
