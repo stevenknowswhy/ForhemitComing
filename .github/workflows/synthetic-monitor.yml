@@ -1,0 +1,83 @@
+name: Synthetic Monitor
+
+on:
+  schedule:
+    # Run every 6 hours at minute 17
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Target URL to verify"
+        required: false
+        default: "https://www.forhemit.com"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: synthetic-monitor
+  cancel-in-progress: false
+
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SYNTHETIC_BASE_URL: ${{ inputs.base_url || 'https://www.forhemit.com' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter forhemit-coming-soon exec playwright install --with-deps chromium
+
+      - name: Run read-only synthetic monitor against live site
+        run: pnpm --filter forhemit-coming-soon exec playwright test --config=playwright.synthetic.config.ts
+
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-playwright-report
+          path: |
+            apps/marketing/playwright-report
+            apps/marketing/test-results
+          retention-days: 7
+
+      - name: Alert or update GitHub Issue on scheduled failure
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create "synthetic-alert" --color "d93f0b" --description "Live synthetic monitor failure" 2>/dev/null || true
+          OPEN_ISSUE=$(gh issue list --label "synthetic-alert" --state open --limit 1 --json number --jq '.[0].number // empty')
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$OPEN_ISSUE" ]; then
+            gh issue comment "$OPEN_ISSUE" --body "Synthetic monitor still failing against \`${SYNTHETIC_BASE_URL}\`: ${RUN_URL}"
+          else
+            gh issue create \
+              --label "synthetic-alert" \
+              --title "Live synthetic monitor failing on ${SYNTHETIC_BASE_URL}" \
+              --body "Scheduled read-only Playwright checks against \`${SYNTHETIC_BASE_URL}\` failed. Inspect run logs and failure artifacts: ${RUN_URL}"
+          fi
+
+      - name: Auto-close alert issue on scheduled recovery
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN_ISSUE=$(gh issue list --label "synthetic-alert" --state open --limit 1 --json number --jq '.[0].number // empty')
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$OPEN_ISSUE" ]; then
+            gh issue close "$OPEN_ISSUE" --comment "Synthetic monitor recovered on ${RUN_URL}."
+          fi

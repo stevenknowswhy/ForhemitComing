@@ -96,7 +96,8 @@ async function sendInviteEmail(params: {
   )}&type=magiclink`;
   const loginUrl = `${siteOrigin}/login`;
 
-  const res = await fetch(RESEND_API_URL, {
+  const resendApiUrl = process.env.RESEND_API_URL?.trim() || RESEND_API_URL;
+  const res = await fetch(resendApiUrl, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,

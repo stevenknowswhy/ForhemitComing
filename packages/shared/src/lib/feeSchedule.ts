@@ -34,7 +34,7 @@ export const FEE_TIERS = [
 	},
 	{
 		tier: 3 as const,
-		maxEbitda: 15_000_000,
+		maxEbitda: Number.POSITIVE_INFINITY,
 		totalFee: 125_000,
 		rangeLabel: "EBITDA $10M and above",
 	},
@@ -49,6 +49,11 @@ export const FEE_MILESTONES = {
 } as const;
 
 export function getTier(ebitda: number): 1 | 2 | 3 {
+	if (!Number.isFinite(ebitda) || ebitda < 0) {
+		throw new RangeError(
+			`EBITDA must be a finite non-negative number, received: ${ebitda}`,
+		);
+	}
 	for (const t of FEE_TIERS) {
 		if (ebitda < t.maxEbitda) return t.tier;
 	}
