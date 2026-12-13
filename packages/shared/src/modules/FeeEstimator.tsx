@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { calculateFees, getTierRangeLabel } from "../lib/feeSchedule";
 import { Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
 import type {
   FeeEstimatorProps,
@@ -23,28 +24,6 @@ function formatCurrency(amount: number): string {
 
 function formatMillions(millions: number): string {
   return Number.isInteger(millions) ? `$${millions}M` : `$${millions.toFixed(1)}M`;
-}
-
-function getTierInfo(ebitdaMillions: number) {
-  if (ebitdaMillions < 5) {
-    return {
-      tier: 1,
-      rangeLabel: "EBITDA under $5M",
-      totalFee: 75_000,
-    };
-  }
-  if (ebitdaMillions < 10) {
-    return {
-      tier: 2,
-      rangeLabel: "EBITDA $5M to under $10M",
-      totalFee: 100_000,
-    };
-  }
-  return {
-    tier: 3,
-    rangeLabel: "EBITDA $10M and above",
-    totalFee: 125_000,
-  };
 }
 
 /**
@@ -70,11 +49,16 @@ export function FeeEstimator({
   );
   const [multiple, setMultiple] = useState<number>(5);
 
-  const tierInfo = getTierInfo(ebitdaMillions);
-  const retainer = Math.round(tierInfo.totalFee * 0.2);
-  const gate1 = Math.round(tierInfo.totalFee * 0.15);
-  const gate2 = Math.round(tierInfo.totalFee * 0.15);
-  const closing = Math.round(tierInfo.totalFee * 0.5);
+  const feeBreakdown = calculateFees(ebitdaMillions * 1_000_000);
+  const tierInfo = {
+    tier: feeBreakdown.tier,
+    rangeLabel: getTierRangeLabel(feeBreakdown.tier),
+    totalFee: feeBreakdown.totalFee,
+  };
+  const retainer = feeBreakdown.retainer;
+  const gate1 = feeBreakdown.validation;
+  const gate2 = feeBreakdown.commitment;
+  const closing = feeBreakdown.success;
 
   const illustrativeEv = ebitdaMillions * 1_000_000 * multiple;
   const illustrativeBankerFee = Math.round(illustrativeEv * ILLUSTRATIVE_BANKER_RATE);

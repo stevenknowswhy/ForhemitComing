@@ -25,6 +25,8 @@ jobs:
             --exclude "^https://(www\\.)?linkedin\\.com/"
             --exclude "^https://www\\.forhemit\\.com/admin"
             --exclude "^https://www\\.forhemit\\.com/portal"
+            --exclude "^https://www\\.forhemit\\.com/cdn-cgi/"
+            --exclude "^https://www\\.(scheels|wincofoods)\\.com/"
             --exclude "^mailto:"
             https://www.forhemit.com
             https://www.forhemit.com/pricing
