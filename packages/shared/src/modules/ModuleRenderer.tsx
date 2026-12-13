@@ -4,6 +4,7 @@ import { Columns } from "./Columns";
 import { DataTable } from "./DataTable";
 import { DisclosureList } from "./DisclosureList";
 import { FaqRows } from "./FaqRows";
+import { FeeEstimator } from "./FeeEstimator";
 import { Hero } from "./Hero";
 import { LinkGroups } from "./LinkGroups";
 import { LatestWriting } from "./LatestWriting";
@@ -45,6 +46,7 @@ const REGISTRY: Record<ModuleInstance["type"], ModuleComponent> = {
   dataTable: DataTable,
   plans: Plans,
   pricingTabs: PricingTabs,
+  feeEstimator: FeeEstimator,
 };
 
 /**

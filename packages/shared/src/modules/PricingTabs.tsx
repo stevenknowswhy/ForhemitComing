@@ -11,13 +11,64 @@ import type {
 } from "./types";
 
 /**
- * The pricing detail tabs (D129): the restyled tab bar holds the
- * no-close failsafe, the full fee picture, and the plan comparison.
- * Tabs work by click and arrow keys and are hash-linked (D188, D235):
- * selecting a tab writes its id to the URL hash, and landing on (or
- * linking to) /pricing#<tab-id> opens that tab and scrolls the module
- * into view. Every panel renders in the DOM (inactive panels are
- * `hidden`), so each tab's aria-controls always resolves.
+ * Touch- and keyboard-friendly glossary item used in the Full Fee Picture tab.
+ * Clicking or tapping toggles an inline explanation panel directly below the
+ * item row so definitions never clip or overflow on mobile viewports.
+ */
+function FeeGlossaryItem({
+  tipId,
+  label,
+  tag,
+  tip,
+}: {
+  tipId: string;
+  label: string;
+  tag?: string;
+  tip: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <li className="border-t border-linelight py-3.5 first:border-t-0">
+      <div className="flex items-baseline justify-between gap-4 font-body text-copy text-bodytext">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={tipId}
+          onClick={() => setOpen((prev) => !prev)}
+          className="inline-flex min-h-[36px] items-center gap-2 text-left font-medium text-dsink underline decoration-action/50 decoration-dotted underline-offset-4 hover:decoration-action"
+        >
+          <span>{label}</span>
+          <span
+            aria-hidden="true"
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line bg-band text-[12px] font-bold text-action"
+          >
+            {open ? "−" : "?"}
+          </span>
+        </button>
+        {tag && (
+          <span className="shrink-0 rounded-full bg-band px-2.5 py-0.5 text-caption font-semibold text-dsmuted">
+            {tag}
+          </span>
+        )}
+      </div>
+      {open && (
+        <p
+          id={tipId}
+          className="mt-2.5 rounded-lg bg-band/70 px-3.5 py-2.5 font-body text-small leading-relaxed text-bodytext"
+        >
+          {tip}
+        </p>
+      )}
+    </li>
+  );
+}
+
+/**
+ * The pricing detail tabs (D129): holds the no-close failsafe, the full fee
+ * picture, and the plan comparison. Tabs work by click and arrow keys and are
+ * hash-linked (#failsafe, #fee-picture, #compare). Every panel renders in the
+ * DOM (inactive panels are `hidden`), so each tab's aria-controls resolves.
  */
 export function PricingTabs({
   id,
@@ -49,9 +100,6 @@ export function PricingTabs({
     [props.tabs]
   );
 
-  // Hash-linking (D188): a #<tab-id> hash — on landing or via an
-  // in-page link such as the Managed column's "See all payment rules"
-  // (#failsafe) — opens that tab and brings the module into view.
   useEffect(() => {
     const applyHash = () => {
       const hash = window.location.hash.slice(1);
@@ -88,7 +136,7 @@ export function PricingTabs({
       <div
         role="tablist"
         aria-label={props.heading ?? "Pricing details"}
-        className="mt-12 flex flex-wrap gap-x-10 border-b border-line"
+        className="mt-10 flex flex-wrap gap-2 border-b border-line pb-4"
       >
         {props.tabs.map((tab, i) => {
           const selected = tab.id === active.id;
@@ -105,10 +153,10 @@ export function PricingTabs({
               tabIndex={selected ? 0 : -1}
               onClick={() => select(tab.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`-mb-px border-b-2 pb-3 font-body text-copy font-semibold ${
+              className={`min-h-[44px] rounded-lg px-4 py-2 font-body text-small font-semibold transition-colors sm:text-copy ${
                 selected
-                  ? "border-action text-dsink"
-                  : "border-transparent text-dsmuted hover:text-dsink"
+                  ? "bg-actionbg text-onaction"
+                  : "border border-line bg-surface text-bodytext hover:border-linestrong hover:text-dsink"
               }`}
             >
               {tab.label}
@@ -124,94 +172,109 @@ export function PricingTabs({
           id={`${id}-panel-${tab.id}`}
           aria-labelledby={`${id}-tab-${tab.id}`}
           hidden={tab.id !== active.id}
-          className="mt-10"
+          className="mt-8"
         >
-          <Panel tab={tab} />
+          <Panel moduleId={id} tab={tab} />
         </div>
       ))}
     </ModuleShell>
   );
 }
 
-function Panel({ tab }: { tab: PricingTabProp }) {
+function Panel({ moduleId, tab }: { moduleId: string; tab: PricingTabProp }) {
   return (
     <div>
-      <h3 className="max-w-prose font-body text-lede font-semibold leading-snug text-dsink">
+      <h3 className="max-w-prose font-body text-subhead font-semibold leading-snug text-dsink">
         {tab.heading}
       </h3>
       {tab.lede && (
-        <p className="mt-4 max-w-prose font-body text-copy leading-relaxed text-bodytext">
+        <p className="mt-3 max-w-prose font-body text-copy leading-relaxed text-bodytext">
           {tab.lede}
         </p>
       )}
 
       {tab.milestones && (
-        <ol className="mt-10 grid gap-10 sm:grid-cols-2 makena:grid-cols-4 makena:gap-8">
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 makena:grid-cols-4">
           {tab.milestones.map((m, i) => (
-            <li key={i} className="border-t-2 border-linestrong pt-5">
+            <li
+              key={i}
+              className="rounded-xl border border-line bg-surface p-5 shadow-sm"
+            >
               <p className="font-body text-lede font-semibold tabular-nums text-action">
                 {m.label}
               </p>
               <p className="mt-2 font-body text-copy font-semibold text-dsink">{m.title}</p>
-              <p className="mt-2 font-body text-copy leading-relaxed text-bodytext">{m.body}</p>
+              <p className="mt-2 font-body text-small leading-relaxed text-bodytext">{m.body}</p>
             </li>
           ))}
         </ol>
       )}
 
       {tab.rules && (
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 makena:gap-8">
-          {tab.rules.map((r, i) => (
-            <div key={i} className="border-t border-line pt-5">
-              <p className="font-body text-copy font-semibold text-dsink">
-                <span aria-hidden="true" className="mr-3 text-action">
-                  {r.marker}
-                </span>
-                {r.title}
-              </p>
-              <p className="mt-2 font-body text-copy leading-relaxed text-bodytext">{r.body}</p>
-            </div>
-          ))}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {tab.rules.map((r, i) => {
+            const isProtection = r.marker === "✓";
+            return (
+              <div
+                key={i}
+                className={`rounded-xl border p-5 ${
+                  isProtection
+                    ? "border-action/30 bg-band/60"
+                    : "border-line bg-surface"
+                }`}
+              >
+                <p className="font-body text-copy font-semibold text-dsink">
+                  <span aria-hidden="true" className="mr-2.5 text-action">
+                    {r.marker}
+                  </span>
+                  {r.title}
+                </p>
+                <p className="mt-2 font-body text-small leading-relaxed text-bodytext">
+                  {r.body}
+                </p>
+              </div>
+            );
+          })}
         </div>
       )}
 
       {tab.feeColumns && (
-        <div className="mt-10 grid gap-12 makena:grid-cols-2 makena:gap-0">
-          {tab.feeColumns.map((col, i) => (
+        <div className="mt-8 grid gap-6 makena:grid-cols-2">
+          {tab.feeColumns.map((col, colIndex) => (
             <div
               key={col.title}
-              className={
-                i === 0
-                  ? "makena:border-r makena:border-line makena:pr-12"
-                  : "makena:pl-12"
-              }
+              className="rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-7"
             >
               <h4 className="font-body text-lede font-semibold leading-snug text-dsink">
                 {col.title}
               </h4>
-              <p className="mt-3 font-body text-copy leading-relaxed text-bodytext">
+              <p className="mt-2 font-body text-small leading-relaxed text-bodytext">
                 {col.intro}
               </p>
               <ul className="mt-5">
-                {col.items.map((item) => (
-                  <li
-                    key={item.label}
-                    className="flex items-baseline justify-between gap-6 border-t border-line py-3 font-body text-copy text-bodytext"
-                  >
-                    {item.tip ? (
-                      <span className="fee-tip" tabIndex={0} data-tip={item.tip}>
-                        {item.label}
-                      </span>
-                    ) : (
+                {col.items.map((item, itemIndex) =>
+                  item.tip ? (
+                    <FeeGlossaryItem
+                      key={item.label}
+                      tipId={`${moduleId}-${tab.id}-tip-${colIndex}-${itemIndex}`}
+                      label={item.label}
+                      tag={item.tag}
+                      tip={item.tip}
+                    />
+                  ) : (
+                    <li
+                      key={item.label}
+                      className="flex items-baseline justify-between gap-4 border-t border-linelight py-3.5 font-body text-copy text-bodytext first:border-t-0"
+                    >
                       <span>{item.label}</span>
-                    )}
-                    {item.tag && (
-                      <span className="shrink-0 text-small font-semibold text-dsmuted">
-                        {item.tag}
-                      </span>
-                    )}
-                  </li>
-                ))}
+                      {item.tag && (
+                        <span className="shrink-0 rounded-full bg-band px-2.5 py-0.5 text-caption font-semibold text-dsmuted">
+                          {item.tag}
+                        </span>
+                      )}
+                    </li>
+                  )
+                )}
               </ul>
             </div>
           ))}
@@ -219,45 +282,78 @@ function Panel({ tab }: { tab: PricingTabProp }) {
       )}
 
       {tab.compareRows && tab.compareColumns && (
-        <div className="mt-10 overflow-x-auto">
-          <table className="w-full border-collapse font-body text-copy">
-            <thead>
-              <tr>
-                {tab.compareColumns.map((c, i) => (
-                  <th
-                    key={i}
-                    scope="col"
-                    className="border-b-2 border-linestrong py-3 pr-4 text-left font-semibold text-dsink"
-                  >
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {tab.compareRows.map((row) => (
-                <tr key={row.label}>
-                  <th
-                    scope="row"
-                    className="border-b border-line py-4 pr-4 text-left font-semibold text-dsink"
-                  >
-                    {row.label}
-                  </th>
-                  <td className="border-b border-line py-4 pr-4 leading-relaxed text-bodytext">
-                    {row.selfGuided}
-                  </td>
-                  <td className="border-b border-line py-4 leading-relaxed text-bodytext">
-                    {row.managed}
-                  </td>
+        <>
+          {/* Desktop table */}
+          <div className="mt-8 hidden overflow-hidden rounded-xl border border-line bg-surface shadow-sm makena:block">
+            <table className="w-full border-collapse font-body text-copy">
+              <thead>
+                <tr className="bg-band/70">
+                  {tab.compareColumns.map((c, i) => (
+                    <th
+                      key={i}
+                      scope="col"
+                      className={`border-b border-line px-6 py-4 text-left font-semibold text-dsink ${
+                        i === 2 ? "bg-band" : ""
+                      }`}
+                    >
+                      {c}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {tab.compareRows.map((row) => (
+                  <tr key={row.label} className="border-b border-linelight last:border-b-0">
+                    <th
+                      scope="row"
+                      className="px-6 py-4 text-left font-semibold text-dsink"
+                    >
+                      {row.label}
+                    </th>
+                    <td className="px-6 py-4 leading-relaxed text-bodytext">
+                      {row.selfGuided}
+                    </td>
+                    <td className="bg-band/35 px-6 py-4 font-medium leading-relaxed text-dsink">
+                      {row.managed}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile stacked comparison cards (zero horizontal scroll) */}
+          <div className="mt-6 space-y-4 makena:hidden">
+            {tab.compareRows.map((row) => (
+              <div
+                key={row.label}
+                className="rounded-xl border border-line bg-surface p-4 shadow-sm"
+              >
+                <p className="font-body text-copy font-semibold text-dsink">
+                  {row.label}
+                </p>
+                <dl className="mt-3 space-y-2.5 border-t border-linelight pt-3 font-body text-small">
+                  <div>
+                    <dt className="text-caption font-bold uppercase tracking-wider text-dsmuted">
+                      {tab.compareColumns?.[1] ?? "Self Guided"}
+                    </dt>
+                    <dd className="mt-0.5 text-bodytext">{row.selfGuided}</dd>
+                  </div>
+                  <div className="rounded-lg bg-band/55 p-2.5">
+                    <dt className="text-caption font-bold uppercase tracking-wider text-action">
+                      {tab.compareColumns?.[2] ?? "Managed"}
+                    </dt>
+                    <dd className="mt-0.5 font-medium text-dsink">{row.managed}</dd>
+                  </div>
+                </dl>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       {tab.paragraphs?.map((p, i) => (
-        <p key={i} className="mt-8 max-w-prose font-body text-copy leading-relaxed text-bodytext">
+        <p key={i} className="mt-6 max-w-prose font-body text-copy leading-relaxed text-bodytext">
           {p}
         </p>
       ))}

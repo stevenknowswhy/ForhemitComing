@@ -1,25 +1,15 @@
 import type { PageDefinition } from "@forhemit/shared/modules";
 
 /**
- * The pricing page (Group A port, D126): copy carries over VERBATIM
- * from the approved final draft
- * (~/workspace/forhemit-pricing-redesign/PRICING-saas-redesign-2026-12-02.html),
- * with later rulings applied where they supersede the draft:
- * - Managed reads "From $75,000" (fixed in writing at signing); the
- *   tier boundaries are under $5M / $5M to under $10M / $10M and above.
- * - The proof cluster sits BELOW the pricing cards (offer-first).
- * - The no-close failsafe is stated in full with its exceptions.
- * - CONFLICT FLAGGED: the draft's pivot panel said "valuation work"
- *   may transfer to a traditional sale. The later ruling is explicit
- *   that the ESOP trustee's valuation does NOT transfer, so the pivot
- *   copy below names what transfers (quality-of-earnings report,
- *   financial cleanup, lender package, organised documents) and states
- *   the valuation exception in words.
- * - The four steps "How it works" (D127) sit above the plans, per the
- *   moved-sections record.
- * - The condensed "New firm. Built for speed." block (pricing ruling
- *   N2(a), 2026-11-22) sits last, after the evidence and safeguards.
- * - The California §1042 deferral claim appears nowhere (gate G8).
+ * The pricing page (redesign):
+ * - Leads with economic anchoring ("Sell to your employees. Keep the M&A fee.")
+ *   and dual Hero CTAs above the fold.
+ * - Elevated executive pricing cards with audience fit, inline EBITDA tiers,
+ *   CTAs above the feature list, and upfront partner/stewardship transparency.
+ * - Interactive FeeEstimator backed by the 20/15/15/50 milestone schedule.
+ * - No California §1042 deferral claims (gate G8).
+ * - Explicit valuation non-transfer exception when keeping a traditional sale open.
+ * - Explicit NCEO non-client / non-endorsement disclosures (gate G5).
  */
 export const pricingContent: PageDefinition = {
   modules: [
@@ -27,16 +17,111 @@ export const pricingContent: PageDefinition = {
       id: "hero",
       type: "hero",
       props: {
+        variant: "editorial",
+        eyebrow: "Fixed-Fee ESOP Pricing",
         image: { src: "/images/home/factory.jpg", alt: "" },
-        headline:
-          "Two ways to sell your company to your employees. One fixed fee, in writing.",
+        headline: "Sell to your employees. Keep the M&A fee.",
         subline:
-          "One roadmap, two levels of help. Run the transition yourself with everything laid out for you, or hand it to a lead who runs it end to end. Either way, the whole price is published and fixed in writing before you pay anything.",
+          "One 120-day roadmap, two ways to run it — Self Guided for $3,000 or Fully Managed from $75,000, locked in writing before you pay a dollar.",
+        cta: { label: "Take the 2-Minute Fit Check", href: "/contact" },
+        secondaryCta: { label: "Compare Plans", href: "#plans" },
+      },
+    },
+    {
+      id: "plans",
+      type: "plans",
+      background: "ground",
+      props: {
+        eyebrow: "Pricing",
+        heading: "Two ways to run your employee-ownership transition",
+        lede: "Same 120-Day Roadmap. Same vetted ESOP specialist network. Choose whether your team runs the sequence or a dedicated Forhemit lead executes it end to end.",
+        plans: [
+          {
+            name: "Self Guided",
+            audience: "Best for owners with internal CFO or controller support",
+            tagline: "You run the sequence. We give you the complete system.",
+            price: "$3,000",
+            priceSublabel: "One-time fixed fee • No tiers, no milestones",
+            priceNote:
+              "Covers Forhemit's roadmap, vault, and partner introductions. Independent ESOP counsel, appraiser, and trustee fees are separate.",
+            cta: { label: "Start Self Guided — $3,000", href: "/contact" },
+            includesHeading: "What's included",
+            includes: [
+              "Your 120-Day Roadmap — sequenced from your answers and documents",
+              "Vetted ESOP Partners — ERISA counsel, appraiser, and trustee introduced on cue",
+              "Lender-Standard Packaging — your financial package brought to underwriting standard",
+              "Checklist-First Document Vault — organized structure for every deal deliverable",
+              "Closing Services — final closing run as a coordinated checklist",
+            ],
+            guarantee:
+              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Managed if you upgrade within 12 months.",
+          },
+          {
+            name: "Managed",
+            highlighted: true,
+            badge: "Most Popular",
+            audience: "Best for owners focused on running the business full-time",
+            tagline: "We run it. A dedicated deal lead keeps every milestone on schedule.",
+            price: "From $75,000",
+            priceSublabel: "Fixed at signing • 50% paid only at closing",
+            tiers: [
+              { label: "EBITDA under $5M", price: "$75,000" },
+              { label: "EBITDA $5M to under $10M", price: "$100,000" },
+              { label: "EBITDA $10M and above", price: "$125,000" },
+            ],
+            cta: { label: "Book a Confidential Suitability Call", href: "/contact" },
+            secondaryLink: { label: "See milestone & refund rules", href: "#failsafe" },
+            priceNote:
+              "Priced off adjusted LTM EBITDA and capped in writing before work starts — never a percentage of your valuation.",
+            includesHeading: "Everything in Self Guided, plus:",
+            includes: [
+              "Dedicated Deal Lead — runs the entire 120-Day Roadmap alongside you",
+              "End-to-End Execution — we handle scheduling, partner follow-ups, and diligence chasing",
+              "Gate & Lender Coordination — keeps trustee, appraiser, counsel, and bank aligned in order",
+              "Executive Decision Control — you approve every choice without managing the calendar",
+              "Milestone-Gated Protection — 20% retainer, 15% Gate 1, 15% Gate 2, and 50% only at closing",
+            ],
+            guarantee:
+              "Milestone-gated protection: if the process stops at a gate or we decline to continue, your engagement retainer is refunded in full.",
+          },
+        ],
+        transparencyItems: [
+          {
+            label: "Independent partner fees are separate",
+            text: "Your transition requires independent professionals — ESOP/ERISA counsel, an independent appraiser, and an independent trustee. You approve each written scope and pay them directly.",
+          },
+          {
+            label: "Post-closing Annual Stewardship",
+            text: "Managed clients pay a separate post-closing Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months. An annual stewardship check-in is $2,500, credited in full toward a Managed upgrade within 12 months.",
+          },
+        ],
+      },
+    },
+    {
+      id: "fee-estimator",
+      type: "feeEstimator",
+      background: "band",
+      props: {
+        eyebrow: "Fee & Gate Estimator",
+        heading: "See your fixed fee, milestone gates, and M&A comparison",
+        lede: "Adjust your company's last 12 months of adjusted EBITDA to preview your exact Managed tier, payment schedule, and illustrative advisory fee difference versus a traditional sale.",
+        defaultEbitdaMillions: 5,
+        disclaimer:
+          "Illustrative estimate using a 4% middle-market M&A banker fee benchmark (typical deals run 3–5%+). Does not include independent ESOP professional fees (counsel, trustee, appraiser, QoE), which are paid directly on both paths.",
+        calculatorLink: {
+          label: "Open full ESOP cost calculator",
+          href: "/free-tools/cost-calculator",
+        },
+        onePagerLink: {
+          label: "View printable fee memo",
+          href: "/pricing/one-pager",
+        },
       },
     },
     {
       id: "how-it-works",
       type: "steps",
+      background: "ground",
       props: {
         eyebrow: "How it works",
         heading: "Four steps. Four months.",
@@ -62,106 +147,13 @@ export const pricingContent: PageDefinition = {
             body: "Documents, financing, and the ESOP itself — four gates, each verified, closing on day 120.",
           },
         ],
-      },
-    },
-    {
-      id: "plans",
-      type: "plans",
-      props: {
-        eyebrow: "Pricing",
-        heading: "Two ways to sell your company to your employees",
-        plans: [
-          {
-            name: "Self Guided",
-            tagline: "You run it. We give you the complete system.",
-            price: "$3,000",
-            priceNote:
-              "One fixed payment — no tiers, no milestones. The $3,000 is our fee only: your transition also needs independent professionals — ESOP counsel, an appraiser, a trustee — and their fees are separate, paid by you directly.",
-            notes: [
-              {
-                label: "Why $3,000?",
-                text: "Everything except the person running it. A Managed engagement costs more because a dedicated lead runs the 120-Day Roadmap with you.",
-              },
-              {
-                label: "Money-back guarantee:",
-                text: "full refund before your roadmap is delivered, and for 14 days after.",
-              },
-              {
-                label: "Upgrade credit:",
-                text: "start Managed within 12 months and the full $3,000 is credited toward your Managed fee.",
-              },
-            ],
-            includesHeading: "What's included",
-            includes: [
-              "Your 120-Day Roadmap — built from your answers & documents",
-              "Preferred Partners — vetted ESOP professionals, introduced at the right stage",
-              "Financing Help — your package brought to lender standard",
-              "Document Storage & Organization — checklist-first vault for every document",
-              "Closing Services — the closing run as a coordinated checklist",
-            ],
-            cta: { label: "Start Self Guided — $3,000", href: "/contact" },
-            footnote:
-              "Partner fees are separate — paid by you directly, only after a written estimate you approve.",
-          },
-          {
-            name: "Managed",
-            tagline: "We run it. A dedicated lead keeps the whole sequence in order.",
-            price: "From $75,000",
-            priceNote:
-              "Your tier is priced off your EBITDA and fixed at signing. Independent professional fees are separate.",
-            tiers: [
-              { label: "EBITDA under $5M", price: "$75,000" },
-              { label: "EBITDA $5M to under $10M", price: "$100,000" },
-              { label: "EBITDA $10M and above", price: "$125,000" },
-            ],
-            notes: [
-              {
-                label: "Why Managed?",
-                text: "Your dedicated lead handles scheduling, document follow-ups, professional coordination and milestone tracking. You retain control of every decision without having to manage the entire transaction yourself.",
-              },
-              {
-                label: "Milestone protection:",
-                text: "If the process stops at a gate, or we decline to continue, your engagement retainer is refunded. Fees earned at completed gates are not refunded. No further Forhemit fees are due after a stop.",
-              },
-            ],
-            includesHeading: "Everything in Self Guided, plus:",
-            includes: [
-              "A dedicated lead — runs the 120-Day Roadmap with you",
-              "We do the running — scheduling, chasing, coordinating",
-              "Sequence kept in order — roadmap, partners, financing, and closing",
-              "Fixed at signing — never depends on the valuation",
-            ],
-            cta: { label: "Schedule an introductory call", href: "/contact" },
-            footnote:
-              "Discuss your company's ESOP suitability. Partner fees are separate — paid by you directly, only after a written estimate you approve.",
-            link: { label: "See all payment rules", href: "#failsafe" },
-          },
-        ],
-      },
-    },
-    {
-      id: "tier-key",
-      type: "dataTable",
-      spacing: "none",
-      props: {
-        heading: "How your tier is set",
-        lede: "Priced off your company's last 12 months of earnings, adjusted the way a buyer's accountant would adjust them — agreed in writing before work begins, and paid in milestones at the roadmap's gates.",
-        columns: ["EBITDA", "Managed fee"],
-        rows: [
-          ["EBITDA under $5 million", "$75,000"],
-          ["EBITDA $5 million to under $10 million", "$100,000"],
-          ["EBITDA $10 million and above", "$125,000"],
-        ],
-        note: "The appraiser is independent, engaged by the trustee.",
-        paragraphs: [
-          "Start with Self Guided and the full $3,000 is credited toward Managed if you start within 12 months.",
-          "Stewardship after closing: Managed clients pay an Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months. The annual stewardship check-in is $2,500, credited in full toward the first-year fee on a Managed upgrade within 12 months.",
-        ],
+        link: { label: "Start the 2-Minute Fit Check", href: "/contact" },
       },
     },
     {
       id: "details",
       type: "pricingTabs",
+      background: "band",
       props: {
         eyebrow: "Details",
         heading: "The details, in the open",
@@ -174,24 +166,24 @@ export const pricingContent: PageDefinition = {
             lede: "Then it stops — and so do the payments. A milestone you don't cross is a payment you never make.",
             milestones: [
               {
-                label: "1",
+                label: "1 • 20%",
                 title: "Engagement retainer",
-                body: "Paid at signing.",
+                body: "Paid at signing. Refunded in full if the deal stops at a gate or we decline to continue.",
               },
               {
-                label: "2",
+                label: "2 • 15%",
                 title: "Gate 1 fee",
                 body: "Due only when the independent trustee issues the valuation adequacy letter.",
               },
               {
-                label: "3",
+                label: "3 • 15%",
                 title: "Gate 2 fee",
-                body: "Due only when the lender issues its commitment.",
+                body: "Due only when the lender issues its financing commitment.",
               },
               {
-                label: "4",
+                label: "4 • 50%",
                 title: "Success balance",
-                body: "The largest part — paid only at an actual closing.",
+                body: "Half of the Managed fee — paid only at an actual closing.",
               },
             ],
             rules: [
@@ -203,7 +195,7 @@ export const pricingContent: PageDefinition = {
               {
                 marker: "—",
                 title: "You withdraw for other reasons?",
-                body: "The retainer is retained.",
+                body: "The engagement retainer is retained.",
               },
               {
                 marker: "✓",
@@ -217,18 +209,15 @@ export const pricingContent: PageDefinition = {
               },
             ],
             paragraphs: [
-              "The split for your tier is fixed in the written fee schedule at signing. The 120 days run from Documents-Ready — the point at which your document set is complete.",
-              "Independent professional fees are separate, and remain governed by your agreements with those professionals.",
-              "How traditional advisory bills: hourly consultants bill whether a deal closes or not. M&A brokers commonly charge a success fee — a percentage of your sale price at closing. Our structure gives you both protections: a fixed fee capped in writing, with an engagement retainer at signing, subsequent gate payments tied to verified third-party milestones, and the success balance payable only at closing.",
-              "Paid as each gate clears. No milestone is due before its gate has cleared. The largest payment — the success balance — happens only at an actual closing. If the process stops, the payments stop with it.",
-              "You can keep a traditional sale open, too. You don't have to choose today. You can run the employee-ownership path with us while still pursuing a traditional sale. Your quality-of-earnings report, financial cleanup, lender package and organised documents largely transfer to a traditional sale. The ESOP trustee's valuation does not transfer — it is a statutory deliverable prepared for the trustee. If you pivot, the retainer is kept — what you keep is the work.",
+              "The milestone split for your tier is fixed in the written fee schedule at signing, and the 120-day clock runs from Documents-Ready. Independent professional fees remain separate and governed by your direct agreements with those specialists.",
+              "You can keep a traditional sale open, too. Your quality-of-earnings report, financial cleanup, lender package, and organized documents largely transfer if you pivot to an outside buyer. The ESOP trustee's valuation does not transfer — it is a statutory deliverable prepared solely for the trustee. If you pivot, the retainer is kept — and you keep the work.",
             ],
           },
           {
             id: "fee-picture",
             label: "Full fee picture",
             heading: "What a traditional sale charges — and what an ESOP charges",
-            lede: "Every sale has professional fees. Here is the typical list on each path, side by side — categories, not quotes, so you can see the shape of each before anyone gives you a number.",
+            lede: "Every business sale carries professional fees. Here is the side-by-side category breakdown before anyone quotes you a number. Tap any underlined term for a plain-English definition.",
             feeColumns: [
               {
                 title: "A traditional sale",
@@ -240,7 +229,7 @@ export const pricingContent: PageDefinition = {
                   {
                     label: "Sell-side Quality of Earnings",
                     tag: "Common to both",
-                    tip: "Quality of Earnings (QoE): an independent accountant’s report verifying that your reported earnings are real and repeatable.",
+                    tip: "Quality of Earnings (QoE): an independent accountant's report verifying that your reported earnings are real and repeatable.",
                   },
                   { label: "Accounting & tax structuring", tag: "Common to both" },
                   { label: "Valuation / fairness opinion", tag: "Common to both" },
@@ -248,7 +237,7 @@ export const pricingContent: PageDefinition = {
                   { label: "Escrow agent" },
                   {
                     label: "Representations & warranties insurance",
-                    tip: "Insurance that covers the seller’s promises about the business if a claim arises after the sale.",
+                    tip: "Insurance that covers the seller's promises about the business if a claim arises after the sale.",
                   },
                   {
                     label: "D&O tail insurance",
@@ -266,26 +255,26 @@ export const pricingContent: PageDefinition = {
                   { label: "ESOP feasibility study" },
                   {
                     label: "ESOP / ERISA counsel",
-                    tip: "Lawyers who specialise in ESOPs and ERISA, the federal law that governs employee benefit plans.",
+                    tip: "Lawyers who specialize in ESOPs and ERISA, the federal law that governs employee benefit plans.",
                   },
                   { label: "Independent trustee (and the trustee's counsel)" },
                   { label: "Independent valuation — the appraiser", tag: "Common to both" },
                   {
                     label: "Quality of Earnings",
                     tag: "Common to both",
-                    tip: "Quality of Earnings (QoE): an independent accountant’s report verifying that your reported earnings are real and repeatable.",
+                    tip: "Quality of Earnings (QoE): an independent accountant's report verifying that your reported earnings are real and repeatable.",
                   },
                   { label: "Your own attorney & tax advisor", tag: "Common to both" },
                   { label: "Lender / SBA financing fees" },
                   {
-                    label: "Annual valuation & plan administration (ongoing, after closing)",
+                    label: "Annual valuation & plan administration (post-closing)",
                   },
                 ],
               },
             ],
             paragraphs: [
-              "If you change direction mid-way: both paths may require similar professional work. Some documents and analyses may be reusable if you change direction, depending on their scope, timing and the requirements of the professionals involved. The ESOP trustee's valuation does not transfer.",
-              "The real difference is at the top of each list: a traditional sale's largest fee is usually a percentage of your price, paid to the banker who sells your company. The ESOP path replaces that with a fixed fee, agreed in writing before work begins.",
+              "The real difference sits at the top of each column: a traditional sale's largest fee is typically a percentage of your enterprise value paid to a broker or investment banker. An ESOP transition replaces that open-ended commission with a fixed fee agreed in writing before work begins.",
+              "If you change direction mid-way, operational deliverables such as financial cleanup, QoE, and lender packaging may be reusable depending on scope and timing. The ESOP trustee's valuation does not transfer.",
             ],
           },
           {
@@ -317,7 +306,7 @@ export const pricingContent: PageDefinition = {
               },
               {
                 label: "Documents & the vault",
-                selfGuided: "You file and organise in the checklist-first vault",
+                selfGuided: "You file and organize in the checklist-first vault",
                 managed: "Your lead manages the vault with you",
               },
               {
@@ -342,8 +331,7 @@ export const pricingContent: PageDefinition = {
               },
             ],
             paragraphs: [
-              "Partner fees: independent professional fees are separate and paid directly by you, only after a written estimate you approve. Professionals are engaged by the appropriate parties, including the independent trustee where applicable.",
-              "No blind commitments: you review and approve each partner's written scope and fee estimate directly before engaging them. Fixed means fixed: your tier and fee are fixed in writing at signing. They do not move with the valuation.",
+              "No blind commitments: independent professional fees are paid directly by you only after you review and approve each partner's written scope and fee estimate. Fixed means fixed: your tier is locked in writing at signing and never rises with your valuation.",
             ],
           },
         ],
@@ -352,57 +340,19 @@ export const pricingContent: PageDefinition = {
     {
       id: "evidence",
       type: "prose",
-      background: "band",
+      background: "ground",
+      spacing: "compact",
       props: {
-        eyebrow: "The evidence",
-        heading: "Proof, not promises",
-        lede: "New firm, established path: 6,411 companies have done this — the numbers are published, and they describe ESOP companies generally, not Forhemit clients.",
-        image: { src: "/images/home/factory.jpg", alt: "Inside a working factory" },
-      },
-    },
-    {
-      id: "evidence-names",
-      type: "namesGrid",
-      background: "band",
-      spacing: "none",
-      props: {
-        heading:
-          "Join the thousands of companies who have empowered their employees' economic future.",
-        caption:
-          "Examples of majority employee-owned companies from NCEO's Employee Ownership 150 — e.g., Publix Super Markets (260,000 employees), W.L. Gore (maker of Gore-Tex). These are examples of employee ownership, not Forhemit clients or endorsements.",
-        names: [
-          "Publix Super Markets",
-          "WinCo Foods",
-          "HDR, Inc.",
-          "Burns & McDonnell",
-          "W.L. Gore & Associates",
-          "Scheels All Sports",
-          "Davey Tree Expert",
-          "King Arthur Baking",
-          "Schreiber Foods",
-          "Harps Food Stores",
-          "KeHE Distributors",
-          "Houchens Industries",
-          "Amsted Industries",
-          "Black & Veatch",
-          "McCarthy Holdings",
-          "Austin Industries",
-          "Gensler",
-          "Parsons",
-          "HNTB",
-          "CDM Smith",
-          "Terracon",
-          "PCL Construction",
-          "Great Lakes Cheese",
-          "Brookshire Grocery",
-        ],
+        eyebrow: "National ESOP Data",
+        heading: "A proven exit path — now with fixed-fee clarity",
+        lede: "Across the United States, 6,411 companies have transitioned to employee ownership. The federal and university data below describes ESOP companies nationwide, not Forhemit clients.",
       },
     },
     {
       id: "evidence-stats",
       type: "statsRow",
-      background: "band",
-      spacing: "none",
+      background: "ground",
+      spacing: "compact",
       props: {
         stats: [
           {
@@ -416,50 +366,111 @@ export const pricingContent: PageDefinition = {
           { value: "15.1M", label: "ESOP participants nationwide" },
           { value: "Over $2.1T", label: "held in ESOP plan assets" },
         ],
-        note: "National ESOP statistics — 2023 U.S. Department of Labor Form 5500 data. Sources and methodology: the notes & disclosures below.",
+        note: "National ESOP statistics — 2023 U.S. Department of Labor Form 5500 data via NCEO. See notes & disclosures below.",
       },
     },
     {
-      id: "evidence-claims",
-      type: "prose",
+      id: "evidence-research",
+      type: "columns",
+      background: "ground",
+      spacing: "compact",
+      props: {
+        columns: [
+          {
+            title: "2.3–2.4% faster annual growth",
+            body: "After establishing an ESOP, companies grew sales, employment, and sales per employee 2.3–2.4% per year faster than matched non-ESOP peers — roughly a quarter larger compounded over 10 years.",
+          },
+          {
+            title: "Almost 3× the retirement assets",
+            body: "Rutgers and Washington State research found ESOP participants accumulated nearly three times the retirement assets of comparable non-ESOP workers while earning 5–12% higher wages.",
+          },
+          {
+            title: "Higher long-term survival",
+            body: "In the same Rutgers research, employee-owned companies survived at markedly higher rates than matched peers — ownership functions as an operating resilience strategy, not just an exit.",
+          },
+        ],
+      },
+    },
+    {
+      id: "evidence-names",
+      type: "namesGrid",
+      background: "ground",
+      spacing: "compact",
+      props: {
+        heading:
+          "Recognizable American companies that chose majority employee ownership.",
+        caption:
+          "Examples from NCEO's Employee Ownership 150 (e.g., Publix Super Markets with 260,000 employees, W.L. Gore, maker of Gore-Tex). These are national examples of employee ownership, not Forhemit clients or endorsements.",
+        names: [
+          "Publix Super Markets",
+          "W.L. Gore & Associates",
+          "King Arthur Baking",
+          "Gensler",
+          "Burns & McDonnell",
+          "WinCo Foods",
+          "Scheels All Sports",
+          "Davey Tree Expert",
+          "Schreiber Foods",
+          "Black & Veatch",
+          "HDR, Inc.",
+          "Parsons",
+        ],
+      },
+    },
+    {
+      id: "advisors-and-speed",
+      type: "columns",
       background: "band",
-      spacing: "none",
       props: {
-        thoughts: [
+        columns: [
           {
-            lead: "2.3–2.4% faster growth",
-            body: "After setting up an ESOP, companies grew sales, employment, and sales per employee 2.3–2.4% per year faster than would have been expected without one. Compounded over 10 years, that is roughly a quarter larger.",
+            eyebrow: "Bring your advisors",
+            title: "Reviewing this with your CPA or attorney?",
+            body: "Share the complete fee structure, milestone rules, and independent partner checklist on one clean printable page before our call.",
+            link: { label: "Open the printable fee memo", href: "/pricing/one-pager" },
           },
           {
-            lead: "Almost 3× the retirement assets",
-            body: "ESOP participants had almost three times the retirement assets of workers in comparable non-ESOP companies — and earned 5–12% more in wages.",
-          },
-          {
-            lead: "More likely to still be here",
-            body: "In the same Rutgers research, ESOP companies survived at markedly higher rates than their matched non-ESOP peers — ownership is a resilience strategy, not just an exit.",
+            eyebrow: "Modern execution",
+            title: "Founded in 2026. Built for a 120-day clock.",
+            body: "Forhemit was built to replace 9–18 month advisory drag with a disciplined 120-day Documents-Ready sequence. Your deal is staffed by vetted independent ERISA attorneys, trustees, and lenders — and you keep control of every signature.",
+            link: { label: "Explore the four-month path", href: "/four-month-path" },
           },
         ],
       },
     },
     {
-      id: "cpa-strip",
-      type: "prose",
+      id: "pricing-faq",
+      type: "faqRows",
+      background: "ground",
       props: {
-        eyebrow: "Bring your advisors",
-        heading: "Reviewing this with your CPA or attorney? Bring them.",
-        paragraphs: [
-          "Before the call we'll send the fee memo, the partner-fee checklist, and the source list.",
-        ],
-        link: { label: "Email me the fee memo pack", href: "/contact" },
-      },
-    },
-    {
-      id: "new-firm",
-      type: "prose",
-      props: {
-        heading: "New firm. Built for speed.",
-        paragraphs: [
-          "Forhemit was founded in 2026. We are new, and we say so. A traditional transition can take 9 to 18 months; ours is built so nothing waits weeks for a signature. Our roadmap runs 120 days from Documents-Ready. The company is new — the trustee, attorneys, and CPAs on your deal are vetted specialists. You stay in control.",
+        eyebrow: "Common Questions",
+        heading: "Straight answers before you get on a call",
+        items: [
+          {
+            question: "What independent third-party fees apply outside Forhemit's fee?",
+            answer:
+              "Every ESOP transaction requires independent specialists — typically ESOP/ERISA counsel, an independent trustee (and trustee counsel), an independent appraiser, and lender/QoE work where required. Their fees are separate from Forhemit's fee and are paid directly by your company only after you approve each firm's written scope and estimate.",
+          },
+          {
+            question: "How is my Adjusted LTM EBITDA tier determined?",
+            answer:
+              "Your tier is set from your company's last 12 months of earnings, adjusted the way a buyer's accountant would adjust them, and locked in writing before work begins. The fee stays fixed regardless of where the independent valuation lands.",
+          },
+          {
+            question: "How does the post-closing Annual Stewardship Fee work?",
+            answer:
+              "Managed clients pay a separate post-closing Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months to support ongoing transition governance and operating cadence. If you opt for a standalone annual stewardship check-in ($2,500) first, it is credited in full toward the first-year fee if you upgrade to Managed within 12 months.",
+          },
+          {
+            question: "Can I start with Self Guided ($3,000) and move to Managed later?",
+            answer:
+              "Yes. If you begin with Self Guided and decide within 12 months that you want a dedicated Forhemit lead to take over execution, 100% of your $3,000 fee is credited toward your Managed fee.",
+          },
+          {
+            question: "Can I keep a traditional sale option open while exploring an ESOP?",
+            answer:
+              "Yes. Your Quality of Earnings report, financial cleanup, lender package, and organized documents largely transfer to a traditional sale if you pivot. The one statutory exception is the ESOP trustee's valuation, which is prepared solely for the trustee and does not transfer.",
+          },
         ],
       },
     },
@@ -468,17 +479,18 @@ export const pricingContent: PageDefinition = {
       type: "closingPanel",
       props: {
         eyebrow: "Get in touch",
-        heading: "Two ways to run it. One fixed fee, in writing.",
-        body: "Run it yourself? Self Guided. Want a lead to run it? Managed. One conversation, with the whole price already on the table.",
-        cta: { label: "Schedule an introductory call", href: "/contact" },
+        heading: "One conversation. The whole price already on the table.",
+        body: "Run it yourself with Self Guided ($3,000), or hand the execution calendar to a dedicated Managed lead (from $75,000). Start with a confidential suitability check or book an introductory call.",
+        cta: { label: "Schedule a confidential suitability call", href: "/contact" },
         microcopy:
-          "Discuss your company's ESOP suitability. Self Guided: full refund before roadmap delivery and for 14 days after. Managed: retainer refunded if a gate stops or we decline.",
+          "Self Guided: full refund before roadmap delivery and for 14 days after. Managed: engagement retainer refunded in full if a gate stops or we decline to continue.",
         image: { src: "/images/home/hero.jpg", alt: "" },
       },
     },
     {
       id: "notes",
       type: "disclosureList",
+      background: "ground",
       props: {
         eyebrow: "Notes",
         heading: "Notes & disclosures",
@@ -486,7 +498,7 @@ export const pricingContent: PageDefinition = {
           "The statistics on this page are national ESOP results, not Forhemit client results. Sources: National Center for Employee Ownership (NCEO), Employee Ownership by the Numbers — 6,609 ESOPs at 6,411 companies, 15.1 million participants, over $2.1 trillion in assets (2023 Department of Labor Form 5500 data, the most recent available); Rutgers University study of closely held ESOP companies (Kruse & Blasi, 2000); Washington State study of ESOP participants (1997), both via NCEO.",
           "Self Guided and Managed are Forhemit's fees for its own work only. Independent professional fees are not included in either price, and are paid directly by you only after a written estimate you approve.",
           "The companies named on this page are examples of majority employee-owned companies from NCEO's Employee Ownership 150. They are not Forhemit clients, and their naming is not an endorsement.",
-          "Your Managed tier is priced off your company's EBITDA — earnings before interest, taxes, depreciation and amortisation, adjusted as a buyer's accountant would adjust them — and is fixed in the written fee schedule at signing. It does not change with the valuation.",
+          "Your Managed tier is priced off your company's EBITDA — earnings before interest, taxes, depreciation and amortization, adjusted as a buyer's accountant would adjust them — and is fixed in the written fee schedule at signing. It does not change with the valuation.",
           "The milestone split for your tier is fixed in the written fee schedule at signing. The Annual Stewardship Fee, where it applies, is a separate post-closing service and is not included in the Managed fee.",
         ],
       },

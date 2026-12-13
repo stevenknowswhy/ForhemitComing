@@ -31,6 +31,9 @@ export interface HeroProps {
   subline: string;
   /** The one primary action (D83). Optional: pricing heroes have none (D86). */
   cta?: LinkProp;
+  eyebrow?: string;
+  secondaryCta?: LinkProp;
+  variant?: "default" | "editorial";
 }
 
 export interface ThoughtProp {
@@ -149,11 +152,14 @@ export interface StepsProps {
   heading?: string;
   lede?: string;
   steps: StepProp[];
+  link?: LinkProp;
 }
 
 export interface ColumnProp {
+  eyebrow?: string;
   title: string;
   body: string;
+  link?: LinkProp;
 }
 
 export interface ColumnsProps {
@@ -192,7 +198,11 @@ export interface PlanProp {
   tagline: string;
   /** The price, standing alone (D134 area): "$3,000" / "From $75,000". */
   price: string;
+  priceSublabel?: string;
   priceNote?: string;
+  badge?: string;
+  audience?: string;
+  highlighted?: boolean;
   /** Tier mini-table rows inside the plan (D133 boundaries). */
   tiers?: { label: string; price: string }[];
   /** Labelled notes, e.g. "Money-back guarantee:" + its text. */
@@ -201,6 +211,8 @@ export interface PlanProp {
   includesHeading: string;
   includes: string[];
   cta: LinkProp;
+  secondaryLink?: LinkProp;
+  guarantee?: string;
   footnote?: string;
   /** Optional in-page link after the notes (the draft's "See all payment rules"). */
   link?: LinkProp;
@@ -211,7 +223,18 @@ export interface PlansProps {
   heading?: string;
   lede?: string;
   plans: PlanProp[];
+  transparencyItems?: { label: string; text: string }[];
   link?: LinkProp;
+}
+
+export interface FeeEstimatorProps {
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  defaultEbitdaMillions?: number;
+  disclaimer?: string;
+  calculatorLink?: LinkProp;
+  onePagerLink?: LinkProp;
 }
 
 /** One labelled rule row inside the pricing failsafe panel. */
@@ -277,7 +300,8 @@ export type ModuleInstance =
   | (ModuleBase & { type: "faqRows"; props: FaqRowsProps })
   | (ModuleBase & { type: "dataTable"; props: DataTableProps })
   | (ModuleBase & { type: "plans"; props: PlansProps })
-  | (ModuleBase & { type: "pricingTabs"; props: PricingTabsProps });
+  | (ModuleBase & { type: "pricingTabs"; props: PricingTabsProps })
+  | (ModuleBase & { type: "feeEstimator"; props: FeeEstimatorProps });
 
 export type ModuleType = ModuleInstance["type"];
 

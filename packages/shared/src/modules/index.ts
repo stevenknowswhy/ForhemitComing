@@ -16,6 +16,7 @@ export { FaqRows } from "./FaqRows";
 export { DataTable } from "./DataTable";
 export { Plans } from "./Plans";
 export { PricingTabs } from "./PricingTabs";
+export { FeeEstimator } from "./FeeEstimator";
 export type {
   ModuleInstance,
   ModuleType,
@@ -53,4 +54,5 @@ export type {
   FeeColumnProp,
   PricingTabProp,
   PricingTabsProps,
+  FeeEstimatorProps,
 } from "./types";

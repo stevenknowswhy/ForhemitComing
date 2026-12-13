@@ -51,11 +51,11 @@ export function useRevealObserver(ref: React.RefObject<HTMLElement | null>) {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+      { rootMargin: "0px 0px 40px 0px", threshold: 0.01 }
     );
     targets.forEach((t, i) => {
       // Stagger within the module group (D183).
-      t.style.transitionDelay = `${Math.min(i, 6) * 90}ms`;
+      t.style.transitionDelay = `${Math.min(i, 5) * 45}ms`;
       // Belt and braces: a target already inside the reveal zone at
       // mount is revealed immediately rather than waiting on the
       // observer's first frame — above-the-fold content (the hero)
