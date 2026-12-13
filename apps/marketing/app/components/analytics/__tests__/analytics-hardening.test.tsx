@@ -38,6 +38,7 @@ describe("Analytics & Consent Hardening", () => {
 		vi.unstubAllEnvs();
 		delete window.gtag;
 		delete window.fbq;
+		document.head.querySelectorAll("script").forEach((s) => s.remove());
 	});
 
 	it("keeps custom analytics events wired after navigation and re-grants consent after Reject -> Accept", async () => {
@@ -117,6 +118,43 @@ describe("Analytics & Consent Hardening", () => {
 			ad_storage: "granted",
 		});
 		expect(fbqSpy).toHaveBeenCalledWith("consent", "grant");
+	});
+
+	it("does not load GA4 or Meta Pixel scripts when landing on a blocked route, then loads on a public route", async () => {
+		const { ThirdPartyAnalytics } = await import("../ThirdPartyAnalytics");
+		currentPathname = "/pay/pay_123";
+		setConsentChoice("granted");
+
+		const { rerender } = render(<ThirdPartyAnalytics />);
+
+		let scripts = Array.from(document.head.querySelectorAll("script")).map(
+			(s) => s.getAttribute("src") ?? "",
+		);
+		expect(scripts.some((src) => src.includes("googletagmanager.com"))).toBe(
+			false,
+		);
+		expect(scripts.some((src) => src.includes("connect.facebook.net"))).toBe(
+			false,
+		);
+		expect(window.gtag).toBeUndefined();
+		expect(window.fbq).toBeUndefined();
+
+		currentPathname = "/";
+		rerender(<ThirdPartyAnalytics />);
+
+		scripts = Array.from(document.head.querySelectorAll("script")).map(
+			(s) => s.getAttribute("src") ?? "",
+		);
+		expect(
+			scripts.some((src) => src.includes("googletagmanager.com/gtag/js")),
+		).toBe(true);
+		expect(
+			scripts.some((src) =>
+				src.includes("connect.facebook.net/en_US/fbevents.js"),
+			),
+		).toBe(true);
+		expect(window.gtag).toBeDefined();
+		expect(window.fbq).toBeDefined();
 	});
 
 	it("renders ConsentBanner on public routes with bg-actionbg, hides on blocked routes, and persists choices", async () => {

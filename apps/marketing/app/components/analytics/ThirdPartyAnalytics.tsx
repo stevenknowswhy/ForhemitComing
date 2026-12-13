@@ -24,6 +24,8 @@ declare global {
 
 let gaLoaded = false;
 let pixelLoaded = false;
+let gaConsentGranted = false;
+let pixelConsentGranted = false;
 
 function loadScript(src: string) {
 	const script = document.createElement("script");
@@ -34,13 +36,17 @@ function loadScript(src: string) {
 
 function loadGoogleAnalytics(measurementId: string) {
 	if (gaLoaded) {
-		window.gtag?.("consent", "update", {
-			analytics_storage: "granted",
-			ad_storage: "granted",
-		});
+		if (!gaConsentGranted) {
+			window.gtag?.("consent", "update", {
+				analytics_storage: "granted",
+				ad_storage: "granted",
+			});
+			gaConsentGranted = true;
+		}
 		return;
 	}
 	gaLoaded = true;
+	gaConsentGranted = true;
 	loadScript(
 		`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`,
 	);
@@ -62,10 +68,14 @@ function loadGoogleAnalytics(measurementId: string) {
 
 function loadMetaPixel(pixelId: string) {
 	if (pixelLoaded) {
-		window.fbq?.("consent", "grant");
+		if (!pixelConsentGranted) {
+			window.fbq?.("consent", "grant");
+			pixelConsentGranted = true;
+		}
 		return;
 	}
 	pixelLoaded = true;
+	pixelConsentGranted = true;
 	/* Meta Pixel base snippet (official), condensed: installs the fbq
 	 * queue, loads fbevents.js, then initialises this pixel. PageView
 	 * is sent manually below so SPA route changes count too. */
@@ -100,9 +110,10 @@ function loadMetaPixel(pixelId: string) {
  * Consent-gated (Stefano, 2026-12-12): neither script is even loaded
  * until the visitor accepts analytics in the consent banner, and if
  * they later reject, GA consent mode is set to denied and the pixel
- * consent is revoked (re-granting both if accepted again). Pageviews and
- * custom events are suppressed on private portal/admin/login/payment
- * routes and wired cleanly across SPA navigations.
+ * consent is revoked (re-granting both if accepted again). Scripts,
+ * pageviews, and custom events are all suppressed on private
+ * portal/admin/login/payment routes and wired cleanly across SPA
+ * navigations.
  */
 export function ThirdPartyAnalytics() {
 	const choice = useConsentChoice();
@@ -117,12 +128,17 @@ export function ThirdPartyAnalytics() {
 					ad_storage: "denied",
 				});
 				window.fbq?.("consent", "revoke");
+				gaConsentGranted = false;
+				pixelConsentGranted = false;
 			}
+			return;
+		}
+		if (!pathname || isRecordingBlockedPath(pathname)) {
 			return;
 		}
 		if (config.gaMeasurementId) loadGoogleAnalytics(config.gaMeasurementId);
 		if (config.metaPixelId) loadMetaPixel(config.metaPixelId);
-	}, [choice, config.gaMeasurementId, config.metaPixelId]);
+	}, [choice, pathname, config.gaMeasurementId, config.metaPixelId]);
 
 	useEffect(() => {
 		if (choice !== "granted" || !pathname || isRecordingBlockedPath(pathname)) {
