@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowDown,
   Briefcase,
@@ -167,13 +168,21 @@ export function ResultsView({ A, R, onPatch, onEdit, onReset }: ResultsViewProps
 
           <div className="cc-kpi-card">
             <span className="cc-kpi-ico" aria-hidden="true"><PiggyBank size={18} /></span>
-            <span className="cc-kpi-lbl">Deal fee savings</span>
+            <span className="cc-kpi-lbl">
+              {feeSaveSaleMid > 10000 ? "Deal fee savings" : "Forhemit ESOP deal costs"}
+            </span>
             <strong className="cc-kpi-val">
               {feeSaveSaleMid > 10000 ? `~${compactFmt(feeSaveSaleMid)}` : R.a2UsPrice}
             </strong>
             <span className="cc-kpi-sub">
-              Lower deal costs vs. Buyer / PE • $0 off your wire
-              {feeSaveTradHi > 10000 ? ` (save up to ${compactFmt(feeSaveTradHi)} vs. Trad.)` : ""}
+              {feeSaveSaleMid > 10000 ? (
+                <>
+                  Lower deal costs vs. Buyer / PE • $0 off your wire
+                  {feeSaveTradHi > 10000 ? ` (save up to ${compactFmt(feeSaveTradHi)} vs. Trad.)` : ""}
+                </>
+              ) : (
+                "Paid from ESOP financing • $0 off your wire"
+              )}
             </span>
           </div>
 
@@ -204,7 +213,7 @@ export function ResultsView({ A, R, onPatch, onEdit, onReset }: ResultsViewProps
         <div className={`track ${R.trackTone}`}>
           <div dangerouslySetInnerHTML={{ __html: R.trackHtml }} />
           <div className="cc-track-foot">
-            <a href="/pricing">Compare Self Guided &amp; Managed pricing →</a>
+            <Link href="/pricing">Compare Self Guided &amp; Managed pricing →</Link>
           </div>
         </div>
 
@@ -227,6 +236,7 @@ export function ResultsView({ A, R, onPatch, onEdit, onReset }: ResultsViewProps
               <button
                 key={p}
                 type="button"
+                aria-pressed={A.premium === p}
                 className={`cc-seg-btn${A.premium === p ? " sel" : ""}`}
                 onClick={() => onPatch({ premium: p })}
               >
@@ -439,8 +449,8 @@ export function ResultsView({ A, R, onPatch, onEdit, onReset }: ResultsViewProps
           </p>
           <div className="cc-lead-actions">
             <AssessmentCta className="btn alt">Take the 2-Minute Check</AssessmentCta>
-            <a href="/pricing" className="btn ghost">View Fixed-Fee Plans</a>
-            <a href="/pricing/one-pager" className="cc-text-link">Printable fee memo →</a>
+            <Link href="/pricing" className="btn ghost">View Fixed-Fee Plans</Link>
+            <Link href="/pricing/one-pager" className="cc-text-link">Printable fee memo →</Link>
           </div>
         </div>
       </div>

@@ -61,6 +61,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 				autocapture: false,
 				person_profiles: "identified_only",
 				respect_dnt: true,
+				disable_session_recording: isRecordingBlockedPath(pathname ?? ""),
 				session_recording: {
 					maskAllInputs: true,
 					maskTextSelector: "[data-ph-mask]",
@@ -83,12 +84,12 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
 	useEffect(() => {
 		if (!posthogInitialized || !pathname) return;
-		if (isRecordingBlockedPath(pathname)) {
+		if (consent !== "granted" || isRecordingBlockedPath(pathname)) {
 			posthog.stopSessionRecording();
 		} else {
 			posthog.startSessionRecording();
 		}
-	}, [pathname]);
+	}, [consent, pathname]);
 
 	return <>{children}</>;
 }

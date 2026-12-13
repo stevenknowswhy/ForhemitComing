@@ -57,12 +57,14 @@ describe("stripSensitiveProperties", () => {
 });
 
 describe("isRecordingBlockedPath", () => {
-	it("blocks portal, admin, login, and payment routes", () => {
+	it("blocks portal, admin, login, pay, and payment routes", () => {
 		for (const path of [
 			"/portal",
 			"/portal/case/123",
 			"/admin/daily-view",
 			"/login",
+			"/pay",
+			"/pay/pay_123",
 			"/payment/success",
 		]) {
 			expect(isRecordingBlockedPath(path)).toBe(true);

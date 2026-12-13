@@ -1,0 +1,39 @@
+name: Link Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly on Mondays at 14:00 UTC (06:00 PT)
+    - cron: "0 14 * * 1"
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check live marketing links and repository docs
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --max-retries 2
+            --timeout 20
+            --accept 200..204,301,302,307,308,401
+            --exclude "^https://(www\\.)?linkedin\\.com/"
+            --exclude "^https://www\\.forhemit\\.com/admin"
+            --exclude "^https://www\\.forhemit\\.com/portal"
+            --exclude "^mailto:"
+            https://www.forhemit.com
+            https://www.forhemit.com/pricing
+            https://www.forhemit.com/free-tools
+            https://www.forhemit.com/free-tools/cost-calculator
+            https://www.forhemit.com/opt-in
+            https://www.forhemit.com/privacy
+            https://www.forhemit.com/terms
+            https://www.forhemit.com/disclosures
+            README.md
+            docs/PORTAL_ACTIVATION_RUNBOOK.md
+          fail: true
