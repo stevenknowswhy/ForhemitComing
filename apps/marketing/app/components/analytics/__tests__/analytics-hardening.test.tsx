@@ -241,7 +241,7 @@ describe("Analytics & Consent Hardening", () => {
 		expect(sentryMock.addIntegration).toHaveBeenCalledTimes(1);
 		expect(sentryMock.addIntegration).toHaveBeenCalledWith(replayInstanceMock);
 
-		// Entering /portal stops Replay
+		// Entering /portal stops Replay (await microtasks for Promise-based stop())
 		currentPathname = "/portal";
 		rerender(
 			<SentryProvider>
@@ -249,6 +249,10 @@ describe("Analytics & Consent Hardening", () => {
 			</SentryProvider>,
 		);
 		expect(replayInstanceMock.stop).toHaveBeenCalledTimes(1);
+		await act(async () => {
+			await Promise.resolve();
+			await Promise.resolve();
+		});
 
 		// Returning to a public route resumes buffering
 		currentPathname = "/pricing";
@@ -269,5 +273,96 @@ describe("Analytics & Consent Hardening", () => {
 			</SentryProvider>,
 		);
 		expect(replayInstanceMock.stop).toHaveBeenCalledTimes(2);
+	});
+
+	it("SentryProvider waits for async Replay stop() before calling startBuffering(), and rechecks latest route", async () => {
+		sentryMock.init.mockClear();
+		sentryMock.browserTracingIntegration.mockClear();
+		sentryMock.replayIntegration.mockClear();
+		sentryMock.addIntegration.mockClear();
+		replayInstanceMock.startBuffering.mockClear();
+		replayInstanceMock.stop.mockClear();
+
+		vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "https://public@sentry.example.com/1");
+		const { SentryProvider } = await import("../../providers/SentryProvider");
+
+		currentPathname = "/";
+		setConsentChoice("granted");
+
+		const { rerender } = render(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(sentryMock.addIntegration).toHaveBeenCalledTimes(1);
+
+		let resolveStop1!: () => void;
+		replayInstanceMock.stop.mockImplementationOnce(
+			() =>
+				new Promise<void>((r) => {
+					resolveStop1 = r;
+				}),
+		);
+
+		// Enter blocked route -> starts async shutdown
+		currentPathname = "/portal";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(replayInstanceMock.stop).toHaveBeenCalledTimes(1);
+
+		// Return to public route before shutdown resolves -> must NOT call startBuffering yet
+		currentPathname = "/pricing";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(replayInstanceMock.startBuffering).toHaveBeenCalledTimes(0);
+
+		// Resolve first shutdown -> now startBuffering fires once
+		await act(async () => {
+			resolveStop1();
+			await Promise.resolve();
+			await Promise.resolve();
+		});
+		expect(replayInstanceMock.startBuffering).toHaveBeenCalledTimes(1);
+
+		// Start a second async shutdown, bounce public -> blocked before resolve -> stays stopped
+		let resolveStop2!: () => void;
+		replayInstanceMock.stop.mockImplementationOnce(
+			() =>
+				new Promise<void>((r) => {
+					resolveStop2 = r;
+				}),
+		);
+
+		currentPathname = "/portal";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		currentPathname = "/pricing";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		currentPathname = "/admin";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+
+		await act(async () => {
+			resolveStop2();
+			await Promise.resolve();
+			await Promise.resolve();
+		});
+		expect(replayInstanceMock.startBuffering).toHaveBeenCalledTimes(1);
 	});
 });

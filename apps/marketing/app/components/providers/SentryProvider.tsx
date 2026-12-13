@@ -11,6 +11,47 @@ let replayIntegrationInstance: ReturnType<
   typeof Sentry.replayIntegration
 > | null = null;
 let replayActive = false;
+let replayStopping: Promise<void> | null = null;
+let desiredReplayAllowed = false;
+
+function syncReplay(allow: boolean) {
+  desiredReplayAllowed = allow;
+
+  if (allow) {
+    if (replayStopping) return;
+    if (!replayIntegrationInstance) {
+      replayIntegrationInstance = Sentry.replayIntegration({
+        maskAllText: true,
+        maskAllInputs: true,
+        blockAllMedia: true,
+      });
+      Sentry.addIntegration(replayIntegrationInstance);
+      replayActive = true;
+    } else if (!replayActive) {
+      replayIntegrationInstance.startBuffering();
+      replayActive = true;
+    }
+    return;
+  }
+
+  if (replayIntegrationInstance && replayActive && !replayStopping) {
+    replayActive = false;
+    const stopPromise = Promise.resolve(replayIntegrationInstance.stop())
+      .catch(() => {
+        // Ignore shutdown errors during navigation/teardown.
+      })
+      .finally(() => {
+        if (replayStopping === stopPromise) {
+          replayStopping = null;
+        }
+        if (desiredReplayAllowed && replayIntegrationInstance && !replayActive) {
+          replayIntegrationInstance.startBuffering();
+          replayActive = true;
+        }
+      });
+    replayStopping = stopPromise;
+  }
+}
 
 export function SentryProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -41,24 +82,7 @@ export function SentryProvider({ children }: { children: React.ReactNode }) {
       consent === "granted" &&
       Boolean(pathname) &&
       !isRecordingBlockedPath(pathname);
-
-    if (allowReplay) {
-      if (!replayIntegrationInstance) {
-        replayIntegrationInstance = Sentry.replayIntegration({
-          maskAllText: true,
-          maskAllInputs: true,
-          blockAllMedia: true,
-        });
-        Sentry.addIntegration(replayIntegrationInstance);
-        replayActive = true;
-      } else if (!replayActive) {
-        replayIntegrationInstance.startBuffering();
-        replayActive = true;
-      }
-    } else if (replayIntegrationInstance && replayActive) {
-      void replayIntegrationInstance.stop();
-      replayActive = false;
-    }
+    syncReplay(allowReplay);
   }, [consent, pathname]);
 
   return <>{children}</>;
