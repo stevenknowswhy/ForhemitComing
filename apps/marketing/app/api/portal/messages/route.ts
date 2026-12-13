@@ -6,8 +6,7 @@
 // 1-business-day reply standard.
 
 import { createClient } from "@/lib/supabase/server";
-
-const RESEND_API_URL = "https://api.resend.com/emails";
+import { resolveResendApiUrl } from "@/lib/resend-url";
 
 async function notifyAdminNewPortalMessage(params: {
   caseId: string;
@@ -43,7 +42,7 @@ async function notifyAdminNewPortalMessage(params: {
   ];
 
   try {
-    const resendApiUrl = process.env.RESEND_API_URL?.trim() || RESEND_API_URL;
+    const resendApiUrl = resolveResendApiUrl();
     const res = await fetch(resendApiUrl, {
       method: "POST",
       headers: {

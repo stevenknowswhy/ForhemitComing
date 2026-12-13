@@ -72,9 +72,7 @@ test.describe("Live production synthetic checks (read-only)", () => {
 
     await page.goto("/free-tools/cost-calculator", { waitUntil: "load" });
     const rejectConsent = page.getByRole("button", { name: "Reject" });
-    if (await rejectConsent.isVisible()) {
-      await rejectConsent.click();
-    }
+    await rejectConsent.click({ timeout: 3_000 }).catch(() => {});
 
     for (let gate = 2; gate <= 5; gate++) {
       await page.getByRole("button", { name: "Continue" }).click();

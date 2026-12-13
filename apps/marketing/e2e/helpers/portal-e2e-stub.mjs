@@ -227,6 +227,7 @@ const server = http.createServer(async (req, res) => {
         email: user.email,
         type: body.type || "magiclink",
         used: false,
+        expiresAt: Date.now() + 3600_000,
       });
       return json(res, 200, {
         ...user,
@@ -240,7 +241,12 @@ const server = http.createServer(async (req, res) => {
       const body = await readJson(req);
       const tokenHash = String(body.token_hash || "");
       const link = state.magicLinks.get(tokenHash);
-      if (!link || link.used) {
+      if (
+        !link ||
+        link.used ||
+        link.expiresAt <= Date.now() ||
+        (body.type && body.type !== link.type)
+      ) {
         return json(res, 403, {
           code: "otp_expired",
           error: "access_denied",
@@ -285,18 +291,26 @@ const server = http.createServer(async (req, res) => {
       const table = pathname.slice("/rest/v1/".length);
       const authHeader = req.headers.authorization || "";
       const isServiceRole = authHeader === "Bearer e2e-service-role-key";
-      const caller = isServiceRole ? null : parseBearerUser(req);
+      const isAnon = authHeader === "Bearer e2e-anon-key";
+      const caller = isServiceRole || isAnon ? null : parseBearerUser(req);
+
+      if (!isServiceRole && !isAnon && !caller) {
+        return json(res, 401, { message: "Invalid JWT" });
+      }
 
       if (table === "cases" && method === "GET") {
+        if (!isServiceRole) return formatRestResponse(req, res, []);
         return formatRestResponse(req, res, filterRows(state.cases, searchParams));
       }
 
       if (table === "sync_health" && method === "GET") {
+        if (!isServiceRole) return formatRestResponse(req, res, []);
         return formatRestResponse(req, res, []);
       }
 
       if (table === "case_access") {
         if (method === "GET") {
+          if (isAnon) return formatRestResponse(req, res, []);
           let rows = filterRows(state.caseAccess, searchParams);
           if (caller) {
             rows = rows.filter((r) => r.user_id === caller.id);
@@ -304,6 +318,7 @@ const server = http.createServer(async (req, res) => {
           return formatRestResponse(req, res, rows);
         }
         if (method === "POST") {
+          if (!isServiceRole) return json(res, 403, { message: "Forbidden" });
           const body = await readJson(req);
           const row = {
             ...body,
@@ -313,6 +328,7 @@ const server = http.createServer(async (req, res) => {
           return json(res, 201, [row]);
         }
         if (method === "DELETE") {
+          if (!isServiceRole) return json(res, 403, { message: "Forbidden" });
           const toDelete = new Set(filterRows(state.caseAccess, searchParams));
           state.caseAccess = state.caseAccess.filter((r) => !toDelete.has(r));
           return json(res, 200, []);
@@ -321,6 +337,7 @@ const server = http.createServer(async (req, res) => {
 
       if (table === "manual_log") {
         if (method === "GET") {
+          if (!isServiceRole) return formatRestResponse(req, res, []);
           return formatRestResponse(
             req,
             res,
@@ -328,6 +345,7 @@ const server = http.createServer(async (req, res) => {
           );
         }
         if (method === "POST") {
+          if (!isServiceRole) return json(res, 403, { message: "Forbidden" });
           const body = await readJson(req);
           state.logSeq += 1;
           const row = {
@@ -341,6 +359,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (table === "client_case_status" && method === "GET") {
+        if (isAnon) return formatRestResponse(req, res, []);
         let rows = filterRows(state.clientCaseStatus, searchParams);
         if (caller) {
           const allowed = new Set(
@@ -354,6 +373,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (table === "client_documents_needed" && method === "GET") {
+        if (isAnon) return formatRestResponse(req, res, []);
         let rows = filterRows(state.clientDocumentsNeeded, searchParams);
         if (caller) {
           const allowed = new Set(
@@ -368,6 +388,7 @@ const server = http.createServer(async (req, res) => {
 
       if (table === "portal_messages") {
         if (method === "GET") {
+          if (isAnon) return formatRestResponse(req, res, []);
           let rows = filterRows(state.portalMessages, searchParams);
           if (caller) {
             const allowed = new Set(

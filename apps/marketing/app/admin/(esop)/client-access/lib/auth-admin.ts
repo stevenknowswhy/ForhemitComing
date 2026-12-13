@@ -1,3 +1,5 @@
+import { resolveResendApiUrl } from "@/lib/resend-url";
+
 // Supabase Auth Admin API helpers for the Step 8 invite action.
 // SERVER-ONLY: every call carries the service-role key, which bypasses RLS
 // and can create users — this module must never be imported by client code.
@@ -61,8 +63,6 @@ export async function findAuthUserByEmail(
   return users.find((u) => (u.email ?? "").toLowerCase() === target) ?? null;
 }
 
-const RESEND_API_URL = "https://api.resend.com/emails";
-
 async function deleteAuthUserBestEffort(
   url: string,
   key: string,
@@ -96,7 +96,7 @@ async function sendInviteEmail(params: {
   )}&type=magiclink`;
   const loginUrl = `${siteOrigin}/login`;
 
-  const resendApiUrl = process.env.RESEND_API_URL?.trim() || RESEND_API_URL;
+  const resendApiUrl = resolveResendApiUrl();
   const res = await fetch(resendApiUrl, {
     method: "POST",
     headers: {
