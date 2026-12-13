@@ -16,3 +16,12 @@ export type {
 	GateConfig,
 	PhaseChartConfigType,
 } from "./phaseChartConfig";
+export {
+	FEE_TIERS,
+	FEE_MILESTONES,
+	getTier,
+	getTotalFee,
+	getTierRangeLabel,
+	calculateFees,
+} from "./feeSchedule";
+export type { FeeBreakdown } from "./feeSchedule";
