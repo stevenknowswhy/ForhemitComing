@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogMetadata } from "@/lib/og";
 import { OptInPageClient } from "./OptInPageClient";
 
-const ogTitle = "Opt In | Forhemit Updates";
+const ogTitle = "Opt In — Forhemit Updates";
 const description =
   "Stay informed on employee ownership: ESOP news, transition evidence, and Forhemit updates by email. Unsubscribe any time.";
 

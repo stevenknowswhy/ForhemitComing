@@ -192,14 +192,12 @@ export default function ForProfessionalsPage() {
                   Forhemit&rsquo;s fee never touches your economics or your
                   client&rsquo;s proceeds.
                 </strong>{" "}
-                The Managed fee is fixed by tier — $75,000 / $100,000 /
-                $125,000 by QofE-normalised TTM EBITDA (Tier 1 floor $3M
-                EBITDA) — paid by the operating company in gate-tied
-                milestones, never from the seller&rsquo;s proceeds, and it
-                never reduces a broker&rsquo;s commission. The retainer is
-                refunded if a deal dies at a gate or Forhemit declines. The
-                entry route, Self Guided, is $3,000 one-time, credited toward
-                Managed.
+                The Managed fee is fixed by tier — $75,000 (EBITDA under $5M) / $100,000
+                ($5M to under $10M) / $125,000 ($10M and above), based on QofE-normalised
+                TTM EBITDA — paid by the operating company in gate-tied milestones, never from
+                the seller&rsquo;s proceeds, and it never reduces a broker&rsquo;s commission.
+                The retainer is refunded if a deal dies at a gate or Forhemit declines. The
+                entry route, Self Guided, is $3,000 one-time, credited toward Managed.
               </li>
               <li>
                 <strong>
@@ -514,10 +512,12 @@ export default function ForProfessionalsPage() {
               professionals: its CPA models the deferral and the
               company&rsquo;s post-close tax picture as two separate
               exercises; its founder&rsquo;s wealth advisor plans around a
-              sale paid typically 30–40% in cash at close and 60–70% as a
-              seller note (Forhemit&rsquo;s published calculator model, not a
-              guarantee — seller note modelled at 6–8% interest-only over 7
-              years); and at $3.6M EBITDA, Meridian sits in Managed Tier 1, so
+              sale financed with senior bank debt plus a seller note — the exact
+              cash-at-close and seller-note split depends on lender underwriting
+              and appraised value (Forhemit&rsquo;s published calculator uses an
+              illustrative 30–40% cash / 60–70% seller-note model at 6–8%
+              interest-only over 7 years, not a fixed standard or guarantee);
+              and at $3.6M EBITDA, Meridian sits in Managed Tier 1, so
               its professionals can tell it on day one that Forhemit&rsquo;s
               fee is $75,000, paid by the company. No surprises is the
               product.

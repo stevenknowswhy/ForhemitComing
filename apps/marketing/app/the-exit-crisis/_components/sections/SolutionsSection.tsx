@@ -21,8 +21,7 @@ export function SolutionsSection() {
         <div className="solutions-result">
           <p className="result-text">
             Stefano Stokes is the Founder &amp; CEO of Forhemit, an
-            employee-ownership succession firm in San Francisco. He leads every
-            engagement personally.
+            employee-ownership succession firm in San Francisco.
           </p>
           <p className="result-next">
             <Link href="/about">More about Stefano and Forhemit →</Link>

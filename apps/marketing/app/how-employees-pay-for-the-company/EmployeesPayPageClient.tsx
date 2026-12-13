@@ -232,7 +232,7 @@ export function EmployeesPayPageClient() {
               <p className="closer-sub" style={{ marginTop: "2rem" }}>
                 Stefano Stokes is the Founder &amp; CEO of Forhemit, an
                 employee-ownership succession firm. Forhemit was founded in 2026, and
-                we say so. He leads every engagement personally.
+                we say so.
               </p>
             </div>
           </div>
