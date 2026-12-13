@@ -1,4 +1,4 @@
-import { Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
+import { ChevronLink, Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
 import type { ModuleBackground, ModuleSpacing, ModuleWidth, StepsProps } from "./types";
 
 /**
@@ -47,6 +47,11 @@ export function Steps({
           </div>
         ))}
       </div>
+      {props.link && (
+        <div data-reveal>
+          <ChevronLink label={props.link.label} href={props.link.href} />
+        </div>
+      )}
     </ModuleShell>
   );
 }
