@@ -1,8 +1,35 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
+	getPostHogConfig,
 	isRecordingBlockedPath,
+	POSTHOG_PROXY_PATH,
 	stripSensitiveProperties,
 } from "../analytics/posthog";
+
+describe("getPostHogConfig", () => {
+	it("defaults to the first-party /ingest proxy host", () => {
+		vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", "phc_test");
+		vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "");
+		expect(getPostHogConfig()).toEqual({
+			key: "phc_test",
+			host: POSTHOG_PROXY_PATH,
+		});
+		vi.unstubAllEnvs();
+	});
+
+	it("honors an explicit host override", () => {
+		vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", "phc_test");
+		vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com");
+		expect(getPostHogConfig()?.host).toBe("https://eu.i.posthog.com");
+		vi.unstubAllEnvs();
+	});
+
+	it("returns null without a key", () => {
+		vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", "");
+		expect(getPostHogConfig()).toBeNull();
+		vi.unstubAllEnvs();
+	});
+});
 
 describe("stripSensitiveProperties", () => {
 	it("removes personal data keys, case-insensitively", () => {

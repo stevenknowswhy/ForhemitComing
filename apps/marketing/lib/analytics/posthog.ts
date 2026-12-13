@@ -53,11 +53,23 @@ export function isRecordingBlockedPath(pathname: string): boolean {
 	);
 }
 
+/**
+ * The browser talks to PostHog through the site's own /ingest proxy
+ * (see rewrites in next.config.js), NOT directly to posthog.com:
+ * Safari's tracking prevention and most content blockers treat the
+ * PostHog host as a known tracker and silently drop it, which cost us
+ * every iPhone visit on launch day (2026-12-12). First-party traffic
+ * to /ingest is forwarded server-side to PostHog Cloud US.
+ * NEXT_PUBLIC_POSTHOG_HOST remains as an explicit override.
+ */
+export const POSTHOG_PROXY_PATH = "/ingest";
+export const POSTHOG_UI_HOST = "https://us.posthog.com";
+
 export function getPostHogConfig(): { key: string; host: string } | null {
 	const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 	if (!key) return null;
 	return {
 		key,
-		host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
+		host: process.env.NEXT_PUBLIC_POSTHOG_HOST || POSTHOG_PROXY_PATH,
 	};
 }

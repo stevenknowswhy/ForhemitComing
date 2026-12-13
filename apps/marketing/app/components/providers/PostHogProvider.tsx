@@ -10,6 +10,7 @@ import {
 import {
 	getPostHogConfig,
 	isRecordingBlockedPath,
+	POSTHOG_UI_HOST,
 	stripSensitiveProperties,
 } from "@/lib/analytics/posthog";
 import { useConsentChoice } from "@/lib/analytics/useConsent";
@@ -54,6 +55,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 			posthogInitialized = true;
 			posthog.init(config.key, {
 				api_host: config.host,
+				ui_host: POSTHOG_UI_HOST,
 				capture_pageview: "history_change",
 				capture_pageleave: true,
 				autocapture: false,
