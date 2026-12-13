@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useMutation } from "convex/react";
 import { track } from "@vercel/analytics";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
-import { getAnalyticsIdentity } from "@/lib/analytics/posthog";
+import {
+	getAnalyticsIdentity,
+	POSTHOG_READY_EVENT,
+} from "@/lib/analytics/posthog";
 
 /**
  * W8 funnel: Stripe sends the applicant to /payment/success only after a
@@ -21,21 +24,38 @@ import { getAnalyticsIdentity } from "@/lib/analytics/posthog";
  */
 export function TrackPaymentCompleted() {
 	const attachIdentity = useMutation(api.stripeCheckout.attachAnalyticsIdentity);
+	const vercelTrackedRef = useRef(false);
+	const attachedRef = useRef(false);
 
 	useEffect(() => {
-		track("payment_completed");
-		const paymentId = new URLSearchParams(window.location.search).get("payment");
-		if (!paymentId) return;
-		const identity = getAnalyticsIdentity();
-		if (identity.consent !== "granted" || !identity.distinctId) return;
-		attachIdentity({
-			paymentId: paymentId as Id<"selfServicePayments">,
-			consent: "granted",
-			distinctId: identity.distinctId,
-		}).catch(() => {
-			// The webhook's delayed report is the backstop; a failed
-			// attach only means this payment is not attributed.
-		});
+		if (!vercelTrackedRef.current) {
+			vercelTrackedRef.current = true;
+			track("payment_completed");
+		}
+		const tryAttach = () => {
+			if (attachedRef.current) return;
+			const paymentId = new URLSearchParams(window.location.search).get(
+				"payment",
+			);
+			if (!paymentId) return;
+			const identity = getAnalyticsIdentity();
+			if (identity.consent !== "granted" || !identity.distinctId) return;
+			attachedRef.current = true;
+			attachIdentity({
+				paymentId: paymentId as Id<"selfServicePayments">,
+				consent: "granted",
+				distinctId: identity.distinctId,
+			}).catch(() => {
+				// The webhook's delayed report is the backstop; a failed
+				// attach only means this payment is not attributed.
+			});
+		};
+		tryAttach();
+		if (!attachedRef.current) {
+			window.addEventListener(POSTHOG_READY_EVENT, tryAttach);
+			return () =>
+				window.removeEventListener(POSTHOG_READY_EVENT, tryAttach);
+		}
 		// attachIdentity is stable (Convex useMutation); run once.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);

@@ -73,6 +73,7 @@ export function isRecordingBlockedPath(pathname: string): boolean {
  */
 export const POSTHOG_PROXY_PATH = "/ingest";
 export const POSTHOG_UI_HOST = "https://us.posthog.com";
+export const POSTHOG_READY_EVENT = "forhemit:posthog-ready";
 
 export function getPostHogConfig(): { key: string; host: string } | null {
 	const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;

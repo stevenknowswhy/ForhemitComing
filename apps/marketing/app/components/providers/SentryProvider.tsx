@@ -1,11 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import * as Sentry from "@sentry/nextjs";
+import { isRecordingBlockedPath } from "@/lib/analytics/posthog";
+import { useConsentChoice } from "@/lib/analytics/useConsent";
 
 let sentryInitialized = false;
+let replayIntegrationInstance: ReturnType<
+  typeof Sentry.replayIntegration
+> | null = null;
+let replayActive = false;
 
 export function SentryProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const consent = useConsentChoice();
+
   useEffect(() => {
     // Only initialize once on client (StrictMode-safe)
     if (
@@ -19,14 +29,37 @@ export function SentryProvider({ children }: { children: React.ReactNode }) {
         tracesSampleRate: process.env.NODE_ENV === "production" ? 0.1 : 1.0,
         debug: process.env.NODE_ENV === "development",
         replaysOnErrorSampleRate: 1.0,
-        replaysSessionSampleRate: 0.1,
-        integrations: [
-          Sentry.replayIntegration(),
-          Sentry.browserTracingIntegration(),
-        ],
+        replaysSessionSampleRate: 0,
+        integrations: [Sentry.browserTracingIntegration()],
       });
     }
   }, []);
+
+  useEffect(() => {
+    if (!sentryInitialized) return;
+    const allowReplay =
+      consent === "granted" &&
+      Boolean(pathname) &&
+      !isRecordingBlockedPath(pathname);
+
+    if (allowReplay) {
+      if (!replayIntegrationInstance) {
+        replayIntegrationInstance = Sentry.replayIntegration({
+          maskAllText: true,
+          maskAllInputs: true,
+          blockAllMedia: true,
+        });
+        Sentry.addIntegration(replayIntegrationInstance);
+        replayActive = true;
+      } else if (!replayActive) {
+        replayIntegrationInstance.startBuffering();
+        replayActive = true;
+      }
+    } else if (replayIntegrationInstance && replayActive) {
+      void replayIntegrationInstance.stop();
+      replayActive = false;
+    }
+  }, [consent, pathname]);
 
   return <>{children}</>;
 }

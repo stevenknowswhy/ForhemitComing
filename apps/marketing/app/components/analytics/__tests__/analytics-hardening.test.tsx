@@ -5,6 +5,20 @@ import { setConsentChoice } from "@/lib/analytics/consent";
 
 let currentPathname = "/";
 
+const replayInstanceMock = {
+	startBuffering: vi.fn(),
+	stop: vi.fn().mockResolvedValue(undefined),
+};
+
+const sentryMock = {
+	init: vi.fn(),
+	browserTracingIntegration: vi.fn(() => ({ name: "BrowserTracing" })),
+	replayIntegration: vi.fn(() => replayInstanceMock),
+	addIntegration: vi.fn(),
+};
+
+vi.mock("@sentry/nextjs", () => sentryMock);
+
 vi.mock("next/navigation", () => ({
 	usePathname: () => currentPathname,
 }));
@@ -178,5 +192,82 @@ describe("Analytics & Consent Hardening", () => {
 		expect(
 			screen.queryByRole("region", { name: "Analytics consent" }),
 		).toBeNull();
+	});
+
+	it("SentryProvider keeps error tracking active without attaching Replay pre-consent or on blocked routes, and stops Replay when entering blocked routes", async () => {
+		sentryMock.init.mockClear();
+		sentryMock.browserTracingIntegration.mockClear();
+		sentryMock.replayIntegration.mockClear();
+		sentryMock.addIntegration.mockClear();
+		replayInstanceMock.startBuffering.mockClear();
+		replayInstanceMock.stop.mockClear();
+
+		vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "https://public@sentry.example.com/1");
+		const { SentryProvider } = await import("../../providers/SentryProvider");
+
+		currentPathname = "/pay/pay_123";
+		setConsentChoice("granted");
+
+		const { rerender } = render(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+
+		expect(sentryMock.init).toHaveBeenCalledTimes(1);
+		expect(sentryMock.init).toHaveBeenCalledWith(
+			expect.objectContaining({
+				dsn: "https://public@sentry.example.com/1",
+				replaysSessionSampleRate: 0,
+				replaysOnErrorSampleRate: 1.0,
+			}),
+		);
+		expect(sentryMock.replayIntegration).not.toHaveBeenCalled();
+		expect(sentryMock.addIntegration).not.toHaveBeenCalled();
+
+		// Navigating to a public route with granted consent attaches Replay once
+		currentPathname = "/";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(sentryMock.replayIntegration).toHaveBeenCalledTimes(1);
+		expect(sentryMock.replayIntegration).toHaveBeenCalledWith({
+			maskAllText: true,
+			maskAllInputs: true,
+			blockAllMedia: true,
+		});
+		expect(sentryMock.addIntegration).toHaveBeenCalledTimes(1);
+		expect(sentryMock.addIntegration).toHaveBeenCalledWith(replayInstanceMock);
+
+		// Entering /portal stops Replay
+		currentPathname = "/portal";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(replayInstanceMock.stop).toHaveBeenCalledTimes(1);
+
+		// Returning to a public route resumes buffering
+		currentPathname = "/pricing";
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(replayInstanceMock.startBuffering).toHaveBeenCalledTimes(1);
+
+		// Revoking consent stops Replay again
+		act(() => {
+			setConsentChoice("denied");
+		});
+		rerender(
+			<SentryProvider>
+				<div />
+			</SentryProvider>,
+		);
+		expect(replayInstanceMock.stop).toHaveBeenCalledTimes(2);
 	});
 });
