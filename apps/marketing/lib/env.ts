@@ -22,7 +22,14 @@ export const env = createEnv({
     NEXT_PUBLIC_CONVEX_SITE_URL: z.string().url().optional(),
     NEXT_PUBLIC_SITE_URL: z.string().url().optional(),
     NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
-    NEXT_PUBLIC_POSTHOG_HOST: z.string().url().optional(),
+    // A full URL, or the first-party proxy path ("/ingest") that
+    // routes PostHog through this site's own domain (2026-12-12).
+    NEXT_PUBLIC_POSTHOG_HOST: z
+      .string()
+      .refine((value) => value.startsWith("/") || z.string().url().safeParse(value).success, {
+        message: "Must be a URL or an absolute path like /ingest",
+      })
+      .optional(),
     NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
     NEXT_PUBLIC_META_PIXEL_ID: z.string().optional(),
   },
