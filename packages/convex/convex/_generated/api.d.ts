@@ -12,6 +12,7 @@ import type * as agentOutputs from "../agentOutputs.js";
 import type * as agentQueue from "../agentQueue.js";
 import type * as agentQueueConfig from "../agentQueueConfig.js";
 import type * as agentQueueHelpers from "../agentQueueHelpers.js";
+import type * as analyticsEvents from "../analyticsEvents.js";
 import type * as auditLogs from "../auditLogs.js";
 import type * as authEmails from "../authEmails.js";
 import type * as box from "../box.js";
@@ -97,6 +98,7 @@ declare const fullApi: ApiFromModules<{
   agentQueue: typeof agentQueue;
   agentQueueConfig: typeof agentQueueConfig;
   agentQueueHelpers: typeof agentQueueHelpers;
+  analyticsEvents: typeof analyticsEvents;
   auditLogs: typeof auditLogs;
   authEmails: typeof authEmails;
   box: typeof box;

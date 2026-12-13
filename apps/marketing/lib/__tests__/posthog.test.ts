@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
 	getPostHogConfig,
 	isRecordingBlockedPath,
@@ -77,5 +77,37 @@ describe("isRecordingBlockedPath", () => {
 
 	it("does not block routes that merely start with a similar word", () => {
 		expect(isRecordingBlockedPath("/logistics")).toBe(false);
+	});
+});
+
+describe("getAnalyticsIdentity (server-side reporting)", () => {
+	beforeEach(() => {
+		localStorage.clear();
+		vi.resetModules();
+	});
+
+	it("returns no distinct ID when consent was never granted", async () => {
+		const { getAnalyticsIdentity } = await import("../analytics/posthog");
+		const identity = getAnalyticsIdentity();
+		expect(identity.consent).toBeNull();
+		expect(identity.distinctId).toBeNull();
+	});
+
+	it("returns no distinct ID when consent was denied", async () => {
+		const { setConsentChoice } = await import("../analytics/consent");
+		setConsentChoice("denied");
+		const { getAnalyticsIdentity } = await import("../analytics/posthog");
+		const identity = getAnalyticsIdentity();
+		expect(identity.consent).toBe("denied");
+		expect(identity.distinctId).toBeNull();
+	});
+
+	it("returns no distinct ID when granted but PostHog never loaded", async () => {
+		const { setConsentChoice } = await import("../analytics/consent");
+		setConsentChoice("granted");
+		const { getAnalyticsIdentity } = await import("../analytics/posthog");
+		// posthog-js is imported but init() never ran in the test env,
+		// so __loaded is falsy and no ID may be handed out.
+		expect(getAnalyticsIdentity().distinctId).toBeNull();
 	});
 });

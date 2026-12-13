@@ -419,3 +419,41 @@ export const createOrReuseSession = action({
     return { status: "open", url: session.url };
   },
 });
+
+/**
+ * Server-side analytics identity attach (2026-12-13). The payer's
+ * browser calls this from the payment success page with its consent
+ * choice and anonymous PostHog distinct ID, so the Stripe webhook's
+ * delayed report can send payment_completed server-side under the
+ * same anonymous identity the visitor browsed with. The payment
+ * record ID in the emailed link is the capability, the same trust
+ * model as the /pay page itself. Only consent + an anonymous ID are
+ * stored — never personal data. If the record is already paid, this
+ * also triggers the (claim-guarded) report.
+ */
+export const attachAnalyticsIdentity = mutation({
+  args: {
+    paymentId: v.id("selfServicePayments"),
+    consent: v.string(),
+    distinctId: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const record = await ctx.db.get(args.paymentId);
+    if (!record) return { ok: false };
+    if (args.consent === "granted" && args.distinctId) {
+      await ctx.db.patch(args.paymentId, {
+        analyticsConsent: "granted",
+        posthogDistinctId: args.distinctId,
+        updatedAt: Date.now(),
+      });
+      if (record.status === "paid" && !record.analyticsReportedAt) {
+        await ctx.scheduler.runAfter(
+          0,
+          internal.analyticsEvents.reportPaymentCompleted,
+          { paymentId: args.paymentId },
+        );
+      }
+    }
+    return { ok: true };
+  },
+});
