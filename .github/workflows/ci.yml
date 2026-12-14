@@ -110,3 +110,6 @@ jobs:
 
       - name: Run core user flows and accessibility specs
         run: pnpm --filter forhemit-coming-soon exec playwright test e2e/homepage.spec.ts e2e/core-flows.spec.ts e2e/a11y.spec.ts
+
+      - name: Run hermetic portal magic-link E2E round-trip
+        run: pnpm --filter forhemit-coming-soon exec playwright test --config=playwright.portal.config.ts

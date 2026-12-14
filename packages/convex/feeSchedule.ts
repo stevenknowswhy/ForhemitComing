@@ -20,7 +20,7 @@ export interface FeeBreakdown {
 const TIERS = [
   { tier: 1 as const, maxEbitda: 5_000_000, totalFee: 75_000 },
   { tier: 2 as const, maxEbitda: 10_000_000, totalFee: 100_000 },
-  { tier: 3 as const, maxEbitda: 15_000_000, totalFee: 125_000 },
+  { tier: 3 as const, maxEbitda: Number.POSITIVE_INFINITY, totalFee: 125_000 },
 ] as const;
 
 const RETAINER_PCT = 0.20;
@@ -30,6 +30,11 @@ const SUCCESS_PCT = 0.50;
 const STEWARDSHIP_RATE = 0.025;
 
 export function getTier(ebitda: number): 1 | 2 | 3 {
+  if (!Number.isFinite(ebitda) || ebitda < 0) {
+    throw new RangeError(
+      `EBITDA must be a finite non-negative number, received: ${ebitda}`,
+    );
+  }
   for (const t of TIERS) {
     if (ebitda < t.maxEbitda) return t.tier;
   }
