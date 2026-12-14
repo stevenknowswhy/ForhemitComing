@@ -45,8 +45,34 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   async redirects() {
-    // Retired routes (PR-6, ruled 2026-11-17/18): permanent, single-hop.
+    // Legacy forhemit.website domain redirect (permanent, HTTP 308):
+    // send all legacy admin domain traffic directly to www.forhemit.com/admin.
     return [
+      {
+        source: '/admin/:path*',
+        has: [{ type: 'host', value: 'forhemit.website' }],
+        destination: 'https://www.forhemit.com/admin/:path*',
+        permanent: true,
+      },
+      {
+        source: '/admin/:path*',
+        has: [{ type: 'host', value: 'www.forhemit.website' }],
+        destination: 'https://www.forhemit.com/admin/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'forhemit.website' }],
+        destination: 'https://www.forhemit.com/admin',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.forhemit.website' }],
+        destination: 'https://www.forhemit.com/admin',
+        permanent: true,
+      },
+      // Retired routes (PR-6, ruled 2026-11-17/18): permanent, single-hop.
       { source: '/signal-os', destination: '/contact', permanent: true },
       { source: '/lenders', destination: '/contact', permanent: true },
       { source: '/appraisers', destination: '/contact', permanent: true },
