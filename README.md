@@ -1,13 +1,12 @@
 # Forhemit
 
-Monorepo for Forhemit's public marketing site and the internal admin application, plus the shared packages they run on.
+Monorepo for Forhemit's consolidated Next.js web application (public marketing site, `/admin` workspace, and `/portal` client/broker/lender portals on `www.forhemit.com`), plus the shared packages it runs on.
 
 ## Repository layout
 
 ```
 ├── apps/
-│   ├── admin/        # Internal admin app — CRM, deal management, templates, document generation (Next.js 16)
-│   └── marketing/    # Public marketing site (Next.js 15)
+│   └── marketing/    # Consolidated Next.js app — public marketing, /admin, and /portal
 ├── packages/
 │   ├── shared/       # Shared types, hooks, utilities (@forhemit/shared)
 │   └── convex/       # Convex backend functions + schema (@forhemit/convex)
@@ -24,11 +23,10 @@ Monorepo for Forhemit's public marketing site and the internal admin application
 
 | Layer | Technology |
 |-------|-----------|
-| Admin app | Next.js 16, React 19, Tailwind CSS, Radix UI |
-| Marketing site | Next.js 15, React 19, Tailwind CSS |
+| Web app | Next.js, React 19, Tailwind CSS, Radix UI (`apps/marketing`) |
 | Backend | Convex (realtime database + serverless functions) |
-| Auth | Clerk |
-| Deployment | Vercel (frontend), Convex Cloud (backend) |
+| Auth | Supabase Auth (magic link + TOTP MFA + role/portal claims) |
+| Deployment | Vercel (`forhemit-coming`, `www.forhemit.com`), Convex Cloud (backend) |
 | Package manager | pnpm 10 (pinned via `packageManager`) |
 | Build | Turborepo |
 
@@ -39,7 +37,7 @@ Monorepo for Forhemit's public marketing site and the internal admin application
 - Node.js 20+
 - pnpm 10 (Corepack picks it up from `packageManager`; install with `corepack enable`)
 - Convex account ([convex.dev](https://convex.dev))
-- Clerk account ([clerk.com](https://clerk.com))
+- Supabase project ([supabase.com](https://supabase.com))
 
 ### Installation
 
@@ -49,32 +47,27 @@ cd ForhemitComing
 pnpm install
 
 # Environment
-cp apps/admin/.env.example apps/admin/.env.local
 cp apps/marketing/.env.example apps/marketing/.env.local
-# Edit the .env.local files with your keys
+# Edit .env.local with your keys
 
 pnpm dev
 ```
 
 ### Environment variables
 
-Each app's `.env.example` lists the required variables:
-
-- **Admin**: Clerk keys (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, sign-in URL overrides), Convex URLs (`NEXT_PUBLIC_CONVEX_URL`, `NEXT_PUBLIC_CONVEX_SITE_URL`), UploadThing, Unsplash, Sentry, Upstash Redis
-- **Marketing**: Convex URLs (`NEXT_PUBLIC_CONVEX_URL`, `NEXT_PUBLIC_CONVEX_SITE_URL`), UploadThing, Unsplash, Sentry
+`apps/marketing/.env.example` lists the required variables, including Convex URLs (`NEXT_PUBLIC_CONVEX_URL`, `NEXT_PUBLIC_CONVEX_SITE_URL`), Supabase auth/server keys, Resend, Stripe, UploadThing, Unsplash, and Sentry.
 
 ## Development
 
 ```bash
-pnpm dev              # start all apps via Turborepo
+pnpm dev              # start the app via Turborepo
 pnpm build            # build all packages
 pnpm lint             # lint all packages
 pnpm test             # run tests
 pnpm convex:dev       # local Convex development
 pnpm convex:deploy    # deploy the Convex backend
 
-# Type check a single app
-pnpm --filter forhemit-admin exec tsc --noEmit
+# Type check the web app
 pnpm --filter forhemit-coming-soon exec tsc --noEmit
 ```
 
@@ -86,11 +79,11 @@ Shared code lives in `packages/shared` and is imported via:
 import { ... } from '@forhemit/shared/features/<feature-name>';
 ```
 
-Feature areas currently shared between apps: CRM, deal flow, ESOP partners, lender QA tracker, and the ESOP repayment model. See `docs/design/` for extraction patterns and conventions.
+Feature areas shared through `@forhemit/shared`: CRM, deal flow, ESOP partners, lender QA tracker, fee schedules, and the ESOP repayment model. See `docs/design/` for extraction patterns and conventions.
 
 ## Deployment
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed deployment instructions. In short: frontend apps deploy on Vercel; the Convex backend deploys with `pnpm convex:deploy`.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed deployment instructions. In short: `apps/marketing` deploys on Vercel (`www.forhemit.com`); the Convex backend deploys with `pnpm convex:deploy`.
 
 ## Documentation
 

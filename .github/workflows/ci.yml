@@ -32,9 +32,7 @@ jobs:
         continue-on-error: true
 
       - name: Type check
-        run: |
-          cd apps/admin && npx tsc --noEmit
-          cd ../../apps/marketing && npx tsc --noEmit
+        run: cd apps/marketing && npx tsc --noEmit
 
       - name: Test
         run: pnpm turbo test -- --run
@@ -55,7 +53,7 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
-        run: npx @sentry/cli upload-sourcemaps apps/admin/.next --release ${{ github.sha }}
+        run: npx @sentry/cli upload-sourcemaps apps/marketing/.next --release ${{ github.sha }}
 
   e2e-overflow-guard:
     # Pinned: Playwright 1.59.1 has no Chromium build for ubuntu-26.04
