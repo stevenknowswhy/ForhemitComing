@@ -4,7 +4,8 @@ export const dynamic = "force-dynamic";
 
 const PREVIEW_COOKIE = "forhemit_preview";
 const PREVIEW_COOKIE_VALUE = "granted";
-const DEFAULT_CODE = "Forhemit-access2026";
+// No default code: if PREVIEW_INVITATION_CODE is not configured, the gate
+// fails closed (503) rather than falling back to a code published in source.
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -19,7 +20,14 @@ export async function POST(request: Request) {
       ? String((body as { code?: unknown }).code ?? "").trim()
       : "";
 
-  const expected = (process.env.PREVIEW_INVITATION_CODE ?? DEFAULT_CODE).trim();
+  const expected = (process.env.PREVIEW_INVITATION_CODE ?? "").trim();
+
+  if (!expected) {
+    return NextResponse.json(
+      { ok: false, error: "Preview access is not configured" },
+      { status: 503 },
+    );
+  }
 
   if (!code || code !== expected) {
     return NextResponse.json({ ok: false, error: "Invalid invitation code" }, { status: 401 });

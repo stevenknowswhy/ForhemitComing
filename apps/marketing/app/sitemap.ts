@@ -9,11 +9,11 @@ const baseUrl = "https://www.forhemit.com";
  * sitemap page at /sitemap (D206), so the two can never drift apart.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
-
+  // No lastModified: stamping every route with the build date is a false
+  // freshness signal, and crawlers discount the field when it is noise.
+  // Omit it until per-route dates are available.
   return SITE_PATHS.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
     priority: route === "" ? 1.0 : 0.8,
   }));
