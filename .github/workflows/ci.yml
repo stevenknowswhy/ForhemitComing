@@ -34,6 +34,14 @@ jobs:
       - name: Type check
         run: cd apps/marketing && npx tsc --noEmit
 
+      # Report-only for now: builds still ship with eslint.ignoreDuringBuilds
+      # until this step has reported clean (or the findings are triaged) on
+      # main. It exists to produce the lint error count CI can see and a
+      # local checkout cannot fake.
+      - name: Lint (report only)
+        run: npx eslint apps/marketing packages/shared
+        continue-on-error: true
+
       - name: Test
         run: pnpm turbo test -- --run
 

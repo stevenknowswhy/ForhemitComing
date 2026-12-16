@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ModuleShell } from "./ModuleShell";
 import type { ModuleBackground, ModuleSpacing, StatsRowProps } from "./types";
 
@@ -47,13 +48,13 @@ export function StatsRow({
         </p>
       )}
       {props.image && (
-        <figure className="mt-14" data-reveal>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <figure className="relative mt-14 aspect-[21/9]" data-reveal>
+          <Image
             src={props.image.src}
             alt={props.image.alt}
-            className="aspect-[21/9] w-full object-cover"
-            loading="lazy"
+            fill
+            sizes="100vw"
+            className="object-cover"
           />
         </figure>
       )}

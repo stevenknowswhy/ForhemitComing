@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLink, Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
 import type { ModuleBackground, ModuleSpacing, PhotoTabsProps } from "./types";
 
@@ -119,13 +120,13 @@ export function PhotoTabs({
             tab.id === active.id ? "grid" : ""
           }`}
         >
-          <figure data-reveal>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <figure data-reveal className="relative aspect-[4/3]">
+            <Image
               src={tab.image.src}
               alt={tab.image.alt}
-              className="aspect-[4/3] w-full object-cover"
-              loading="lazy"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
             />
           </figure>
           <div data-reveal>

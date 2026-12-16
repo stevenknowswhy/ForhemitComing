@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ChevronLink, Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
 import type { ModuleBackground, ModuleSpacing, ModuleWidth, ProseProps } from "./types";
 
@@ -64,15 +65,17 @@ export function Prose({
           </div>
           <figure className="makena:col-span-2" data-reveal>
             <div className="bg-white p-3 shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={props.image.src}
-                alt={props.image.alt}
-                className={`aspect-[4/3.4] w-full object-cover ${
-                  props.image.focal === "top" ? "object-top" : ""
-                }`}
-                loading="lazy"
-              />
+              <div className="relative aspect-[4/3.4] w-full">
+                <Image
+                  src={props.image.src}
+                  alt={props.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className={`object-cover ${
+                    props.image.focal === "top" ? "object-top" : ""
+                  }`}
+                />
+              </div>
             </div>
           </figure>
         </div>

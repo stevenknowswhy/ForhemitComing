@@ -43,37 +43,6 @@ Learn how Employee Stock Ownership Plans work and how they can benefit your busi
 `,
 }
 
-const PREVIEW_COOKIE = "forhemit_preview";
-const PREVIEW_COOKIE_VALUE = "granted";
-
-function isGateDisabled(): boolean {
-  return true;
-}
-
-function isPublicPath(pathname: string): boolean {
-  if (pathname.startsWith("/_next/")) return true;
-  if (pathname === "/favicon.ico") return true;
-  if (pathname === "/robots.txt" || pathname === "/sitemap.xml") return true;
-  if (pathname === "/manifest.webmanifest") return true;
-  if (pathname.startsWith("/icon")) return true;
-  if (pathname.startsWith("/api/")) return true;
-  if (pathname === "/coming-soon") return true;
-  if (/\.(ico|png|jpg|jpeg|svg|gif|webp|txt|xml|webmanifest|woff2?)$/i.test(pathname)) {
-    return true;
-  }
-  return false;
-}
-
-function hasPreviewAccess(request: NextRequest): boolean {
-  return request.cookies.get(PREVIEW_COOKIE)?.value === PREVIEW_COOKIE_VALUE;
-}
-
-/** Dev / Playwright: allow `?preview=true` without a cookie (ignored in production). */
-function hasDevPreviewBypass(request: NextRequest): boolean {
-  if (process.env.NODE_ENV !== "development") return false;
-  return request.nextUrl.searchParams.get("preview") === "true";
-}
-
 const ADMIN_LOGIN = "/admin/login";
 const ADMIN_LOGOUT = "/admin/logout";
 
@@ -199,54 +168,61 @@ export async function middleware(request: NextRequest) {
   }
 
   // ── Wave 6 Step 5: Supabase session refresh, running ALONGSIDE the
-  // ADMIN_TOKEN gate below (which is unchanged). The refreshed-cookie
-  // response is what the pass-through branches at the bottom return.
-  const {
-    response: supabaseResponse,
-    user: supabaseUser,
-    aal: supabaseAal,
-  } = await updateSession(request);
+  // ADMIN_TOKEN gate below (which is unchanged). Scoped to the paths that
+  // actually read a session (portal, admin, login, their API routes, and
+  // the auth callback): public marketing pages never read the session
+  // server-side, so refreshing one there was a Supabase round trip on
+  // every page view for nothing.
+  let supabaseResponse = NextResponse.next({ request });
+  let supabaseUser: { app_metadata?: Record<string, unknown> } | null = null;
+  let supabaseAal: { currentLevel: string | null; nextLevel: string | null } | null =
+    null;
 
-  // /portal/* requires a Supabase session; /admin/* dual-accepts either a
-  // Supabase admin session or the existing ADMIN_TOKEN cookie (B3 Option A).
-  if (
-    (pathname === "/portal" || pathname.startsWith("/portal/")) &&
-    !supabaseUser
-  ) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = "";
-    return NextResponse.redirect(url);
+  if (needsSession(pathname)) {
+    const session = await updateSession(request);
+    supabaseResponse = session.response;
+    supabaseUser = session.user;
+    supabaseAal = session.aal;
+
+    // /portal/* requires a Supabase session; /admin/* dual-accepts either a
+    // Supabase admin session or the existing ADMIN_TOKEN cookie (B3 Option A).
+    if (
+      (pathname === "/portal" || pathname.startsWith("/portal/")) &&
+      !supabaseUser
+    ) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+
+    const adminRes = await adminAuthResponse(request, supabaseUser, supabaseAal);
+    if (adminRes) return adminRes;
   }
-
-  const adminRes = await adminAuthResponse(request, supabaseUser, supabaseAal);
-  if (adminRes) return adminRes;
 
   const blogRes = await blogSlugGuard(request);
   if (blogRes) return blogRes;
 
-  if (isGateDisabled()) {
-    return supabaseResponse;
-  }
+  return supabaseResponse;
+}
 
-  if (isPublicPath(pathname)) {
-    return supabaseResponse;
-  }
-
-  if (hasPreviewAccess(request) || hasDevPreviewBypass(request)) {
-    return supabaseResponse;
-  }
-
-  const url = request.nextUrl.clone();
-  url.pathname = "/coming-soon";
-  const search = request.nextUrl.search;
-  if (pathname !== "/" || search) {
-    const nextPath = `${pathname}${search}`;
-    url.searchParams.set("next", nextPath);
-  } else {
-    url.search = "";
-  }
-  return NextResponse.redirect(url);
+/**
+ * Paths whose pages or route handlers read the Supabase session. The
+ * session refresh (and the portal/admin gates built on it) run only for
+ * these; everything else passes straight through.
+ */
+function needsSession(pathname: string): boolean {
+  return (
+    pathname === "/portal" ||
+    pathname.startsWith("/portal/") ||
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/login" ||
+    pathname.startsWith("/login/") ||
+    pathname.startsWith("/api/portal/") ||
+    pathname.startsWith("/api/admin/") ||
+    pathname.startsWith("/auth/")
+  );
 }
 
 export const config = {

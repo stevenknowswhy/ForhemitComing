@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ThemeModeToggle } from "@forhemit/shared/design-system";
 import { Wordmark } from "./Wordmark";
 
@@ -102,6 +102,7 @@ function NavDropdown({
   links: { href: string; label: string }[];
 }) {
   const [open, setOpen] = useState(false);
+  const menuId = useId();
   return (
     <div
       className="relative"
@@ -122,13 +123,17 @@ function NavDropdown({
         type="button"
         aria-haspopup="true"
         aria-expanded={open}
+        aria-controls={menuId}
         onClick={() => setOpen((o) => !o)}
         className={`${LINK_CLASS} whitespace-nowrap p-0`}
       >
         {label} <span aria-hidden="true">▾</span>
       </button>
       {open && (
-        <div className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3">
+        <div
+          id={menuId}
+          className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3"
+        >
           <div className="divide-y divide-line border border-linestrong bg-surface py-2 shadow-xl">
             {links.map((l) => (
               <Link
@@ -160,27 +165,32 @@ function MobileGroup({
   onToggle: () => void;
   onNavigate: () => void;
 }) {
+  const groupId = useId();
   return (
     <div className="border-t border-line">
       <button
         type="button"
         aria-expanded={open}
+        aria-controls={groupId}
         onClick={onToggle}
         className="flex w-full items-center justify-between px-0 py-4 font-body text-copy font-semibold text-dsink"
       >
         {label} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
       </button>
-      {open &&
-        links.map((l) => (
-          <Link
-            key={l.label}
-            href={l.href}
-            onClick={onNavigate}
-            className="block py-2.5 pl-4 font-body text-copy text-dsink/75"
-          >
-            {l.label}
-          </Link>
-        ))}
+      {open && (
+        <div id={groupId}>
+          {links.map((l) => (
+            <Link
+              key={l.label}
+              href={l.href}
+              onClick={onNavigate}
+              className="block py-2.5 pl-4 font-body text-copy text-dsink/75"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
