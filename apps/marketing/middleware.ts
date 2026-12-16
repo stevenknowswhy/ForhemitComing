@@ -4,6 +4,50 @@ import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
 import { updateSession } from "@/lib/supabase/middleware";
 import { needsMfaChallenge } from "@/lib/supabase/mfa";
 
+/**
+ * Phase C of the CSP rewrite (scoped 2026-12-16): a strict policy sent
+ * as Report-Only alongside the enforcing policy in next.config.js. It
+ * mirrors the enforcing directives minus script-src 'unsafe-inline' and
+ * 'unsafe-eval', so violation reports show what a strict policy would
+ * actually block on real traffic (eval dependents, unexpected inline or
+ * third-party scripts) before anything is enforced. Known noise: the
+ * Next.js flight-data scripts are inline by design and will report as
+ * blocked-uri "inline"; they are expected and filtered in analysis.
+ *
+ * Sent on a sample of document responses only (about 1 in 10) to keep
+ * report volume manageable. Reports go to the first-party
+ * /api/csp-report route, which logs them compactly.
+ */
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' https://js.stripe.com https://uploadthing.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://vercel.live https://*.vercel.live https://us-assets.i.posthog.com https://www.googletagmanager.com https://connect.facebook.net",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
+  "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://frontend-cdn.perplexity.ai",
+  "img-src 'self' data: https: blob:",
+  "media-src 'self' https://videos.pexels.com",
+  "connect-src 'self' https://api.convex.dev https://uploadthing.com wss://uploadthing.com https://earnest-dinosaur-711.convex.cloud wss://earnest-dinosaur-711.convex.cloud https://*.supabase.co wss://*.supabase.co https://vercel.live https://*.vercel.live https://us.i.posthog.com https://us-assets.i.posthog.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
+  "worker-src 'self' blob:",
+  "frame-src 'self' https://js.stripe.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "report-uri /api/csp-report",
+].join("; ");
+
+function maybeAddCspReportOnly(
+  request: NextRequest,
+  response: NextResponse,
+): NextResponse {
+  const dest = request.headers.get("sec-fetch-dest");
+  const accept = request.headers.get("accept") || "";
+  const isDocument = dest ? dest === "document" : accept.includes("text/html");
+  if (!isDocument) return response;
+  if (Math.random() >= 0.1) return response;
+  response.headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
+  return response;
+}
+
 const markdownRoutes: Record<string, string> = {
   '/': `# Forhemit
 
@@ -201,9 +245,9 @@ export async function middleware(request: NextRequest) {
   }
 
   const blogRes = await blogSlugGuard(request);
-  if (blogRes) return blogRes;
+  if (blogRes) return maybeAddCspReportOnly(request, blogRes);
 
-  return supabaseResponse;
+  return maybeAddCspReportOnly(request, supabaseResponse);
 }
 
 /**
