@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useRevealObserver } from "./ModuleShell";
 import type { HeroProps, ModuleBackground, ModuleSpacing } from "./types";
 
@@ -26,11 +27,13 @@ export function Hero({
   if (props.variant === "editorial") {
     return (
       <section ref={ref} id={id} data-module={id} className="relative bg-deep">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={props.image.src}
           alt={props.image.alt}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div
           aria-hidden="true"
@@ -81,11 +84,13 @@ export function Hero({
 
   return (
     <section ref={ref} id={id} data-module={id} className="relative bg-band">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={props.image.src}
         alt={props.image.alt}
-        className="absolute inset-0 h-full w-full object-cover"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
       />
       <div
         aria-hidden="true"

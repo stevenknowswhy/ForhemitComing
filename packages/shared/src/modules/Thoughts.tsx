@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ChevronLink, Eyebrow, ModuleShell, SectionHeading } from "./ModuleShell";
 import type { ModuleBackground, ModuleSpacing, ModuleWidth, ThoughtsProps } from "./types";
 
@@ -66,13 +67,15 @@ export function Thoughts({
                 </div>
                 <figure className={flipped ? "order-1 makena:col-span-2" : "makena:col-span-2"}>
                   <div className="thought-photo overflow-hidden bg-white p-3 shadow-sm">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={t.image.src}
-                      alt={t.image.alt}
-                      className="aspect-[4/3.4] w-full object-cover"
-                      loading="lazy"
-                    />
+                    <div className="relative aspect-[4/3.4] w-full">
+                      <Image
+                        src={t.image.src}
+                        alt={t.image.alt}
+                        fill
+                        sizes="(min-width: 1024px) 40vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </figure>
               </div>

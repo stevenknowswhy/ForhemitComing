@@ -2,6 +2,8 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
+import { trackEvent } from "@forhemit/shared/lib/analytics";
 
 const PROMPT_URL = "/prompts/esop-feasibility.txt";
 
@@ -22,6 +24,11 @@ export function AssessPageClient() {
       const res = await fetch(PROMPT_URL);
       const text = await res.text();
       await navigator.clipboard.writeText(text);
+      // The copy is the top-of-funnel conversion on this page: the visitor
+      // takes the prompt into their own AI assistant from here, so this is
+      // the last event we can observe. Fire it on success only.
+      track("assessment_prompt_copied");
+      trackEvent("assessment_prompt_copied");
       setCopied(true);
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 3000);
