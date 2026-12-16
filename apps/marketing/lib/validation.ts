@@ -6,11 +6,22 @@ export const emailSchema = z
   .email("Please enter a valid email address")
   .max(255, "Email must be less than 255 characters");
 
-export const phoneSchema = z
+// Accept the formats people actually type: (510) 405-4330, 510-405-4330,
+// +1 510 405 4330, or 10 bare digits. Validation normalizes by stripping
+// non-digits and an optional leading US country code (1); the submitted
+// value itself is left as typed.
+const normalizePhoneDigits = (value: string): string => {
+  const digits = value.replace(/\D/g, "");
+  return digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+};
+
+export const phoneNumberSchema = z
   .string()
-  .regex(/^\d{10}$/, "Phone number must be 10 digits")
-  .optional()
-  .or(z.literal(""));
+  .refine((value) => normalizePhoneDigits(value).length === 10, {
+    message: "Phone number must be 10 digits",
+  });
+
+export const phoneSchema = phoneNumberSchema.optional().or(z.literal(""));
 
 export const contactFormSchema = z.object({
   contactType: z.enum([
@@ -47,7 +58,7 @@ export const jobApplicationSchema = z.object({
   firstName: z.string().min(1).max(100),
   lastName: z.string().min(1).max(100),
   email: emailSchema,
-  phone: z.string().regex(/^\d{10}$/, "Phone number must be 10 digits"),
+  phone: phoneNumberSchema,
   position: z.string().min(1),
   otherPosition: z.string().optional(),
 });
