@@ -125,7 +125,11 @@ export default function WhatIsAnEsopPage() {
           <h2>2. The definition, in law</h2>
           <div className="edu-body">
             <p>
-              An ESOP is a <strong>qualified defined-contribution retirement plan</strong>.
+              An ESOP is a retirement plan that buys company stock and holds it in a trust, so
+              employees build an ownership stake over time without paying for it.
+            </p>
+            <p>
+              In law, that plan is a <strong>qualified defined-contribution retirement plan</strong>.
             </p>
             <ul>
               <li>
@@ -615,7 +619,9 @@ export default function WhatIsAnEsopPage() {
             <div className="edu-check-item">
               <p className="edu-check-q">1. In one sentence: what is an ESOP?</p>
               <p className="edu-check-a">
-                A qualified defined-contribution retirement plan, defined at IRC §4975(e)(7),
+                An ESOP is a retirement plan that buys company stock and holds it in a trust, so
+                employees build an ownership stake over time without paying for it. In law, it is
+                a qualified defined-contribution retirement plan, defined at IRC §4975(e)(7),
                 designed to invest primarily in the employer&rsquo;s stock, held in a trust and
                 allocated to individual employee accounts.
               </p>

@@ -54,7 +54,7 @@ export const pricingContent: PageDefinition = {
               "Closing Services — final closing run as a coordinated checklist",
             ],
             guarantee:
-              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Managed if you upgrade within 12 months.",
+              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Custom Services if you upgrade within 12 months.",
           },
           {
             name: "Managed",
@@ -144,7 +144,7 @@ export const pricingContent: PageDefinition = {
           {
             label: "04",
             title: "120-day transition",
-            body: "Documents, financing, and the ESOP itself — four gates, each verified, closing on day 120.",
+            body: "Documents, financing, and the ESOP itself — six gates, each verified, closing on day 120.",
           },
         ],
         link: { label: "Start the 2-Minute Fit Check", href: "/contact" },
@@ -203,9 +203,9 @@ export const pricingContent: PageDefinition = {
                 body: "after the process stops.",
               },
               {
-                marker: "—",
-                title: "Fees already earned",
-                body: "at completed gates are not refunded.",
+                marker: "✓",
+                title: "Milestone fees are due only",
+                body: "when their gate clears, never before.",
               },
             ],
             paragraphs: [
@@ -464,7 +464,7 @@ export const pricingContent: PageDefinition = {
           {
             question: "Can I start with Self Guided ($3,000) and move to Managed later?",
             answer:
-              "Yes. If you begin with Self Guided and decide within 12 months that you want a dedicated Forhemit lead to take over execution, 100% of your $3,000 fee is credited toward your Managed fee.",
+              "Yes. If you begin with Self Guided and decide within 12 months that you want a dedicated Forhemit lead to take over execution, 100% of your $3,000 fee is credited toward your Custom Services fee.",
           },
           {
             question: "Can I keep a traditional sale option open while exploring an ESOP?",

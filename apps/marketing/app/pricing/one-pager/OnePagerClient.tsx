@@ -50,9 +50,9 @@ export function OnePagerClient() {
                 argument. Full refund at any time if Forhemit declines you.
               </p>
               <p>
-                <strong>Upgrade Credit:</strong> start a Managed engagement
+                <strong>Upgrade Credit:</strong> start a Custom Services engagement
                 within 12 months and the full $3,000 is credited toward the
-                Managed engagement fee.
+                Custom Services fee.
               </p>
             </div>
             <div className="op-offer">

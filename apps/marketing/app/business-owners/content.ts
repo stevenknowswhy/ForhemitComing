@@ -115,7 +115,7 @@ export const businessOwnersContent: PageDefinition = {
         eyebrow: "The offers",
         heading: "The other offer, and what follows the close",
         paragraphs: [
-          "Prefer to run it yourself? The Self Guided Transition Service is $3,000 one-time — the complete toolkit for your transition, credited in full toward a Managed engagement if you upgrade.",
+          "Prefer to run it yourself? The Self Guided Transition Service is $3,000 one-time — the complete toolkit for your transition, credited in full toward a Custom Services engagement if you upgrade.",
           "Stewardship after closing: Managed clients pay an Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months. The annual stewardship check-in is $2,500, credited in full toward the first-year fee on a Managed upgrade within 12 months.",
         ],
         link: { label: "See pricing and the guarantee", href: "/pricing" },
