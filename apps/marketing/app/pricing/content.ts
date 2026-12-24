@@ -177,7 +177,7 @@ export const pricingContent: PageDefinition = {
               },
               {
                 label: "3 • 15%",
-                title: "Gate 3 fee",
+                title: "Gate 2 fee",
                 body: "Due only when the lender issues its financing commitment.",
               },
               {
