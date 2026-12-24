@@ -44,6 +44,7 @@ export interface PaymentRow {
 export interface CheckSummary {
   total: number;
   passCount: number;
+  conversationCount: number;
   failCount: number;
   byRole: Record<string, number>;
   byIndustry: Record<string, number>;
@@ -53,7 +54,7 @@ export interface CheckSummary {
     role: string;
     professionalType?: string;
     industry: string;
-    result: "pass" | string[];
+    result: "pass" | "conversation" | string[];
     createdAt: number;
   }>;
 }

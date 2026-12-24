@@ -6,7 +6,7 @@ import "../education.css";
 
 const title = "What an ESOP Is Not";
 const description =
-  "An ESOP is a company-funded retirement plan that buys the owner\u2019s shares at fair market value and holds them in trust for employees. What an ESOP is: company-funded, board-governed, bought at independently appraised value, able to sit alongside a 401(k), with a conditional tax deferral for some sellers.";
+  "An ESOP is a retirement plan that buys company stock and holds it in a trust, so employees build an ownership stake over time without paying for it. What an ESOP is: company-funded, board-governed, bought at independently appraised value, able to sit alongside a 401(k), with a conditional tax deferral for some sellers.";
 
 const og = ogMetadata({
   file: "og-image.png",

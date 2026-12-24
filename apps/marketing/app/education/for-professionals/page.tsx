@@ -197,7 +197,7 @@ export default function ForProfessionalsPage() {
                 TTM EBITDA — paid by the operating company in gate-tied milestones, never from
                 the seller&rsquo;s proceeds, and it never reduces a broker&rsquo;s commission.
                 The retainer is refunded if a deal dies at a gate or Forhemit declines. The
-                entry route, Self Guided, is $3,000 one-time, credited toward Managed.
+                entry route, Self Guided, is $3,000 one-time, credited toward Custom Services.
               </li>
               <li>
                 <strong>

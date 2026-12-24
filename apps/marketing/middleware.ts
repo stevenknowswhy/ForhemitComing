@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
 import { updateSession } from "@/lib/supabase/middleware";
-import { needsMfaChallenge } from "@/lib/supabase/mfa";
+import { needsMfaChallenge, needsMfaEnrollment } from "@/lib/supabase/mfa";
 
 /**
  * Phase C of the CSP rewrite (scoped 2026-12-16): a strict policy sent
@@ -109,12 +109,28 @@ async function adminAuthResponse(
   if (sbRole === "admin") {
     // Step 6 MFA gate: an admin who has enrolled a verified TOTP factor
     // must complete the code challenge in this session before any admin
-    // page is served. Sessions without an enrolled factor (aal1/aal1)
-    // and the ADMIN_TOKEN path below are unaffected. /login/mfa is not
-    // under /admin, so the challenge page itself can never loop here.
+    // page is served (employee access requires verified AAL2). /login/mfa
+    // is not under /admin, so the challenge page itself can never loop
+    // here. The ADMIN_TOKEN path below is unaffected.
     if (needsMfaChallenge(aal?.currentLevel, aal?.nextLevel)) {
       const url = request.nextUrl.clone();
       url.pathname = "/login/mfa";
+      url.search = "";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    // F4: an admin with no verified factor enrolled (aal1 session, aal1
+    // ceiling) used to pass this gate outright. Employee access now
+    // requires AAL2, so that state routes to mandatory enrollment on
+    // /admin/security instead. That page is exempt from this redirect so
+    // it can serve the enrollment UI itself. Missing assurance data
+    // (aal null) does not route: needsMfaEnrollment returns false for it.
+    if (
+      needsMfaEnrollment(aal?.currentLevel, aal?.nextLevel) &&
+      pathname !== "/admin/security"
+    ) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/security";
       url.search = "";
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);

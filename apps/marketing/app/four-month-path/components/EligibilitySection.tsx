@@ -6,7 +6,7 @@ const CRITERIA = [
   { id: "founder", label: "Founder-led, and operating for at least 3 years" },
   { id: "revenue", label: "Annual revenue of $3M or more" },
   { id: "employees", label: "20 or more verifiable U.S. employees — on U.S. payroll (W-2), not contractors or overseas staff" },
-  { id: "profitable", label: "Profitable for 3 years or more" },
+  { id: "profitable", label: "Profitable" },
   { id: "ownership", label: "You own 51% or more of the company" },
   { id: "availability", label: "You can be available for 4 to 12 months after close — on call, not working hands-on" },
 ];

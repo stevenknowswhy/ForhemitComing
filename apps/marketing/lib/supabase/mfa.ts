@@ -24,6 +24,22 @@ export function needsMfaChallenge(
   return currentLevel === "aal1" && nextLevel === "aal2";
 }
 
+/**
+ * True when the user has no verified factor to challenge against: the
+ * session sits at aal1 and could not reach aal2 even after a challenge
+ * (nextLevel is also aal1). Employee access requires verified AAL2, so
+ * this state routes to mandatory enrollment instead of passing. Missing
+ * assurance information (null or undefined on either level) returns
+ * false: the caller cannot distinguish "no factor enrolled" from a
+ * failed assurance lookup, and routing on a failed lookup could loop.
+ */
+export function needsMfaEnrollment(
+  currentLevel: string | null | undefined,
+  nextLevel: string | null | undefined,
+): boolean {
+  return currentLevel === "aal1" && nextLevel === "aal1";
+}
+
 /** The user's verified TOTP factor, if they have enrolled one. */
 export function verifiedTotpFactor<T extends FactorLike>(
   factors: readonly T[],

@@ -50,9 +50,9 @@ export function OnePagerClient() {
                 argument. Full refund at any time if Forhemit declines you.
               </p>
               <p>
-                <strong>Upgrade Credit:</strong> start a Managed engagement
+                <strong>Upgrade Credit:</strong> start a Custom Services engagement
                 within 12 months and the full $3,000 is credited toward the
-                Managed engagement fee.
+                Custom Services fee.
               </p>
             </div>
             <div className="op-offer">
@@ -79,7 +79,7 @@ export function OnePagerClient() {
           <p className="op-body">
             It works like a loan application.{" "}
             <strong>1. Prequalification:</strong> the free 2-Minute Check — five
-            yes-or-no questions, an instant answer.{" "}
+            questions, an instant answer.{" "}
             <strong>2. Company Fit:</strong> sixteen questions about the
             company&apos;s shape; you see a band and the reasons, never a bare
             score. <strong>3. Application:</strong> company details and document

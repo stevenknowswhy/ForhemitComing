@@ -511,7 +511,7 @@ export default function IsMyCompanyReadyPage() {
                 the Self Guided Transition Service exists for: the same
                 destination, worked through at your pace with the structure and
                 materials provided, for a published one-time fee of $3,000 —
-                which is credited toward Managed if you later move up to it.
+                which is credited toward Custom Services if you later move up to it.
                 Do not read this route as the screen rejecting you. Read it as
                 the screen doing its second job: matching the weight of the
                 process to the size of the company, so a smaller company is not
@@ -611,7 +611,7 @@ export default function IsMyCompanyReadyPage() {
                   Answer: Self Guided. It has passed the readiness screen; it
                   is below the $3M EBITDA Managed floor, so the lighter route
                   matches its size — and its $3,000 fee is credited toward
-                  Managed if it later moves up.
+                  Custom Services if it later moves up.
                 </em>
               </p>
             </div>

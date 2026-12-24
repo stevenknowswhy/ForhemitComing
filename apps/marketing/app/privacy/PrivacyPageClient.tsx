@@ -35,10 +35,10 @@ export function PrivacyPageClient() {
                 Forhemit is an employee-ownership succession advisory firm. This
                 website collects only what you choose to send us. The assessment
                 first asks whether you are a founder or a professional, the kind
-                of work you do, and your industry — then five yes-or-no questions
+                of work you do, and your industry — then five questions
                 about your business — whether it has $3M or more in revenue, 20 or
-                more verifiable U.S. employees, has been profitable for 3 years or
-                more, can allow 120 days for a transition, and whether you can
+                more verifiable U.S. employees, is profitable, your expected
+                transition timeline, and whether you can
                 be available to the company for a transition period of 4 to 12
                 months after closing — on call for check-ins, introductions, and
                 questions, not working hands-on. We record those answers

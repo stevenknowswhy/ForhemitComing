@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   title: "How We Do It Differently",
   alternates: { canonical: "/how-we-do-it-differently" },
   description:
-    "No gatekeepers: published fees ($3,000 Self Guided; Managed by tier), a 120-day clock with four verified gates, and a cost test you can run yourself.",
+    "No gatekeepers: published fees ($3,000 Self Guided; Managed by tier), a 120-day clock with six verified gates, and a cost test you can run yourself.",
 };
 
 /**
  * /how-we-do-it-differently — v1 (2026-11-27 fix pass). The homepage
  * founder statement ("Find Out How We're Different") links here; the
  * route did not exist and 404'd. Built only from canonical site facts:
- * the published fee model, the 120-day / four-gate clock, the published
+ * the published fee model, the 120-day / six-gate clock, the published
  * Documents-Ready definition, the Evidence Register, the cost test.
  * Section 1042 is a deferral, never "tax-free". DRAFT for Stefano's
  * copy review. Chrome: the ink header/footer (global chrome hides on
@@ -75,7 +75,7 @@ export default function HowWeDoItDifferentlyPage() {
                     step, document, and definition published in advance.
                   </li>
                   <li>
-                    <b>The timeline</b>A 120-day clock with four gates, each verified before the
+                    <b>The timeline</b>A 120-day clock with six gates, each verified before the
                     next begins — so a delay is visible the week it happens, not the month after.
                   </li>
                 </ul>

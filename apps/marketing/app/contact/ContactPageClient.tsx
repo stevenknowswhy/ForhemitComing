@@ -18,7 +18,7 @@ export function ContactPageClient() {
         <p className="contact-page-eyebrow">Contact / Start assessment</p>
         <h1 className="contact-page-title">Two minutes to an honest answer.</h1>
         <p className="contact-page-intro">
-          The free assessment is five yes-or-no questions — the same screen we
+          The free assessment is five questions — the same screen we
           apply to every business — followed by your contact details. It takes
           about two minutes. Your answers are confidential, reviewed by our team
           at Forhemit, and never shared.

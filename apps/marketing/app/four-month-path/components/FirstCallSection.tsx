@@ -15,7 +15,7 @@ export function FirstCallSection() {
           <div>
             <h3 className="fmp-call-step-title">Start with the free assessment</h3>
             <p>
-              Five yes/no questions against the standard &mdash; the same
+              Five questions against the standard &mdash; the same
               screen we apply to every business. Two minutes, and an honest
               answer about whether your business fits the path.
             </p>

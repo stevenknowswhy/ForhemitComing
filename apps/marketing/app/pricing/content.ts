@@ -54,7 +54,7 @@ export const pricingContent: PageDefinition = {
               "Closing Services — final closing run as a coordinated checklist",
             ],
             guarantee:
-              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Managed if you upgrade within 12 months.",
+              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Custom Services if you upgrade within 12 months.",
           },
           {
             name: "Managed",
@@ -144,7 +144,7 @@ export const pricingContent: PageDefinition = {
           {
             label: "04",
             title: "120-day transition",
-            body: "Documents, financing, and the ESOP itself — four gates, each verified, closing on day 120.",
+            body: "Documents, financing, and the ESOP itself — six gates, each verified, closing on day 120.",
           },
         ],
         link: { label: "Start the 2-Minute Fit Check", href: "/contact" },
@@ -177,7 +177,7 @@ export const pricingContent: PageDefinition = {
               },
               {
                 label: "3 • 15%",
-                title: "Gate 2 fee",
+                title: "Gate 3 fee",
                 body: "Due only when the lender issues its financing commitment.",
               },
               {
@@ -190,12 +190,12 @@ export const pricingContent: PageDefinition = {
               {
                 marker: "✓",
                 title: "Stops at a gate, or we decline to continue?",
-                body: "Your engagement retainer is refunded in full.",
+                body: "Every fee you have paid is refunded in full.",
               },
               {
                 marker: "—",
                 title: "You withdraw for other reasons?",
-                body: "The engagement retainer is retained.",
+                body: "Fees for gates you have already cleared are kept. Everything else you have paid is refunded.",
               },
               {
                 marker: "✓",
@@ -203,14 +203,14 @@ export const pricingContent: PageDefinition = {
                 body: "after the process stops.",
               },
               {
-                marker: "—",
-                title: "Fees already earned",
-                body: "at completed gates are not refunded.",
+                marker: "✓",
+                title: "Milestone fees are due only",
+                body: "when their gate clears, never before.",
               },
             ],
             paragraphs: [
               "The milestone split for your tier is fixed in the written fee schedule at signing, and the 120-day clock runs from Documents-Ready. Independent professional fees remain separate and governed by your direct agreements with those specialists.",
-              "You can keep a traditional sale open, too. Your quality-of-earnings report, financial cleanup, lender package, and organized documents largely transfer if you pivot to an outside buyer. The ESOP trustee's valuation does not transfer — it is a statutory deliverable prepared solely for the trustee. If you pivot, the retainer is kept — and you keep the work.",
+              "You can keep a traditional sale open, too. Your quality-of-earnings report, financial cleanup, lender package, and organized documents largely transfer if you pivot to an outside buyer. The ESOP trustee's valuation does not transfer — it is a statutory deliverable prepared solely for the trustee. If you pivot, fees for gates already cleared are kept, everything else is refunded, and you keep the work.",
             ],
           },
           {
@@ -462,9 +462,9 @@ export const pricingContent: PageDefinition = {
               "Managed clients pay a separate post-closing Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months to support ongoing transition governance and operating cadence. If you opt for a standalone annual stewardship check-in ($2,500) first, it is credited in full toward the first-year fee if you upgrade to Managed within 12 months.",
           },
           {
-            question: "Can I start with Self Guided ($3,000) and move to Managed later?",
+            question: "Can I start with Self Guided ($3,000) and move to Custom Services later?",
             answer:
-              "Yes. If you begin with Self Guided and decide within 12 months that you want a dedicated Forhemit lead to take over execution, 100% of your $3,000 fee is credited toward your Managed fee.",
+              "Yes. If you begin with Self Guided and decide within 12 months that you want a dedicated Forhemit lead to take over execution, 100% of your $3,000 fee is credited toward your Custom Services fee. Custom Services is priced at 3 to 5% of valuation, agreed in writing before work begins.",
           },
           {
             question: "Can I keep a traditional sale option open while exploring an ESOP?",

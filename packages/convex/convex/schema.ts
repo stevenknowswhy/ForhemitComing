@@ -133,8 +133,12 @@ export default defineSchema({
 			timeline: v.boolean(),
 			transition: v.boolean(),
 		}),
+		availability: v.optional(
+			v.union(v.literal("full"), v.literal("some"), v.literal("none")),
+		),
 		result: v.union(
 			v.literal("pass"),
+			v.literal("conversation"),
 			v.array(
 				v.union(
 					v.literal("revenue"),

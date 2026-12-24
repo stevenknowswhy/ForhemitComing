@@ -529,7 +529,7 @@ export function computeAll(A: CalcAnswers): CalcResults {
   } else if (fee === null) {
     trackTone = "good";
     trackHtml =
-      "<b class='t'>Your track: Self Guided — $3,000</b>You qualify for the Self Guided Transition Service: the 120-day roadmap, partner introductions, and closing coordination, with a full refund before the roadmap and 14 days after. Managed opens at $3M EBITDA — your full $3,000 credits toward it if you grow into it within 12 months.";
+      "<b class='t'>Your track: Self Guided — $3,000</b>You qualify for the Self Guided Transition Service: the 120-day roadmap, partner introductions, and closing coordination, with a full refund before the roadmap and 14 days after. Managed opens at $3M EBITDA. Your full $3,000 credits toward Custom Services if you move up within 12 months.";
     ourFee = 3000;
     ourLabel = "Forhemit — Self Guided";
   } else if (fee === -1) {

@@ -4,8 +4,9 @@ import { requireAdmin } from "./lib/requireAdmin";
 
 // Get all phone messages
 export const getMessages = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { adminToken: v.optional(v.string()) },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     return await ctx.db
       .query("phoneMessages")
       .withIndex("by_createdAt")
@@ -16,16 +17,22 @@ export const getMessages = query({
 
 // Get a specific message
 export const getMessage = query({
-  args: { id: v.id("phoneMessages") },
+  args: { id: v.id("phoneMessages"), adminToken: v.optional(v.string()) },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     return await ctx.db.get(args.id);
   },
 });
 
 // Mark a message as read or unread
 export const markAsRead = mutation({
-  args: { id: v.id("phoneMessages"), read: v.boolean() },
+  args: {
+    id: v.id("phoneMessages"),
+    read: v.boolean(),
+    adminToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx, args.adminToken);
     await ctx.db.patch(args.id, { read: args.read });
   },
 });

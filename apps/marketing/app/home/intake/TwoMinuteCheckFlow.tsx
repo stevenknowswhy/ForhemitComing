@@ -8,10 +8,9 @@ import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import {
   TWO_MINUTE_CHECK_STEPS,
-  allYes,
-  getFailedSteps,
+  evaluateTwoMinuteCheck,
+  type TwoMinuteCheckAnswers,
   type TwoMinuteCheckStep,
-  type TwoMinuteCheckStepId,
 } from "./lib/twoMinuteCheck";
 
 /* ── Anonymous metadata questions (spec 2026-11-18) ──────────────────────
@@ -105,17 +104,38 @@ const ANALYSIS_LABELS = [
 ] as const;
 
 export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
+  // Arrow keys move within a radiogroup, select the option landed on, and
+  // focus it (WAI-ARIA radio pattern). Roving tabindex is applied at render:
+  // the selected option (or the first, before any selection) is tabbable.
+  function onRadioKeyDown(
+    e: React.KeyboardEvent<HTMLDivElement>,
+    values: string[],
+    current: string | null,
+    select: (v: string) => void,
+  ) {
+    const key = e.key;
+    if (key !== "ArrowDown" && key !== "ArrowRight" && key !== "ArrowUp" && key !== "ArrowLeft") return;
+    e.preventDefault();
+    const cur = current ? values.indexOf(current) : -1;
+    const delta = key === "ArrowDown" || key === "ArrowRight" ? 1 : -1;
+    const next = cur === -1 ? (delta === 1 ? 0 : values.length - 1) : (cur + delta + values.length) % values.length;
+    const value = values[next];
+    select(value);
+    const group = e.currentTarget;
+    requestAnimationFrame(() => {
+      group.querySelectorAll<HTMLElement>('[role="radio"]')[next]?.focus();
+    });
+  }
+
   const [stage, setStage] = useState<"meta" | "criteria">("meta");
   const [metaIdx, setMetaIdx] = useState(0);
   const [metaSel, setMetaSel] = useState<string | null>(null);
   const [meta, setMeta] = useState<MetaAnswers>({});
   const [idx, setIdx] = useState(0);
-  const [sel, setSel] = useState<"yes" | "no" | null>(null);
-  const [answers, setAnswers] = useState<Partial<Record<TwoMinuteCheckStepId, "yes" | "no">>>({});
+  const [sel, setSel] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<TwoMinuteCheckAnswers>({});
   /** Snapshot when finishing Q5 — avoids stale state when rendering the result view */
-  const [resultAnswers, setResultAnswers] = useState<Partial<
-    Record<TwoMinuteCheckStepId, "yes" | "no">
-  > | null>(null);
+  const [resultAnswers, setResultAnswers] = useState<TwoMinuteCheckAnswers | null>(null);
   const [phase, setPhase] = useState<Phase>("questions");
   const [analysisIdx, setAnalysisIdx] = useState(0);
 
@@ -212,21 +232,21 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
 
   const advance = () => {
     if (!step || !sel) return;
-    const nextAnswers = { ...answers, [step.id]: sel };
+    const nextAnswers = { ...answers, [step.id]: sel } as TwoMinuteCheckAnswers;
     if (idx >= TWO_MINUTE_CHECK_STEPS.length - 1) {
       setAnswers(nextAnswers);
       setResultAnswers(nextAnswers);
       /* Anonymous metadata capture (spec 2026-11-18): fire-and-forget —
          a failed write must never block or delay the result. */
-      const failed = getFailedSteps(nextAnswers);
+      const evaluation = evaluateTwoMinuteCheck(nextAnswers);
       /* W8 funnel: anonymous outcome only — same fields as the metadata
          capture, nothing that identifies the visitor or the company. */
       track("check_completed", {
-        result: failed.length === 0 ? "pass" : "not_yet",
+        result: evaluation.outcome,
         role: meta.role ?? "founder",
       });
       trackEvent("check_completed", {
-        result: failed.length === 0 ? "pass" : "not_yet",
+        result: evaluation.outcome,
         role: meta.role ?? "founder",
       });
       void recordResponse({
@@ -240,9 +260,17 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
           headcount: nextAnswers.headcount === "yes",
           profitability: nextAnswers.profitability === "yes",
           timeline: nextAnswers.timeline === "yes",
-          transition: nextAnswers.transition === "yes",
+          transition: nextAnswers.transition === "full",
         },
-        result: failed.length === 0 ? ("pass" as const) : failed.map((s) => s.id),
+        ...(nextAnswers.transition
+          ? { availability: nextAnswers.transition }
+          : {}),
+        result:
+          evaluation.outcome === "pass"
+            ? ("pass" as const)
+            : evaluation.outcome === "conversation"
+              ? ("conversation" as const)
+              : evaluation.hardFailures.map((s) => s.id),
       }).catch(() => undefined);
       setAnalysisIdx(0);
       setPhase("analyzing");
@@ -253,8 +281,12 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
   };
 
   const outcome = resultAnswers ?? {};
-  const passed = phase === "result" && allYes(outcome);
-  const failedSteps = phase === "result" ? getFailedSteps(outcome) : [];
+  const evaluation =
+    phase === "result" ? evaluateTwoMinuteCheck(outcome) : null;
+  const passed = evaluation?.outcome === "pass";
+  const withConversation = evaluation?.outcome === "conversation";
+  const failedSteps = evaluation?.hardFailures ?? [];
+  const conversationSteps = evaluation?.conversationTopics ?? [];
 
   const totalSteps = metaSteps.length + TWO_MINUTE_CHECK_STEPS.length;
   const globalPos = stage === "meta" ? metaIdx : metaSteps.length + idx;
@@ -297,11 +329,21 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
             <p className="ci-q-eyebrow">2-Minute Check</p>
             <h2 className="ci-q-text">{metaStep.question}</h2>
 
-            <div className="ci-opts">
-              {metaStep.options.map((o) => (
+            <div
+              className="ci-opts"
+              role="radiogroup"
+              aria-label={metaStep.question}
+              onKeyDown={(e) =>
+                onRadioKeyDown(e, metaStep.options.map((x) => x.value), metaSel, setMetaSel)
+              }
+            >
+              {metaStep.options.map((o, oi) => (
                 <button
                   key={o.value}
                   type="button"
+                  role="radio"
+                  aria-checked={metaSel === o.value}
+                  tabIndex={metaSel === o.value || (metaSel === null && oi === 0) ? 0 : -1}
                   className={`ci-opt ${metaSel === o.value ? "ci-sel" : ""}`}
                   onClick={() => setMetaSel(o.value)}
                 >
@@ -341,27 +383,44 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
             <p className="ci-q-eyebrow">2-Minute Check</p>
             <h2 className="ci-q-text">{step.question}</h2>
 
-            <div className="ci-opts">
-              <button
-                type="button"
-                className={`ci-opt ${sel === "yes" ? "ci-sel" : ""}`}
-                onClick={() => setSel("yes")}
-              >
-                <span className="ci-opt-left">
-                  <span className="ci-opt-label">Yes</span>
-                </span>
-                <span className="ci-opt-arrow">{sel === "yes" ? "→" : "↗"}</span>
-              </button>
-              <button
-                type="button"
-                className={`ci-opt ${sel === "no" ? "ci-sel" : ""}`}
-                onClick={() => setSel("no")}
-              >
-                <span className="ci-opt-left">
-                  <span className="ci-opt-label">No</span>
-                </span>
-                <span className="ci-opt-arrow">{sel === "no" ? "→" : "↗"}</span>
-              </button>
+            <div
+              className="ci-opts"
+              role="radiogroup"
+              aria-label={step.question}
+              onKeyDown={(e) =>
+                onRadioKeyDown(
+                  e,
+                  (step.options ?? [
+                    { value: "yes", label: "Yes" },
+                    { value: "no", label: "No" },
+                  ]).map((x) => x.value),
+                  sel,
+                  setSel,
+                )
+              }
+            >
+              {(step.options ?? [
+                { value: "yes", label: "Yes" },
+                { value: "no", label: "No" },
+              ]).map((o, oi) => (
+                <button
+                  key={o.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={sel === o.value}
+                  tabIndex={sel === o.value || (sel === null && oi === 0) ? 0 : -1}
+                  className={`ci-opt ${sel === o.value ? "ci-sel" : ""}`}
+                  onClick={() => setSel(o.value)}
+                >
+                  <span className="ci-opt-left">
+                    <span className="ci-opt-label">{o.label}</span>
+                    {"sub" in o && o.sub && (
+                      <span className="ci-opt-sub">{o.sub}</span>
+                    )}
+                  </span>
+                  <span className="ci-opt-arrow">{sel === o.value ? "→" : "↗"}</span>
+                </button>
+              ))}
             </div>
 
             <p className="ci-hint">{step.fix}</p>
@@ -407,6 +466,36 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
                 <div className="ci-r-actions">
                   <button type="button" className="ci-cta-primary" onClick={onPassProceed}>
                     Let&apos;s take a look at the process →
+                  </button>
+                  <button type="button" className="ci-cta-ghost" onClick={reset}>
+                    Start over
+                  </button>
+                </div>
+              </>
+            ) : withConversation ? (
+              <>
+                <h2 className="ci-r-headline">You pass — with one thing to talk through.</h2>
+                <p className="ci-r-sub">
+                  Your answers meet every element of the Forhemit standard:
+                  the revenue, the team, the profitability, and some
+                  availability after closing. What sits outside the standard
+                  path is worth a conversation, not a verdict:
+                </p>
+                {conversationSteps.map((s) => (
+                  <p key={s.id} className="ci-r-sub">
+                    — {s.talk ?? s.fix}
+                  </p>
+                ))}
+                <p className="ci-r-sub">
+                  Talk it through with us, and we will tell you plainly
+                  whether the shape works. No pressure, and no list.
+                </p>
+                <div className="ci-r-actions">
+                  <Link href="/contact" className="ci-cta-primary">
+                    Talk it through with us →
+                  </Link>
+                  <button type="button" className="ci-cta-secondary" onClick={onRequestClose}>
+                    Close
                   </button>
                   <button type="button" className="ci-cta-ghost" onClick={reset}>
                     Start over

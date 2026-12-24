@@ -128,7 +128,7 @@ const CANDOUR_CARDS = [
 const PROCESS_STEPS = [
   {
     title: "Free assessment",
-    text: "Five Yes/No questions. Two minutes. Free and confidential.",
+    text: "Five questions. Two minutes. Free and confidential.",
   },
   {
     title: "First conversation",
@@ -531,7 +531,7 @@ export function HomePersuasionSections() {
         <div className="hps-inner">
           <h2 className="hps-final-cta-headline">Ready to explore employee ownership?</h2>
           <p className="hps-final-cta-sub">
-            Five Yes/No questions. Two minutes. Free and confidential — we only ask for your
+            Five questions. Two minutes. Free and confidential — we only ask for your
             contact details at the end if you want your results. Our team reviews every assessment:
             if your business fits, we&apos;ll reach out to schedule a first
             conversation; if it doesn&apos;t, you&apos;ll hear exactly why, and what would have

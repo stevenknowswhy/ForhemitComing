@@ -454,7 +454,7 @@ export const GLOSSARY_GROUPS: GlossaryGroup[] = [
         name: "Self Guided Transition Service",
         slug: "self-guided-transition-service",
         definition:
-          "Forhemit’s $3,000 one-time guided self-paced transition service, credited in full toward a Managed engagement if the company upgrades.",
+          "Forhemit’s $3,000 one-time guided self-paced transition service, credited in full toward a Custom Services engagement if the company upgrades.",
         forhemitTerm: true,
         lesson: { href: "/education/is-my-company-ready", label: "Lesson 1.4 — Is My Company Ready?" },
       },

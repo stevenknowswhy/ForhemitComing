@@ -20,7 +20,7 @@ export function CheckTab({ summary }: { summary: CheckSummary | null }) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-4">
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <p className="text-xs text-slate-500">Total checks</p>
           <p className="mt-1 text-2xl font-semibold">{summary.total}</p>
@@ -28,6 +28,12 @@ export function CheckTab({ summary }: { summary: CheckSummary | null }) {
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <p className="text-xs text-slate-500">Passed screen</p>
           <p className="mt-1 text-2xl font-semibold">{summary.passCount}</p>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <p className="text-xs text-slate-500">Pass with a conversation</p>
+          <p className="mt-1 text-2xl font-semibold">
+            {summary.conversationCount}
+          </p>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <p className="text-xs text-slate-500">Did not pass</p>
