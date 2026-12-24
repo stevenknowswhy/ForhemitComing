@@ -37,8 +37,15 @@ export const record = mutation({
       timeline: v.boolean(),
       transition: v.boolean(),
     }),
+    // Post-close availability in its ruled three-way form (the boolean
+    // above only records the 4-to-12-month answer). Optional: rows from
+    // before the three-outcome check do not carry it.
+    availability: v.optional(
+      v.union(v.literal("full"), v.literal("some"), v.literal("none")),
+    ),
     result: v.union(
       v.literal("pass"),
+      v.literal("conversation"),
       v.array(
         v.union(
           v.literal("revenue"),
@@ -73,6 +80,7 @@ export const adminSummary = query({
       .take(args.limit ?? 500);
 
     let passCount = 0;
+    let conversationCount = 0;
     let failCount = 0;
     const byRole: Record<string, number> = {};
     const byIndustry: Record<string, number> = {};
@@ -83,6 +91,8 @@ export const adminSummary = query({
       byIndustry[row.industry] = (byIndustry[row.industry] ?? 0) + 1;
       if (row.result === "pass") {
         passCount += 1;
+      } else if (row.result === "conversation") {
+        conversationCount += 1;
       } else {
         failCount += 1;
         for (const reason of row.result) {
@@ -94,6 +104,7 @@ export const adminSummary = query({
     return {
       total: all.length,
       passCount,
+      conversationCount,
       failCount,
       byRole,
       byIndustry,
