@@ -104,6 +104,29 @@ const ANALYSIS_LABELS = [
 ] as const;
 
 export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
+  // Arrow keys move within a radiogroup, select the option landed on, and
+  // focus it (WAI-ARIA radio pattern). Roving tabindex is applied at render:
+  // the selected option (or the first, before any selection) is tabbable.
+  function onRadioKeyDown(
+    e: React.KeyboardEvent<HTMLDivElement>,
+    values: string[],
+    current: string | null,
+    select: (v: string) => void,
+  ) {
+    const key = e.key;
+    if (key !== "ArrowDown" && key !== "ArrowRight" && key !== "ArrowUp" && key !== "ArrowLeft") return;
+    e.preventDefault();
+    const cur = current ? values.indexOf(current) : -1;
+    const delta = key === "ArrowDown" || key === "ArrowRight" ? 1 : -1;
+    const next = cur === -1 ? (delta === 1 ? 0 : values.length - 1) : (cur + delta + values.length) % values.length;
+    const value = values[next];
+    select(value);
+    const group = e.currentTarget;
+    requestAnimationFrame(() => {
+      group.querySelectorAll<HTMLElement>('[role="radio"]')[next]?.focus();
+    });
+  }
+
   const [stage, setStage] = useState<"meta" | "criteria">("meta");
   const [metaIdx, setMetaIdx] = useState(0);
   const [metaSel, setMetaSel] = useState<string | null>(null);
@@ -306,13 +329,21 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
             <p className="ci-q-eyebrow">2-Minute Check</p>
             <h2 className="ci-q-text">{metaStep.question}</h2>
 
-            <div className="ci-opts" role="radiogroup" aria-label={metaStep.question}>
-              {metaStep.options.map((o) => (
+            <div
+              className="ci-opts"
+              role="radiogroup"
+              aria-label={metaStep.question}
+              onKeyDown={(e) =>
+                onRadioKeyDown(e, metaStep.options.map((x) => x.value), metaSel, setMetaSel)
+              }
+            >
+              {metaStep.options.map((o, oi) => (
                 <button
                   key={o.value}
                   type="button"
                   role="radio"
                   aria-checked={metaSel === o.value}
+                  tabIndex={metaSel === o.value || (metaSel === null && oi === 0) ? 0 : -1}
                   className={`ci-opt ${metaSel === o.value ? "ci-sel" : ""}`}
                   onClick={() => setMetaSel(o.value)}
                 >
@@ -352,16 +383,32 @@ export function TwoMinuteCheckFlow({ onRequestClose, onPassProceed }: Props) {
             <p className="ci-q-eyebrow">2-Minute Check</p>
             <h2 className="ci-q-text">{step.question}</h2>
 
-            <div className="ci-opts" role="radiogroup" aria-label={step.question}>
+            <div
+              className="ci-opts"
+              role="radiogroup"
+              aria-label={step.question}
+              onKeyDown={(e) =>
+                onRadioKeyDown(
+                  e,
+                  (step.options ?? [
+                    { value: "yes", label: "Yes" },
+                    { value: "no", label: "No" },
+                  ]).map((x) => x.value),
+                  sel,
+                  setSel,
+                )
+              }
+            >
               {(step.options ?? [
                 { value: "yes", label: "Yes" },
                 { value: "no", label: "No" },
-              ]).map((o) => (
+              ]).map((o, oi) => (
                 <button
                   key={o.value}
                   type="button"
                   role="radio"
                   aria-checked={sel === o.value}
+                  tabIndex={sel === o.value || (sel === null && oi === 0) ? 0 : -1}
                   className={`ci-opt ${sel === o.value ? "ci-sel" : ""}`}
                   onClick={() => setSel(o.value)}
                 >

@@ -611,6 +611,8 @@ List every flag from the assessment:
 
 ## STAGE 8 — THE ENGAGEMENT LETTER OFFER
 
+**QUALIFICATION GATE — READ FIRST:** Offer the sample engagement letter ONLY if the business meets Forhemit's qualification criteria from the assessment: $3M or more in revenue, 20 or more verifiable U.S. employees, and profitable. If the business does not meet all three, do NOT make this offer and do NOT generate a letter. Close the assessment instead with the education summary and the next steps from Stage 7. The letter is a Forhemit engagement document; offering it to a business that does not qualify misstates the relationship.
+
 **One more thing before you go.**
 
 You've just spent 20 minutes building a picture of what your exit could look like. Most owners at this point have one of two reactions: either the numbers surprised them — in a good way — or they want to see what an actual commitment looks like before they talk to anyone.
@@ -682,7 +684,7 @@ Estimated Enterprise Value: $[Mid]M
 - Entity conversion roadmap delivered (if applicable)
 - Independent trustee issues valuation adequacy letter
 
-**Gate 2 — Lender Commitment:**
+**Gate 3 — Lender Commitment:**
 - Financing package brought to lender standard
 - Lender commitment letter issued
 
@@ -710,11 +712,11 @@ Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Sel
 |---|---|---|
 | Engagement Retainer | Paid at signing (refunded in full if the process stops at a gate or Forhemit declines to continue) | Per written schedule |
 | Gate 1 Fee | Due only when the independent trustee issues the valuation adequacy letter | Per written schedule |
-| Gate 2 Fee | Due only when the lender issues its commitment | Per written schedule |
+| Gate 3 Fee | Due only when the lender issues its commitment | Per written schedule |
 | Success Balance | Largest part — paid only at an actual closing | Per written schedule |
 | **Total Fixed Managed Fee** | | **$[Total]** |
 
-*The exact dollar split across milestones is fixed in the written fee schedule at signing. If the process stops at a gate or Forhemit declines to continue, the engagement retainer is refunded in full. If you withdraw for other reasons, the retainer is retained. No further Forhemit fees are due after a stop.*
+*The exact dollar split across milestones is fixed in the written fee schedule at signing. If the process stops at a gate or Forhemit declines to continue, every fee you have paid is refunded in full. If you withdraw for other reasons, Forhemit keeps the fees for gates already cleared and refunds everything else you have paid. No further Forhemit fees are due after a stop.*
 
 *Independent professional fees (ERISA counsel, independent appraiser, independent trustee, lender, plan administrator) are separate and are paid directly by Client/ESOP only after a written estimate approved by Client.*
 
@@ -730,10 +732,10 @@ Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Sel
 
 **Engagement Retainer:** Paid at signing, subject to the refund rules above.
 **Gate 1 — Valuation Adequacy:** Due only when the independent trustee issues the valuation adequacy letter.
-**Gate 2 — Lender Commitment:** Due only when the lender issues its commitment letter.
+**Gate 3 — Lender Commitment:** Due only when the lender issues its commitment letter.
 **Closing (~Day 120 from Documents-Ready):** Purchase agreement, loan documents, and ESOP plan documents executed; success balance due only at an actual closing.*
 
-*If a gate condition is not cleared and the process stops at a gate (or Forhemit declines to continue), the engagement retainer is refunded in full and no further Forhemit fees are due."*
+*If a gate condition is not cleared and the process stops at a gate (or Forhemit declines to continue), every fee you have paid is refunded in full and no further Forhemit fees are due."*
 
 ---
 
@@ -771,7 +773,7 @@ Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Sel
 **SECTION 7 — TERMINATION**
 
 *"Either party may terminate this engagement in writing at any time. Upon termination:*
-- *If the process stops at a gate or Forhemit declines to continue, the engagement retainer is refunded in full; if Owner withdraws for other reasons, the retainer is retained*
+- *If the process stops at a gate or Forhemit declines to continue, every fee paid is refunded in full; if Owner withdraws for other reasons, Forhemit keeps the fees for gates already cleared and refunds everything else paid*
 - *Fees not yet due are not payable*
 - *All Owner financial information will be returned or destroyed upon written request*
 - *Forhemit's introduction of advisors (trustee, ERISA counsel, SBA lender) does not create ongoing obligations between Owner and those advisors — each advisory engagement is governed by its own separate agreement"*
