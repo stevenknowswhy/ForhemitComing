@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
 import { updateSession } from "@/lib/supabase/middleware";
-import { needsMfaChallenge, needsMfaEnrollment } from "@/lib/supabase/mfa";
+import { hasVerifiedMfa, needsMfaChallenge, needsMfaEnrollment } from "@/lib/supabase/mfa";
 
 /**
  * Phase C of the CSP rewrite (scoped 2026-12-16): a strict policy sent
@@ -124,13 +124,32 @@ async function adminAuthResponse(
     // requires AAL2, so that state routes to mandatory enrollment on
     // /admin/security instead. That page is exempt from this redirect so
     // it can serve the enrollment UI itself. Missing assurance data
-    // (aal null) does not route: needsMfaEnrollment returns false for it.
+    // (aal null) is handled by the fail-closed check just below.
     if (
       needsMfaEnrollment(aal?.currentLevel, aal?.nextLevel) &&
       pathname !== "/admin/security"
     ) {
       const url = request.nextUrl.clone();
       url.pathname = "/admin/security";
+      url.search = "";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    // F4 remainder: when the assurance lookup itself failed (aal null),
+    // the gate used to wave the session through. Fail closed instead:
+    // send the admin to the challenge page, which re-reads the session
+    // client-side and surfaces any real error. /admin/security stays
+    // reachable so enrollment is never blocked by the failure it is
+    // meant to fix. /login/mfa is not under /admin, so this cannot loop
+    // with the gate. The check is on the level itself, not on the
+    // lookup result being present: a result with empty levels (null
+    // currentLevel) fails it too. States already routed above (challenge
+    // owed, enrollment owed) never reach this line in a worse state:
+    // challenge owed lands on the same page, enrollment owed was routed
+    // to /admin/security first.
+    if (!hasVerifiedMfa(aal?.currentLevel) && pathname !== "/admin/security") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login/mfa";
       url.search = "";
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);

@@ -2,10 +2,24 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  hasVerifiedMfa,
   needsMfaChallenge,
   needsMfaEnrollment,
   verifiedTotpFactor,
 } from "./mfa";
+
+describe("hasVerifiedMfa (F4 admin API bar)", () => {
+  it("is true only when the session has completed MFA (aal2)", () => {
+    expect(hasVerifiedMfa("aal2")).toBe(true);
+    expect(hasVerifiedMfa("aal1")).toBe(false);
+  });
+
+  it("fails closed on a missing or failed assurance lookup", () => {
+    expect(hasVerifiedMfa(null)).toBe(false);
+    expect(hasVerifiedMfa(undefined)).toBe(false);
+    expect(hasVerifiedMfa("")).toBe(false);
+  });
+});
 
 describe("needsMfaChallenge", () => {
   it("is true only when a verified factor exists but the session is aal1", () => {
