@@ -1,6 +1,7 @@
 import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server";
 import { api, internal } from "./_generated/api";
+import { webhookStatusForVerification } from "./lib/stripePaymentVerification";
 
 // Declare process.env for Convex runtime (Node.js types not in tsconfig)
 declare const process: {
@@ -376,9 +377,19 @@ http.route({
  * (STRIPE-CHECKOUT-SPEC-2026-11-18.md). Verifies the Stripe signature
  * (HMAC-SHA256 over "<timestamp>.<raw body>" with STRIPE_WEBHOOK_SECRET,
  * 5-minute tolerance) before trusting anything in the event.
- *   checkout.session.completed — mark the bound record paid (idempotent),
- *     then fire the existing admin notification path.
+ *   checkout.session.completed — verify the session with Stripe, then
+ *     mark the bound record paid (idempotent) and fire the existing
+ *     admin notification path. A completed session is not trusted on
+ *     its own: verifyAndMarkPaid re-reads the session from the Stripe
+ *     API and requires payment_status "paid" at exactly the configured
+ *     price amount and currency (F5).
+ *   checkout.session.async_payment_succeeded — same path, for delayed
+ *     payment methods that complete first and settle later.
+ *   checkout.session.async_payment_failed — clear the stored session so
+ *     the payer's next visit mints a fresh one.
  *   checkout.session.expired — state hygiene on the stored session.
+ * Transient verification failures are answered 500 so Stripe retries;
+ * verification rejections are acknowledged so it does not.
  * Logs event types and session IDs only — never payer details.
  */
 http.route({
@@ -458,7 +469,10 @@ http.route({
 			const session = event?.data?.object ?? {};
 			console.log("stripe webhook", event?.type, session.id);
 
-			if (event?.type === "checkout.session.completed") {
+			if (
+				event?.type === "checkout.session.completed" ||
+				event?.type === "checkout.session.async_payment_succeeded"
+			) {
 				let paymentId = session.metadata?.convex_payment_id;
 				if (!paymentId && session.id) {
 					const record = await ctx.runQuery(
@@ -473,26 +487,48 @@ http.route({
 						{ status: 200, headers: JSON_HEADERS },
 					);
 				}
-				const result = await ctx.runMutation(
-					internal.stripeCheckout.markPaid,
+				if (!session.id) {
+					return new Response(
+						JSON.stringify({ received: true, warning: "no session id" }),
+						{ status: 200, headers: JSON_HEADERS },
+					);
+				}
+				const result = await ctx.runAction(
+					internal.stripeVerification.verifyAndMarkPaid,
 					{
 						paymentId,
 						sessionId: session.id,
-						paymentIntent:
-							typeof session.payment_intent === "string"
-								? session.payment_intent
-								: undefined,
-						amountTotal:
-							typeof session.amount_total === "number"
-								? session.amount_total
-								: undefined,
-						currency:
-							typeof session.currency === "string"
-								? session.currency
-								: undefined,
 					},
 				);
-				if (result?.ok && !result.alreadyPaid) {
+				if (!result?.ok) {
+					// Two kinds of failure. A transient one (Stripe
+					// unreachable, price unavailable, keys missing) is
+					// answered 500 so Stripe retries the webhook: a 200
+					// would lose a real payment silently. A verification
+					// rejection (unpaid, wrong amount or currency, or
+					// unbound) can never pass on retry, so it is
+					// acknowledged with a 200 and no notification; the
+					// rejection and any admin alert are handled inside
+					// verifyAndMarkPaid.
+					const status = webhookStatusForVerification(result ?? {});
+					console.error(
+						"stripe webhook: payment not marked paid",
+						result?.reason,
+						paymentId,
+						session.id,
+						"answering",
+						status,
+					);
+					return new Response(
+						JSON.stringify({
+							received: status === 200,
+							warning: "payment verification did not complete",
+							reason: result?.reason,
+						}),
+						{ status, headers: JSON_HEADERS },
+					);
+				}
+				if (!result.alreadyPaid) {
 					await ctx.runAction(
 						internal.stripeCheckout.notifyPaymentReceived,
 						{ paymentId },
@@ -506,6 +542,13 @@ http.route({
 						60_000,
 						internal.analyticsEvents.reportPaymentCompleted,
 						{ paymentId },
+					);
+				}
+			} else if (event?.type === "checkout.session.async_payment_failed") {
+				if (session.id) {
+					await ctx.runAction(
+						internal.stripeVerification.handleAsyncPaymentFailed,
+						{ sessionId: session.id },
 					);
 				}
 			} else if (event?.type === "checkout.session.expired") {

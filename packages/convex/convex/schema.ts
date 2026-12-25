@@ -172,6 +172,15 @@ export default defineSchema({
 		status: v.union(v.literal("awaiting_payment"), v.literal("paid")),
 		stripeSessionId: v.optional(v.string()),
 		stripeSessionExpiresAt: v.optional(v.number()), // Stripe epoch seconds
+		// Price snapshot taken when the session is minted (F5 fix, T3 pass
+		// on PR #192): verification compares the paid session against these,
+		// not against whatever the price is on the day the webhook lands.
+		expectedAmountTotal: v.optional(v.number()), // cents
+		expectedCurrency: v.optional(v.string()),
+		// Checkout mint attempt counter (F6 fix): part of the idempotency
+		// key; bumped after a Stripe 5xx so a replayed error cannot strand
+		// the customer on the same key.
+		sessionMintAttempt: v.optional(v.number()),
 		stripePaymentIntent: v.optional(v.string()),
 		amountTotal: v.optional(v.number()), // cents, from the verified webhook
 		currency: v.optional(v.string()),

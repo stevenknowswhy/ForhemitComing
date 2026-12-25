@@ -21,7 +21,18 @@
 // the PR is safe to deploy before the keys are placed at merge time.
 //
 // Guardrails: the amount comes from the Stripe price object, never from
-// client-supplied data. markPaid is idempotent — a duplicate
+// client-supplied data. A record is marked paid only after
+// verifyAndMarkPaid (in stripeVerification.ts) re-reads the session
+// from Stripe and confirms it is
+// paid, for exactly the amount and currency snapshotted on the record
+// when the session was minted, bound to the record (F5). Transient
+// verification failures are answered 500 so Stripe retries the webhook;
+// a paid session that fails verification, and a second session paying an
+// already-paid record, both email the admin. Session creation carries
+// an idempotency key built from the record, the price, the session it
+// replaces, and a mint attempt counter, so retries cannot mint a second
+// payable session and a saved Stripe error cannot strand the customer
+// (F6). markPaid is idempotent — a duplicate
 // checkout.session.completed changes nothing and does not re-notify. Logs
 // carry amounts, record IDs, and event types only — never card or payer
 // details (Stripe holds those; this code never sees them).
@@ -38,6 +49,12 @@ import {
 import { internal } from "./_generated/api";
 import { ADMIN_EMAIL, sendAndLogEmail } from "./emailCore";
 import { requireAdmin } from "./lib/requireAdmin";
+import {
+  SELF_GUIDED_CHARGE,
+  checkoutIdempotencyKey,
+  sessionChargeMatches,
+  sessionReuseDecision,
+} from "./lib/stripePaymentVerification";
 
 // Success/cancel land on the production site (the pay flow is exercised on
 // production; the merge-time proof runs there end-to-end).
@@ -209,6 +226,8 @@ export const attachSession = internalMutation({
     paymentId: v.id("selfServicePayments"),
     sessionId: v.string(),
     expiresAt: v.number(),
+    expectedAmountTotal: v.optional(v.number()),
+    expectedCurrency: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const record = await ctx.db.get(args.paymentId);
@@ -216,6 +235,25 @@ export const attachSession = internalMutation({
     await ctx.db.patch(args.paymentId, {
       stripeSessionId: args.sessionId,
       stripeSessionExpiresAt: args.expiresAt,
+      expectedAmountTotal: args.expectedAmountTotal,
+      expectedCurrency: args.expectedCurrency,
+      updatedAt: Date.now(),
+    });
+  },
+});
+
+/**
+ * Bump the checkout mint attempt counter (F6). Called after a Stripe
+ * 5xx during session creation, so the next mint uses a fresh
+ * idempotency key instead of replaying Stripe's saved error.
+ */
+export const bumpSessionMintAttempt = internalMutation({
+  args: { paymentId: v.id("selfServicePayments") },
+  handler: async (ctx, args) => {
+    const record = await ctx.db.get(args.paymentId);
+    if (!record || record.status === "paid") return;
+    await ctx.db.patch(args.paymentId, {
+      sessionMintAttempt: (record.sessionMintAttempt ?? 0) + 1,
       updatedAt: Date.now(),
     });
   },
@@ -236,14 +274,34 @@ export const markPaid = internalMutation({
   },
   handler: async (ctx, args) => {
     const record = await ctx.db.get(args.paymentId);
-    if (!record) return { ok: false, alreadyPaid: false };
+    if (!record)
+      return { ok: false, alreadyPaid: false, sessionMismatch: false };
     if (record.status === "paid") {
-      console.log(
-        "stripeCheckout: duplicate completed event ignored",
-        args.paymentId,
-        args.sessionId,
-      );
-      return { ok: true, alreadyPaid: true };
+      // A second, different session paying an already-paid record is a
+      // double charge until proven otherwise. The caller alerts an
+      // admin; a log line alone is not enough for real money.
+      const sessionMismatch =
+        record.stripeSessionId !== undefined &&
+        record.stripeSessionId !== args.sessionId;
+      if (sessionMismatch) {
+        console.error(
+          "stripeCheckout: paid record received payment from a different session",
+          args.paymentId,
+          "record session",
+          record.stripeSessionId,
+          "paying session",
+          args.sessionId,
+          args.amountTotal,
+          args.currency,
+        );
+      } else {
+        console.log(
+          "stripeCheckout: duplicate completed event ignored",
+          args.paymentId,
+          args.sessionId,
+        );
+      }
+      return { ok: true, alreadyPaid: true, sessionMismatch };
     }
     await ctx.db.patch(args.paymentId, {
       status: "paid",
@@ -260,7 +318,7 @@ export const markPaid = internalMutation({
       args.amountTotal,
       args.currency,
     );
-    return { ok: true, alreadyPaid: false };
+    return { ok: true, alreadyPaid: false, sessionMismatch: false };
   },
 });
 
@@ -280,6 +338,41 @@ export const markSessionExpired = internalMutation({
       updatedAt: Date.now(),
     });
     console.log("stripeCheckout: session expired", record._id, args.sessionId);
+  },
+});
+
+/**
+ * State hygiene for checkout.session.async_payment_failed: the delayed
+ * payment failed for good, so the stored session is cleared and the
+ * payer's next visit mints a fresh one instead of landing on a link
+ * that reports a failed payment as received.
+ */
+export const markSessionFailed = internalMutation({
+  args: { sessionId: v.string() },
+  handler: async (ctx, args) => {
+    const record = await ctx.db
+      .query("selfServicePayments")
+      .withIndex("by_stripeSessionId", (q) =>
+        q.eq("stripeSessionId", args.sessionId),
+      )
+      .unique();
+    if (!record || record.status === "paid") return;
+    await ctx.db.patch(record._id, {
+      stripeSessionId: undefined,
+      stripeSessionExpiresAt: 0,
+      // Bump the mint attempt too: the failed session was created
+      // under the current attempt's idempotency key, and Stripe holds
+      // that key for at least 24 hours. Without the bump, the next
+      // mint would reuse the key and Stripe would hand back the failed
+      // session, stranding the payer on a dead checkout (T3 re-pass).
+      sessionMintAttempt: (record.sessionMintAttempt ?? 0) + 1,
+      updatedAt: Date.now(),
+    });
+    console.log(
+      "stripeCheckout: async payment failed, session cleared",
+      record._id,
+      args.sessionId,
+    );
   },
 });
 
@@ -328,6 +421,7 @@ export const notifyPaymentReceived = internalAction({
 type SessionResult =
   | { status: "open"; url: string }
   | { status: "paid" }
+  | { status: "pending" }
   | { status: "not_configured" }
   | { status: "not_found" }
   | { status: "error" };
@@ -354,27 +448,52 @@ export const createOrReuseSession = action({
 
     const authHeaders = { Authorization: "Bearer " + secretKey };
 
-    // Reuse the stored session while Stripe says it is still open.
+    // Reuse the stored session while Stripe says it is still usable.
+    // If the lookup itself fails, return an error rather than minting:
+    // minting on a failed lookup is how a record ends up with two
+    // payable sessions (T3 pass on PR #192).
     if (record.stripeSessionId) {
+      let stored: Response;
       try {
-        const resp = await fetch(
+        stored = await fetch(
           `https://api.stripe.com/v1/checkout/sessions/${record.stripeSessionId}`,
           { headers: authHeaders },
         );
-        if (resp.ok) {
-          const session = await resp.json();
-          if (session.payment_status === "paid" || session.status === "complete") {
-            return { status: "paid" };
-          }
-          if (session.status === "open" && session.url) {
-            return { status: "open", url: session.url };
-          }
-          // expired — fall through and mint a fresh session.
-        }
       } catch {
-        // Retrieval failed; minting a fresh session is safe (the old one,
-        // if still open, simply goes unused and expires on its own).
+        console.error(
+          "stripeCheckout: stored session lookup failed",
+          args.paymentId,
+          record.stripeSessionId,
+        );
+        return { status: "error" };
       }
+      if (!stored.ok && stored.status !== 404) {
+        console.error(
+          "stripeCheckout: stored session lookup returned",
+          stored.status,
+          args.paymentId,
+          record.stripeSessionId,
+        );
+        return { status: "error" };
+      }
+      if (stored.ok) {
+        const session = await stored.json();
+        const decision = sessionReuseDecision(session);
+        if (decision === "paid") return { status: "paid" };
+        if (decision === "open" && session.url) {
+          return { status: "open", url: session.url };
+        }
+        if (decision === "pending") {
+          // Completed but not settled: the payment may still land, so
+          // never mint a second session and never call it paid. The
+          // async webhook events settle the record, or clear the
+          // session on failure so the next visit can mint fresh.
+          return { status: "pending" };
+        }
+      }
+      // Dead: the session expired, is unusable, or no longer exists at
+      // Stripe (404, for example after switching API keys). Fall
+      // through and mint a fresh one.
     }
 
     const form = new URLSearchParams();
@@ -393,27 +512,97 @@ export const createOrReuseSession = action({
     form.set("metadata[convex_payment_id]", args.paymentId);
     form.set("payment_intent_data[metadata][convex_payment_id]", args.paymentId);
 
-    const resp = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-      method: "POST",
-      headers: {
-        ...authHeaders,
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: form.toString(),
-    });
+    // F6: the idempotency key is built from the record, the price, the
+    // session being replaced, and the mint attempt counter. Retries of
+    // the same mint share the key, so Stripe returns the one session
+    // instead of minting a second payable one.
+    const idempotencyKey = checkoutIdempotencyKey(
+      args.paymentId,
+      priceId,
+      record.stripeSessionId ?? null,
+      record.sessionMintAttempt ?? 0,
+    );
+    const createSession = () =>
+      fetch("https://api.stripe.com/v1/checkout/sessions", {
+        method: "POST",
+        headers: {
+          ...authHeaders,
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Idempotency-Key": idempotencyKey,
+        },
+        body: form.toString(),
+      });
+
+    let resp = await createSession();
+    if (resp.status === 409) {
+      // A simultaneous request with the same key is still in flight at
+      // Stripe. Wait briefly and retry with the same key; Stripe then
+      // returns the session that request created.
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      resp = await createSession();
+    }
     if (!resp.ok) {
       console.error(
         "stripeCheckout: session creation failed",
         resp.status,
         args.paymentId,
       );
+      if (resp.status >= 500) {
+        // Stripe replays a saved 5xx for the same key for at least 24
+        // hours. Bump the attempt counter so the next visit mints with
+        // a fresh key instead of replaying the error.
+        await ctx.runMutation(
+          internal.stripeCheckout.bumpSessionMintAttempt,
+          { paymentId: args.paymentId },
+        );
+      }
       return { status: "error" };
     }
     const session = await resp.json();
+    if (!sessionChargeMatches(session, SELF_GUIDED_CHARGE)) {
+      // The configured Stripe price does not charge the ruled Self
+      // Guided amount. Refuse to hand out the session: no verification
+      // downstream can catch this, because the snapshot records
+      // whatever was charged. Alert the admin and strand nobody: the
+      // record keeps no session, so a later visit retries.
+      console.error(
+        "stripeCheckout: session charge does not match the ruled price",
+        session.amount_total,
+        session.currency,
+        args.paymentId,
+        session.id,
+      );
+      await sendAndLogEmail(
+        ctx,
+        {
+          to: ADMIN_EMAIL,
+          subject: "Stripe price mismatch: checkout refused",
+          html: `<p>A checkout session was created charging ${session.amount_total} ${session.currency} instead of the ruled Self Guided charge of ${SELF_GUIDED_CHARGE.amountTotal} ${SELF_GUIDED_CHARGE.currency}. The session was not handed to the payer. Check the STRIPE_PRICE_SELF_SERVICE price in Stripe.</p>`,
+          text: [
+            `A checkout session charged ${session.amount_total} ${session.currency} instead of the ruled Self Guided charge (${SELF_GUIDED_CHARGE.amountTotal} ${SELF_GUIDED_CHARGE.currency}).`,
+            `Payment record: ${args.paymentId}`,
+            `Stripe session: ${session.id}`,
+            "",
+            "The session was not handed to the payer. Check the price behind STRIPE_PRICE_SELF_SERVICE in Stripe.",
+          ].join("\n"),
+          replyTo: ADMIN_EMAIL,
+        },
+        { templateId: "self-service-price-mismatch" },
+      );
+      return { status: "error" };
+    }
     await ctx.runMutation(internal.stripeCheckout.attachSession, {
       paymentId: args.paymentId,
       sessionId: session.id,
       expiresAt: session.expires_at ?? 0,
+      // Snapshot the price actually charged, so webhook verification
+      // compares against this, not a later price (F5).
+      expectedAmountTotal:
+        typeof session.amount_total === "number"
+          ? session.amount_total
+          : undefined,
+      expectedCurrency:
+        typeof session.currency === "string" ? session.currency : undefined,
     });
     console.log("stripeCheckout: session minted", args.paymentId, session.id);
     return { status: "open", url: session.url };

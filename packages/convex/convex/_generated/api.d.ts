@@ -82,6 +82,7 @@ import type * as seedStageRequirements from "../seedStageRequirements.js";
 import type * as sheetsSync from "../sheetsSync.js";
 import type * as stages from "../stages.js";
 import type * as stripeCheckout from "../stripeCheckout.js";
+import type * as stripeVerification from "../stripeVerification.js";
 import type * as testBusinessLog from "../testBusinessLog.js";
 import type * as triggers from "../triggers.js";
 import type * as workflowService from "../workflowService.js";
@@ -168,6 +169,7 @@ declare const fullApi: ApiFromModules<{
   sheetsSync: typeof sheetsSync;
   stages: typeof stages;
   stripeCheckout: typeof stripeCheckout;
+  stripeVerification: typeof stripeVerification;
   testBusinessLog: typeof testBusinessLog;
   triggers: typeof triggers;
   workflowService: typeof workflowService;
