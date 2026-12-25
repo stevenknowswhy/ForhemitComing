@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  SELF_GUIDED_CHARGE,
   checkoutIdempotencyKey,
+  sessionChargeMatches,
   sessionReuseDecision,
   verifyPaidSession,
   webhookStatusForVerification,
@@ -187,5 +189,67 @@ describe("checkoutIdempotencyKey (F6)", () => {
     expect(key(0)).not.toBe(
       checkoutIdempotencyKey(PAYMENT_ID, "price_999", null, 0),
     );
+  });
+});
+
+describe("failed payment followed by a retry (T3 re-pass scenario)", () => {
+  it("the retry mints under a different key, so Stripe cannot replay the failed session", () => {
+    // First mint: attempt 0, no previous session. The bank payment
+    // fails; markSessionFailed clears the stored session AND bumps the
+    // attempt counter to 1.
+    const failedKey = checkoutIdempotencyKey(
+      PAYMENT_ID,
+      "price_123",
+      null,
+      0,
+    );
+    // Retry visit: stored session is gone, attempt is now 1. The key
+    // must differ, or Stripe (which holds the old key for 24h+) would
+    // return the failed session and strand the payer.
+    const retryKey = checkoutIdempotencyKey(PAYMENT_ID, "price_123", null, 1);
+    expect(retryKey).not.toBe(failedKey);
+    // And the retry key is itself stable, so a double-clicked retry
+    // still shares one session.
+    expect(
+      checkoutIdempotencyKey(PAYMENT_ID, "price_123", null, 1),
+    ).toBe(retryKey);
+  });
+
+  it("a completed-but-unpaid session reads as pending, never paid, while it can still settle", () => {
+    expect(
+      sessionReuseDecision({ payment_status: "unpaid", status: "complete" }),
+    ).toBe("pending");
+  });
+});
+
+describe("sessionChargeMatches (mint-time price guard)", () => {
+  it("accepts a session charging exactly the ruled Self Guided amount", () => {
+    expect(
+      sessionChargeMatches(
+        { amount_total: 300000, currency: "usd" },
+        SELF_GUIDED_CHARGE,
+      ),
+    ).toBe(true);
+  });
+
+  it("refuses a session created from a misconfigured price", () => {
+    expect(
+      sessionChargeMatches(
+        { amount_total: 3000, currency: "usd" },
+        SELF_GUIDED_CHARGE,
+      ),
+    ).toBe(false);
+    expect(
+      sessionChargeMatches(
+        { amount_total: 300000, currency: "eur" },
+        SELF_GUIDED_CHARGE,
+      ),
+    ).toBe(false);
+    expect(
+      sessionChargeMatches(
+        { amount_total: null, currency: "usd" },
+        SELF_GUIDED_CHARGE,
+      ),
+    ).toBe(false);
   });
 });

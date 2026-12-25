@@ -27,6 +27,27 @@
  *   retrying can never make them pass.
  */
 
+/**
+ * The ruled Self Guided charge: USD 3,000, in cents. Session creation
+ * refuses to hand a payer a session that charges anything else, which
+ * is the only check that catches a misconfigured Stripe price: the
+ * verification snapshot records whatever was charged, so it cannot.
+ * If the ruled price ever changes, this constant changes with it.
+ */
+export const SELF_GUIDED_CHARGE = { amountTotal: 300000, currency: "usd" };
+
+/** True when a session charges exactly the expected amount/currency. */
+export function sessionChargeMatches(
+  session: { amount_total?: number | null; currency?: string | null },
+  expected: { amountTotal: number; currency: string },
+): boolean {
+  return (
+    session.amount_total === expected.amountTotal &&
+    typeof session.currency === "string" &&
+    session.currency.toLowerCase() === expected.currency.toLowerCase()
+  );
+}
+
 export interface StripeSessionLike {
   id?: string;
   payment_status?: string;

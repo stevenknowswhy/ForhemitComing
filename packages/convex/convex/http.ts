@@ -494,7 +494,7 @@ http.route({
 					);
 				}
 				const result = await ctx.runAction(
-					internal.stripeCheckout.verifyAndMarkPaid,
+					internal.stripeVerification.verifyAndMarkPaid,
 					{
 						paymentId,
 						sessionId: session.id,
@@ -546,8 +546,8 @@ http.route({
 				}
 			} else if (event?.type === "checkout.session.async_payment_failed") {
 				if (session.id) {
-					await ctx.runMutation(
-						internal.stripeCheckout.markSessionFailed,
+					await ctx.runAction(
+						internal.stripeVerification.handleAsyncPaymentFailed,
 						{ sessionId: session.id },
 					);
 				}

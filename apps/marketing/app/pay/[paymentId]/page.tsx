@@ -55,9 +55,9 @@ export default async function PayPage({
           <p className="pm-body">
             Your payment has been submitted and is still settling, which
             can take some time with bank payments. There is nothing more
-            to do: we will email you as soon as it lands. If it does not
-            go through, we will email you a fresh payment link so you can
-            try again.
+            to do right now: this same link will show your payment as
+            received once it lands. If the payment does not go through,
+            come back to this same link and you can try again.
           </p>
           <p className="pm-note">
             Questions? Contact us at contact@forhemit.com or (510) 405-4330.
