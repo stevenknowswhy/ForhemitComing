@@ -1,6 +1,7 @@
 import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server";
 import { api, internal } from "./_generated/api";
+import { webhookStatusForVerification } from "./lib/stripePaymentVerification";
 
 // Declare process.env for Convex runtime (Node.js types not in tsconfig)
 declare const process: {
@@ -384,7 +385,11 @@ http.route({
  *     price amount and currency (F5).
  *   checkout.session.async_payment_succeeded — same path, for delayed
  *     payment methods that complete first and settle later.
+ *   checkout.session.async_payment_failed — clear the stored session so
+ *     the payer's next visit mints a fresh one.
  *   checkout.session.expired — state hygiene on the stored session.
+ * Transient verification failures are answered 500 so Stripe retries;
+ * verification rejections are acknowledged so it does not.
  * Logs event types and session IDs only — never payer details.
  */
 http.route({
@@ -496,24 +501,31 @@ http.route({
 					},
 				);
 				if (!result?.ok) {
-					// Verification rejected the payment (unpaid, wrong
-					// amount or currency, or unbound). The rejection is
-					// logged inside verifyAndMarkPaid; acknowledge the
-					// event so Stripe does not retry a payment that can
-					// never verify, and do not notify.
+					// Two kinds of failure. A transient one (Stripe
+					// unreachable, price unavailable, keys missing) is
+					// answered 500 so Stripe retries the webhook: a 200
+					// would lose a real payment silently. A verification
+					// rejection (unpaid, wrong amount or currency, or
+					// unbound) can never pass on retry, so it is
+					// acknowledged with a 200 and no notification; the
+					// rejection and any admin alert are handled inside
+					// verifyAndMarkPaid.
+					const status = webhookStatusForVerification(result ?? {});
 					console.error(
 						"stripe webhook: payment not marked paid",
 						result?.reason,
 						paymentId,
 						session.id,
+						"answering",
+						status,
 					);
 					return new Response(
 						JSON.stringify({
-							received: true,
-							warning: "payment verification rejected",
+							received: status === 200,
+							warning: "payment verification did not complete",
 							reason: result?.reason,
 						}),
-						{ status: 200, headers: JSON_HEADERS },
+						{ status, headers: JSON_HEADERS },
 					);
 				}
 				if (!result.alreadyPaid) {
@@ -530,6 +542,13 @@ http.route({
 						60_000,
 						internal.analyticsEvents.reportPaymentCompleted,
 						{ paymentId },
+					);
+				}
+			} else if (event?.type === "checkout.session.async_payment_failed") {
+				if (session.id) {
+					await ctx.runMutation(
+						internal.stripeCheckout.markSessionFailed,
+						{ sessionId: session.id },
 					);
 				}
 			} else if (event?.type === "checkout.session.expired") {

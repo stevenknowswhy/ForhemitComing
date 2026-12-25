@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   checkoutIdempotencyKey,
+  sessionReuseDecision,
   verifyPaidSession,
+  webhookStatusForVerification,
   type StripePriceLike,
   type StripeSessionLike,
 } from "@forhemit/shared/lib/stripePaymentVerification";
@@ -25,7 +27,7 @@ function paidSession(
 }
 
 describe("verifyPaidSession (F5)", () => {
-  it("accepts a paid session at the exact price amount and currency", () => {
+  it("accepts a paid session at the exact expected amount and currency", () => {
     expect(verifyPaidSession(paidSession(), PRICE, PAYMENT_ID)).toEqual({
       ok: true,
     });
@@ -80,29 +82,110 @@ describe("verifyPaidSession (F5)", () => {
     ).toEqual({ ok: false, reason: "binding_mismatch" });
   });
 
+  it("rejects when the session carries no binding at all", () => {
+    expect(
+      verifyPaidSession(
+        paidSession({ metadata: {}, client_reference_id: null }),
+        PRICE,
+        PAYMENT_ID,
+      ),
+    ).toEqual({ ok: false, reason: "binding_mismatch" });
+  });
+
   it("accepts a currency match regardless of case", () => {
     expect(
       verifyPaidSession(paidSession({ currency: "USD" }), PRICE, PAYMENT_ID),
     ).toEqual({ ok: true });
   });
+
+  it("verifies against the minted snapshot, not today's price: an old-price payment passes its own snapshot", () => {
+    const snapshot: StripePriceLike = { unit_amount: 250000, currency: "usd" };
+    expect(
+      verifyPaidSession(
+        paidSession({ amount_total: 250000 }),
+        snapshot,
+        PAYMENT_ID,
+      ),
+    ).toEqual({ ok: true });
+  });
+});
+
+describe("sessionReuseDecision (F6/async)", () => {
+  it("paid session is paid", () => {
+    expect(sessionReuseDecision(paidSession())).toBe("paid");
+  });
+
+  it("open session is reused", () => {
+    expect(
+      sessionReuseDecision({ payment_status: "unpaid", status: "open" }),
+    ).toBe("open");
+  });
+
+  it("completed but unpaid session is pending, never paid", () => {
+    expect(
+      sessionReuseDecision({ payment_status: "unpaid", status: "complete" }),
+    ).toBe("pending");
+  });
+
+  it("expired session is dead and may be replaced", () => {
+    expect(
+      sessionReuseDecision({ payment_status: "unpaid", status: "expired" }),
+    ).toBe("dead");
+  });
+});
+
+describe("webhookStatusForVerification (F5 regression guard)", () => {
+  it("verified payments are acknowledged", () => {
+    expect(webhookStatusForVerification({ ok: true })).toBe(200);
+  });
+
+  it("transient failures get a 500 so Stripe retries", () => {
+    for (const reason of [
+      "session_unavailable",
+      "price_unavailable",
+      "not_configured",
+    ]) {
+      expect(webhookStatusForVerification({ ok: false, reason })).toBe(500);
+    }
+  });
+
+  it("verification rejections get a 200: retrying can never make them pass", () => {
+    for (const reason of [
+      "not_paid",
+      "amount_mismatch",
+      "currency_mismatch",
+      "binding_mismatch",
+      "incomplete_data",
+      "record_not_found",
+    ]) {
+      expect(webhookStatusForVerification({ ok: false, reason })).toBe(200);
+    }
+  });
 });
 
 describe("checkoutIdempotencyKey (F6)", () => {
-  it("is stable for the same record state, so retries share one key", () => {
-    expect(checkoutIdempotencyKey(PAYMENT_ID, 1700000000000)).toBe(
-      checkoutIdempotencyKey(PAYMENT_ID, 1700000000000),
-    );
+  const key = (attempt: number, prev: string | null = null) =>
+    checkoutIdempotencyKey(PAYMENT_ID, "price_123", prev, attempt);
+
+  it("is stable for the same mint, so retries share one key", () => {
+    expect(key(0)).toBe(key(0));
   });
 
-  it("changes when the record state changes, so a re-mint gets a fresh key", () => {
-    expect(checkoutIdempotencyKey(PAYMENT_ID, 1700000000000)).not.toBe(
-      checkoutIdempotencyKey(PAYMENT_ID, 1700000001000),
-    );
+  it("changes when the attempt counter is bumped after a Stripe 5xx", () => {
+    expect(key(0)).not.toBe(key(1));
   });
 
-  it("differs between payment records", () => {
-    expect(checkoutIdempotencyKey(PAYMENT_ID, 1700000000000)).not.toBe(
-      checkoutIdempotencyKey("other-record", 1700000000000),
+  it("changes when it replaces a different previous session", () => {
+    expect(key(0, "cs_old")).not.toBe(key(0, "cs_other"));
+    expect(key(0, null)).not.toBe(key(0, "cs_old"));
+  });
+
+  it("differs between payment records and prices", () => {
+    expect(key(0)).not.toBe(
+      checkoutIdempotencyKey("other-record", "price_123", null, 0),
+    );
+    expect(key(0)).not.toBe(
+      checkoutIdempotencyKey(PAYMENT_ID, "price_999", null, 0),
     );
   });
 });

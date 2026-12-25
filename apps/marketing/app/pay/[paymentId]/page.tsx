@@ -43,6 +43,29 @@ export default async function PayPage({
   if (result.status === "paid") {
     redirect(`/payment/success?payment=${encodeURIComponent(paymentId)}`);
   }
+  if (result.status === "pending") {
+    // The checkout completed but the payment has not settled yet
+    // (delayed payment methods can take time). Never call this paid,
+    // and never mint a second session while the first may still land.
+    return (
+      <main className="pm-shell">
+        <div className="pm-card">
+          <p className="pm-eyebrow">Payment</p>
+          <h1 className="pm-title">Your payment is being processed.</h1>
+          <p className="pm-body">
+            Your payment has been submitted and is still settling, which
+            can take some time with bank payments. There is nothing more
+            to do: we will email you as soon as it lands. If it does not
+            go through, we will email you a fresh payment link so you can
+            try again.
+          </p>
+          <p className="pm-note">
+            Questions? Contact us at contact@forhemit.com or (510) 405-4330.
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="pm-shell">
