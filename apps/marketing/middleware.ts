@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifyAdminSession } from "@/lib/admin-session";
 import { updateSession } from "@/lib/supabase/middleware";
-import { needsMfaChallenge, needsMfaEnrollment } from "@/lib/supabase/mfa";
+import { hasVerifiedMfa, needsMfaChallenge, needsMfaEnrollment } from "@/lib/supabase/mfa";
 
 /**
  * Phase C of the CSP rewrite (scoped 2026-12-16): a strict policy sent
@@ -141,8 +141,13 @@ async function adminAuthResponse(
     // client-side and surfaces any real error. /admin/security stays
     // reachable so enrollment is never blocked by the failure it is
     // meant to fix. /login/mfa is not under /admin, so this cannot loop
-    // with the gate.
-    if (!aal && pathname !== "/admin/security") {
+    // with the gate. The check is on the level itself, not on the
+    // lookup result being present: a result with empty levels (null
+    // currentLevel) fails it too. States already routed above (challenge
+    // owed, enrollment owed) never reach this line in a worse state:
+    // challenge owed lands on the same page, enrollment owed was routed
+    // to /admin/security first.
+    if (!hasVerifiedMfa(aal?.currentLevel) && pathname !== "/admin/security") {
       const url = request.nextUrl.clone();
       url.pathname = "/login/mfa";
       url.search = "";
