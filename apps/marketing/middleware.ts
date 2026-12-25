@@ -124,13 +124,27 @@ async function adminAuthResponse(
     // requires AAL2, so that state routes to mandatory enrollment on
     // /admin/security instead. That page is exempt from this redirect so
     // it can serve the enrollment UI itself. Missing assurance data
-    // (aal null) does not route: needsMfaEnrollment returns false for it.
+    // (aal null) is handled by the fail-closed check just below.
     if (
       needsMfaEnrollment(aal?.currentLevel, aal?.nextLevel) &&
       pathname !== "/admin/security"
     ) {
       const url = request.nextUrl.clone();
       url.pathname = "/admin/security";
+      url.search = "";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    // F4 remainder: when the assurance lookup itself failed (aal null),
+    // the gate used to wave the session through. Fail closed instead:
+    // send the admin to the challenge page, which re-reads the session
+    // client-side and surfaces any real error. /admin/security stays
+    // reachable so enrollment is never blocked by the failure it is
+    // meant to fix. /login/mfa is not under /admin, so this cannot loop
+    // with the gate.
+    if (!aal && pathname !== "/admin/security") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login/mfa";
       url.search = "";
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);

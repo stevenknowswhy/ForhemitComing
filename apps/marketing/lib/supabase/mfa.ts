@@ -25,6 +25,19 @@ export function needsMfaChallenge(
 }
 
 /**
+ * True only when the session has actually completed MFA (current level
+ * aal2). This is the admin API bar (F4): anything else, including a
+ * missing or failed assurance lookup, does not pass. Callers that read
+ * the level from Supabase must treat an error or empty result as a
+ * failure, never as a pass.
+ */
+export function hasVerifiedMfa(
+  currentLevel: string | null | undefined,
+): boolean {
+  return currentLevel === "aal2";
+}
+
+/**
  * True when the user has no verified factor to challenge against: the
  * session sits at aal1 and could not reach aal2 even after a challenge
  * (nextLevel is also aal1). Employee access requires verified AAL2, so

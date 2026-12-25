@@ -4,11 +4,20 @@
 // middleware.ts), so every /api/admin/** route handler must verify the admin
 // session itself. Accepts EITHER:
 //   1. Valid HMAC ADMIN_TOKEN cookie (`forhemit_admin_sess`), OR
-//   2. Verified Supabase Auth session with `app_metadata.role === "admin"`.
+//   2. Verified Supabase Auth session with `app_metadata.role === "admin"`
+//      that has completed MFA in this session (assurance level aal2).
+//
+// F4: the Supabase path used to check the role alone, so an admin who had
+// not enrolled in MFA, or had enrolled but not entered a code, could call
+// the API directly (CRM import and export included). Employee access
+// requires verified AAL2, so the Supabase path now requires it, and an
+// assurance lookup that errors or returns nothing fails closed. The
+// ADMIN_TOKEN path is unchanged; its future is the separate F3 question.
 
 import { createServerClient } from "@supabase/ssr";
 import { COOKIE_NAME, verifyAdminSession } from "./admin-session";
 import { getSupabasePublicConfig } from "./supabase/config";
+import { hasVerifiedMfa } from "./supabase/mfa";
 
 interface ParsedCookie {
   name: string;
@@ -56,7 +65,16 @@ async function isSupabaseAdminRequest(request: Request): Promise<boolean> {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    return (user?.app_metadata as { role?: unknown } | undefined)?.role === "admin";
+    if ((user?.app_metadata as { role?: unknown } | undefined)?.role !== "admin") {
+      return false;
+    }
+    // F4: role alone is not enough. The session must have completed MFA
+    // (aal2). An assurance lookup that errors or returns no data fails
+    // closed: the request is rejected rather than waved through.
+    const { data: aal, error: aalError } =
+      await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aalError || !aal) return false;
+    return hasVerifiedMfa(aal.currentLevel);
   } catch {
     return false;
   }

@@ -64,9 +64,10 @@ export async function updateSession(
         };
       }
     } catch {
-      // Leave aal null: the admin gate then treats the session as it
-      // did before MFA existed, rather than locking the owner out on a
-      // claims-parsing failure.
+      // Leave aal null on a claims-parsing failure. The admin gate in
+      // middleware.ts treats a null aal for a Supabase admin as a failed
+      // lookup and fails closed (redirect to the MFA challenge), rather
+      // than waving the session through.
       aal = null;
     }
   }
