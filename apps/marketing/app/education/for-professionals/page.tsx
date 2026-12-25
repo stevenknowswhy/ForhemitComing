@@ -196,7 +196,7 @@ export default function ForProfessionalsPage() {
                 ($5M to under $10M) / $125,000 ($10M and above), based on QofE-normalised
                 TTM EBITDA — paid by the operating company in gate-tied milestones, never from
                 the seller&rsquo;s proceeds, and it never reduces a broker&rsquo;s commission.
-                The retainer is refunded if a deal dies at a gate or Forhemit declines. The
+                The retainer is refunded in full if Forhemit declines, and refunded if a deal dies at a gate before Gate 1 clears. The
                 entry route, Self Guided, is $3,000 one-time, credited toward Custom Services.
               </li>
               <li>

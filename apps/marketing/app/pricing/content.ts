@@ -82,7 +82,7 @@ export const pricingContent: PageDefinition = {
               "Milestone-Gated Protection — 20% retainer, 15% Gate 1, 15% Gate 2, and 50% only at closing",
             ],
             guarantee:
-              "Milestone-gated protection: if the process stops at a gate or we decline to continue, your engagement retainer is refunded in full.",
+              "Milestone-gated protection: if we decline to continue, every fee you have paid is refunded in full. If the process stops at a gate, fees for gates already cleared are kept and everything else is refunded.",
           },
         ],
         transparencyItems: [
@@ -168,7 +168,7 @@ export const pricingContent: PageDefinition = {
               {
                 label: "1 • 20%",
                 title: "Engagement retainer",
-                body: "Paid at signing. Refunded in full if the deal stops at a gate or we decline to continue.",
+                body: "Paid at signing. Refunded in full if we decline to continue, or if the deal stops before Gate 1 clears.",
               },
               {
                 label: "2 • 15%",
@@ -189,8 +189,13 @@ export const pricingContent: PageDefinition = {
             rules: [
               {
                 marker: "✓",
-                title: "Stops at a gate, or we decline to continue?",
+                title: "We decline to continue?",
                 body: "Every fee you have paid is refunded in full.",
+              },
+              {
+                marker: "✓",
+                title: "Stops at a gate?",
+                body: "Fees for gates already cleared are kept. Everything else you have paid is refunded, and the retainer is refunded in full if the stop comes before Gate 1 clears.",
               },
               {
                 marker: "—",
@@ -464,7 +469,7 @@ export const pricingContent: PageDefinition = {
           {
             question: "Can I start with Self Guided ($3,000) and move to Custom Services later?",
             answer:
-              "Yes. If you begin with Self Guided and decide within 12 months that you want a dedicated Forhemit lead to take over execution, 100% of your $3,000 fee is credited toward your Custom Services fee. Custom Services is priced at 3 to 5% of valuation, agreed in writing before work begins.",
+              "Yes. If you begin with Self Guided and decide within 12 months to move up, 100% of your $3,000 fee is credited toward your Custom Services fee. Custom Services is priced at 3 to 5% of valuation: the full price is agreed in writing before work begins, based on the expected value, and trued up once the independent valuation lands.",
           },
           {
             question: "Can I keep a traditional sale option open while exploring an ESOP?",
@@ -483,7 +488,7 @@ export const pricingContent: PageDefinition = {
         body: "Run it yourself with Self Guided ($3,000), or hand the execution calendar to a dedicated Managed lead (from $75,000). Start with a confidential suitability check or book an introductory call.",
         cta: { label: "Schedule a confidential suitability call", href: "/contact" },
         microcopy:
-          "Self Guided: full refund before roadmap delivery and for 14 days after. Managed: engagement retainer refunded in full if a gate stops or we decline to continue.",
+          "Self Guided: full refund before roadmap delivery and for 14 days after. Managed: every fee refunded in full if we decline; if a gate stops the deal, cleared gate fees are kept and everything else is refunded.",
         image: { src: "/images/home/hero.jpg", alt: "" },
       },
     },

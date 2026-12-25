@@ -70,7 +70,7 @@ export function FeeEstimator({
       title: "Engagement retainer",
       pct: "20%",
       amount: retainer,
-      note: "Refunded in full if the deal stops at a gate or we decline.",
+      note: "Refunded in full if we decline, or if the deal stops before Gate 1 clears.",
     },
     {
       step: "2 • Gate 1",
