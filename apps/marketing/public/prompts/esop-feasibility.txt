@@ -710,13 +710,13 @@ Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Sel
 
 | Milestone | Payment Trigger | Amount |
 |---|---|---|
-| Engagement Retainer | Paid at signing (refunded in full if the process stops at a gate or Forhemit declines to continue) | Per written schedule |
+| Engagement Retainer | Paid at signing (refunded in full if Forhemit declines to continue, or if the process stops before Gate 1 clears) | Per written schedule |
 | Gate 1 Fee | Due only when the independent trustee issues the valuation adequacy letter | Per written schedule |
 | Gate 2 Fee | Due only when the lender issues its commitment | Per written schedule |
 | Success Balance | Largest part — paid only at an actual closing | Per written schedule |
 | **Total Fixed Managed Fee** | | **$[Total]** |
 
-*The exact dollar split across milestones is fixed in the written fee schedule at signing. If the process stops at a gate or Forhemit declines to continue, every fee you have paid is refunded in full. If you withdraw for other reasons, Forhemit keeps the fees for gates already cleared and refunds everything else you have paid. No further Forhemit fees are due after a stop.*
+*The exact dollar split across milestones is fixed in the written fee schedule at signing. If Forhemit declines to continue, every fee you have paid is refunded in full. If the process stops at a gate, Forhemit keeps the fees for gates already cleared and refunds everything else you have paid, and the engagement retainer is refunded in full if the stop comes before Gate 1 clears. If you withdraw for other reasons, Forhemit keeps the fees for gates already cleared and refunds everything else you have paid. No further Forhemit fees are due after a stop.*
 
 *Independent professional fees (ERISA counsel, independent appraiser, independent trustee, lender, plan administrator) are separate and are paid directly by Client/ESOP only after a written estimate approved by Client.*
 
@@ -735,7 +735,7 @@ Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Sel
 **Gate 2 — Lender Commitment:** Due only when the lender issues its commitment letter.
 **Closing (~Day 120 from Documents-Ready):** Purchase agreement, loan documents, and ESOP plan documents executed; success balance due only at an actual closing.*
 
-*If a gate condition is not cleared and the process stops at a gate (or Forhemit declines to continue), every fee you have paid is refunded in full and no further Forhemit fees are due."*
+*If Forhemit declines to continue, every fee you have paid is refunded in full and no further Forhemit fees are due. If a gate condition is not cleared and the process stops at a gate, Forhemit keeps the fees for gates already cleared and refunds everything else you have paid, and no further Forhemit fees are due."*
 
 ---
 
@@ -773,7 +773,7 @@ Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Sel
 **SECTION 7 — TERMINATION**
 
 *"Either party may terminate this engagement in writing at any time. Upon termination:*
-- *If the process stops at a gate or Forhemit declines to continue, every fee paid is refunded in full; if Owner withdraws for other reasons, Forhemit keeps the fees for gates already cleared and refunds everything else paid*
+- *If Forhemit declines to continue, every fee paid is refunded in full; if the process stops at a gate, Forhemit keeps the fees for gates already cleared and refunds everything else paid, and the retainer is refunded in full if the stop comes before Gate 1 clears; if Owner withdraws for other reasons, Forhemit keeps the fees for gates already cleared and refunds everything else paid*
 - *Fees not yet due are not payable*
 - *All Owner financial information will be returned or destroyed upon written request*
 - *Forhemit's introduction of advisors (trustee, ERISA counsel, SBA lender) does not create ongoing obligations between Owner and those advisors — each advisory engagement is governed by its own separate agreement"*

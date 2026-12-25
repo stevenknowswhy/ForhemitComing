@@ -32,10 +32,10 @@ export function EligibilitySection() {
     summaryText = `You meet all ${CRITERIA.length} — the same standard the free assessment applies to your numbers.`;
     summaryClass = "fmp-elig-summary--strong";
   } else if (count >= 3) {
-    summaryText = `You match ${count} of ${CRITERIA.length} — every one of the six is required, so the honest next step is the free assessment, which names exactly what would have to change.`;
+    summaryText = `You match ${count} of ${CRITERIA.length}. The honest next step is the free assessment, which applies the same six to your numbers and names exactly what would have to change.`;
     summaryClass = "fmp-elig-summary--possible";
   } else if (hasInteracted) {
-    summaryText = `You match ${count} of ${CRITERIA.length} — every one of the six is required. The free assessment applies the same six to your numbers and tells you directly where you stand.`;
+    summaryText = `You match ${count} of ${CRITERIA.length}. The free assessment applies the same six to your numbers and tells you directly where you stand.`;
     summaryClass = "fmp-elig-summary--explore";
   }
 
