@@ -21,7 +21,12 @@
 // the PR is safe to deploy before the keys are placed at merge time.
 //
 // Guardrails: the amount comes from the Stripe price object, never from
-// client-supplied data. markPaid is idempotent — a duplicate
+// client-supplied data. A record is marked paid only after
+// verifyAndMarkPaid re-reads the session from Stripe and confirms it is
+// paid, for exactly the configured price amount and currency, bound to
+// the record (F5). Session creation carries an idempotency key derived
+// from the record state, so retries cannot mint a second payable
+// session (F6). markPaid is idempotent — a duplicate
 // checkout.session.completed changes nothing and does not re-notify. Logs
 // carry amounts, record IDs, and event types only — never card or payer
 // details (Stripe holds those; this code never sees them).
@@ -38,6 +43,10 @@ import {
 import { internal } from "./_generated/api";
 import { ADMIN_EMAIL, sendAndLogEmail } from "./emailCore";
 import { requireAdmin } from "./lib/requireAdmin";
+import {
+  checkoutIdempotencyKey,
+  verifyPaidSession,
+} from "./lib/stripePaymentVerification";
 
 // Success/cancel land on the production site (the pay flow is exercised on
 // production; the merge-time proof runs there end-to-end).
@@ -264,6 +273,101 @@ export const markPaid = internalMutation({
   },
 });
 
+/**
+ * Verify a completed checkout session against Stripe itself, then mark
+ * the bound record paid (F5). The webhook event is only a pointer: the
+ * session is re-read from the Stripe API and the configured price is
+ * fetched, and markPaid runs only when verifyPaidSession accepts the
+ * pair (payment_status "paid", exact amount and currency, bound to this
+ * record). A completed-but-unpaid session (delayed payment methods)
+ * fails verification here; Stripe settles it later and sends
+ * checkout.session.async_payment_succeeded, which takes the same path.
+ */
+export const verifyAndMarkPaid = internalAction({
+  args: {
+    paymentId: v.id("selfServicePayments"),
+    sessionId: v.string(),
+  },
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{
+    ok: boolean;
+    alreadyPaid: boolean;
+    reason?: string;
+  }> => {
+    const secretKey = process.env.STRIPE_SECRET_KEY;
+    const priceId = process.env.STRIPE_PRICE_SELF_SERVICE;
+    if (!secretKey || !priceId) {
+      console.error(
+        "stripeCheckout: verifyAndMarkPaid not configured",
+        args.paymentId,
+        args.sessionId,
+      );
+      return { ok: false, alreadyPaid: false, reason: "not_configured" };
+    }
+    const authHeaders = { Authorization: "Bearer " + secretKey };
+
+    const sessionResp = await fetch(
+      `https://api.stripe.com/v1/checkout/sessions/${args.sessionId}`,
+      { headers: authHeaders },
+    );
+    if (!sessionResp.ok) {
+      console.error(
+        "stripeCheckout: session retrieval failed",
+        sessionResp.status,
+        args.paymentId,
+        args.sessionId,
+      );
+      return { ok: false, alreadyPaid: false, reason: "session_unavailable" };
+    }
+    const session = await sessionResp.json();
+
+    const priceResp = await fetch(
+      `https://api.stripe.com/v1/prices/${priceId}`,
+      { headers: authHeaders },
+    );
+    if (!priceResp.ok) {
+      console.error(
+        "stripeCheckout: price retrieval failed",
+        priceResp.status,
+        args.paymentId,
+      );
+      return { ok: false, alreadyPaid: false, reason: "price_unavailable" };
+    }
+    const price = await priceResp.json();
+
+    const verdict = verifyPaidSession(session, price, args.paymentId);
+    if (!verdict.ok) {
+      console.error(
+        "stripeCheckout: payment verification rejected",
+        verdict.reason,
+        args.paymentId,
+        args.sessionId,
+        session.payment_status,
+        session.amount_total,
+        session.currency,
+      );
+      return { ok: false, alreadyPaid: false, reason: verdict.reason };
+    }
+
+    return await ctx.runMutation(internal.stripeCheckout.markPaid, {
+      paymentId: args.paymentId,
+      sessionId: session.id,
+      paymentIntent:
+        typeof session.payment_intent === "string"
+          ? session.payment_intent
+          : undefined,
+      amountTotal:
+        typeof session.amount_total === "number"
+          ? session.amount_total
+          : undefined,
+      currency:
+        typeof session.currency === "string" ? session.currency : undefined,
+    });
+  },
+});
+
 /** State hygiene for checkout.session.expired: the stored session is dead. */
 export const markSessionExpired = internalMutation({
   args: { sessionId: v.string() },
@@ -398,6 +502,13 @@ export const createOrReuseSession = action({
       headers: {
         ...authHeaders,
         "Content-Type": "application/x-www-form-urlencoded",
+        // F6: retries or concurrent calls that read the same record
+        // state send the same key, so Stripe returns the one session
+        // instead of minting a second payable session.
+        "Idempotency-Key": checkoutIdempotencyKey(
+          args.paymentId,
+          record.updatedAt,
+        ),
       },
       body: form.toString(),
     });
