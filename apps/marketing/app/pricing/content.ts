@@ -54,7 +54,7 @@ export const pricingContent: PageDefinition = {
               "Closing Services — final closing run as a coordinated checklist",
             ],
             guarantee:
-              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Custom Services if you upgrade within 12 months.",
+              "14-day money-back guarantee after roadmap delivery — plus 100% credited toward Custom or Managed if you move up within 12 months.",
           },
           {
             name: "Managed",
@@ -467,9 +467,9 @@ export const pricingContent: PageDefinition = {
               "Managed clients pay a separate post-closing Annual Stewardship Fee of 2.5% of EBITDA for 12–24 months to support ongoing transition governance and operating cadence. If you opt for a standalone annual stewardship check-in ($2,500) first, it is credited in full toward the first-year fee if you upgrade to Managed within 12 months.",
           },
           {
-            question: "Can I start with Self Guided ($3,000) and move to Custom Services later?",
+            question: "Can I start with Self Guided ($3,000) and move to Custom or Managed later?",
             answer:
-              "Yes. If you begin with Self Guided and decide within 12 months to move up, 100% of your $3,000 fee is credited toward your Custom Services fee. Custom Services is priced at 3 to 5% of valuation: the full price is agreed in writing before work begins, based on the expected value, and trued up once the independent valuation lands.",
+              "Yes. If you begin with Self Guided and decide within 12 months to move up, 100% of your $3,000 fee is credited toward your Custom or Managed fee. Managed needs at least $3 million in EBITDA. Custom is priced at 3 to 5% of valuation: the full price is agreed in writing before work begins, based on the expected value, and trued up once the independent valuation lands.",
           },
           {
             question: "Can I keep a traditional sale option open while exploring an ESOP?",

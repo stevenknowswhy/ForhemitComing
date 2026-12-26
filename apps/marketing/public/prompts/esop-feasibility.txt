@@ -670,7 +670,7 @@ Estimated Enterprise Value: $[Mid]M
 
 **SECTION 2 — SCOPE OF SERVICES (~120 DAYS FROM DOCUMENTS-READY)**
 
-*"Forhemit offers two engagement paths — **Self Guided** ($3,000 one fixed payment; 120-Day Roadmap, partner introductions, financing help, document organisation, and closing checklist; full refund before roadmap delivery and for 14 days after; full $3,000 credited toward Custom Services if started within 12 months) and **Managed** (fixed by QofE-normalised TTM EBITDA tier, run end-to-end by a dedicated lead across ~120 days from Documents-Ready).*
+*"Forhemit offers two engagement paths — **Self Guided** ($3,000 one fixed payment; 120-Day Roadmap, partner introductions, financing help, document organisation, and closing checklist; full refund before roadmap delivery and for 14 days after; full $3,000 credited toward Custom or Managed if started within 12 months) and **Managed** (fixed by QofE-normalised TTM EBITDA tier, run end-to-end by a dedicated lead across ~120 days from Documents-Ready).*
 
 *For a **Managed** engagement, Forhemit provides coordination across the 120-day transition roadmap once your document set is complete (Documents-Ready):*
 
@@ -699,7 +699,7 @@ Estimated Enterprise Value: $[Mid]M
 
 **SECTION 3 — FEES**
 
-Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Self Guided is $3,000 one-time, credited in full toward Custom Services within 12 months):
+Determine the correct Managed fee tier from QofE-normalised TTM EBITDA (note Self Guided is $3,000 one-time, credited in full toward Custom or Managed within 12 months):
 - EBITDA under $5M → Tier 1: $75,000 total
 - EBITDA $5M to under $10M → Tier 2: $100,000 total
 - EBITDA $10M and above → Tier 3: $125,000 total
