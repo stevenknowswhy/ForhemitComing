@@ -94,7 +94,7 @@ export const pressContent: PageDefinition = {
             label: "fixed Managed fee, by EBITDA tier — published, never a percentage",
           },
         ],
-        note: "120 days from Documents-Ready to close. Self Guided is $3,000, one time — and the full $3,000 is credited toward a Custom Services engagement. Forhemit was founded in 2026. We are new, and we say so.",
+        note: "120 days from Documents-Ready to close. Self Guided is $3,000, one time — and the full $3,000 is credited toward Custom or Managed within 12 months. Forhemit was founded in 2026. We are new, and we say so.",
       },
     },
     {

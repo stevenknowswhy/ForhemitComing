@@ -135,7 +135,7 @@ export const adminSendPaymentLinkEmail = action({
       payUrl,
       "",
       "What this covers: 120-Day Roadmap, partner referrals, financing help, document organization, and closing checklist.",
-      "Terms: Full refund before roadmap delivery and for 14 days after; the full $3,000 credits toward Custom Services if started within 12 months.",
+      "Terms: Full refund before roadmap delivery and for 14 days after; the full $3,000 is credited toward Custom or Managed if you start either one within 12 months.",
       "",
       "Questions? Reply to this email or call (510) 405-4330.",
       "",
@@ -154,7 +154,7 @@ export const adminSendPaymentLinkEmail = action({
         </p>
         <p style="font-size: 14px; color: #55645a;">
           Includes the 120-Day Roadmap, partner referrals, financing help, document organization, and closing checklist.
-          Full refund before roadmap delivery and for 14 days after; the full $3,000 credits toward Custom Services if started within 12 months.
+          Full refund before roadmap delivery and for 14 days after; the full $3,000 is credited toward Custom or Managed if you start either one within 12 months.
         </p>
         <p style="font-size: 14px; color: #55645a;">
           Questions? Reply to this email or call (510) 405-4330.

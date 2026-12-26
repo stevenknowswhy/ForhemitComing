@@ -41,7 +41,9 @@ export default function PaymentSuccessPage() {
         </ol>
         <p className="pm-note">
           Covered by the money-back guarantee: a full refund at any time
-          before your roadmap is delivered, and for 14 days after. Questions
+          before your roadmap is delivered, and for 14 days after. The full
+          $3,000 is also credited toward Custom or Managed if you start either
+          one within 12 months. Questions
           before your portal email arrives? contact@forhemit.com or
           (510) 405-4330.
         </p>
